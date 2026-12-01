@@ -1,0 +1,7 @@
+{
+  "mae_vs_collapsed_AUC_W": 0.0016097747638034639,
+  "n": 1013,
+  "n_alarm_flips_vs_frozen": 1,
+  "sport_rule": "practiced_sport_counts_only_when_any_activity_recorded",
+  "note": "Report reference row uses frozen AUC_W + teb2 CIs; scenario \u0394 AUROC stays vs this unmasked re-encode."
+}

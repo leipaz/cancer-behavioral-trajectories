@@ -12,6 +12,7 @@ enter the scaler, the 3/3 labels, or the Youden cut.
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -48,7 +49,7 @@ from run_val2_stratified import stratified_groups  # noqa: E402
 from vqvae import constants as c  # noqa: E402
 from vqvae.data import replace_out_of_bounds_with_nan  # noqa: E402
 
-VARIABLES = [
+CONTINUOUS_VARIABLES = [
     "sleep_start",
     "location_distance",
     "location_time_home",
@@ -58,7 +59,9 @@ VARIABLES = [
     "location_clusters_count",
     "steps_steps_total",
 ]
-POSITIVE = [name for name in VARIABLES if name != "sleep_start"]
+BINARY_VARIABLES = ["weekend", "practiced_sport"]
+VARIABLES = list(CONTINUOUS_VARIABLES)
+POSITIVE = [name for name in CONTINUOUS_VARIABLES if name != "sleep_start"]
 K = 6
 N_OUTER = 5
 N_INNER = 4
@@ -71,6 +74,9 @@ AUDIT_XLSX = ROOT / "data/processed/DCABPs/DB1/178_audit_oct_2_2026_topics.xlsx"
 VALSET_XLSX = ROOT / "data/processed/clinical/DB3/fechas_cnio_oct_2_2026.xlsx"
 SAP_ROOT = ROOT / "results/lda/val_2/anidada_estratificada_sap10"
 OUT = ROOT / "results/vq-vae/training_provenance/hdo_only"
+USE_LOG1P = True
+USE_BINARIES = False
+BINARY_SET: list[str] = []
 
 # Filled in the parent before the fork, then visible to each worker.
 DAYS: dict | None = None
@@ -80,8 +86,9 @@ SEEDS: pd.DataFrame | None = None
 PAIRS: set[tuple[int, int]] | None = None
 
 
-def build_days() -> dict:
+def build_days(*, use_log1p: bool = True, binary_vars: list[str] | None = None) -> dict:
     """Dense day matrix on the same calendar windows as the embedding sequences."""
+    binary_vars = list(binary_vars or [])
     windows = pd.read_csv(WINDOWS_CSV)
     windows["user_id"] = windows["user_id"].astype(int)
     windows["date_start"] = pd.to_datetime(windows["date_start"])
@@ -90,12 +97,20 @@ def build_days() -> dict:
     if not (span == windows["n_days"]).all():
         raise SystemExit("embedding window length does not match date_start to date_end")
 
-    daily = pd.read_csv(DAILY_CSV, usecols=["user", "date_time", *VARIABLES])
+    cols = list(VARIABLES)
+    read_cols = ["user", "date_time", *CONTINUOUS_VARIABLES]
+    if "practiced_sport" in binary_vars:
+        read_cols.append("practiced_sport")
+    daily = pd.read_csv(DAILY_CSV, usecols=read_cols)
     daily["user"] = daily["user"].astype(int)
     daily["date_time"] = pd.to_datetime(daily["date_time"]).dt.normalize()
     daily = replace_out_of_bounds_with_nan(daily)
+    if "weekend" in binary_vars:
+        daily["weekend"] = (daily["date_time"].dt.dayofweek >= 5).astype(float)
+    if "practiced_sport" in binary_vars:
+        daily["practiced_sport"] = pd.to_numeric(daily["practiced_sport"], errors="coerce")
     if daily.duplicated(["user", "date_time"]).any():
-        daily = daily.groupby(["user", "date_time"], as_index=False)[VARIABLES].mean()
+        daily = daily.groupby(["user", "date_time"], as_index=False)[cols].mean()
 
     pieces = []
     owners = []
@@ -104,7 +119,10 @@ def build_days() -> dict:
         idx = pd.date_range(row.date_start, row.date_end, freq="D")
         sub = daily.loc[daily["user"] == row.user_id].drop_duplicates("date_time").set_index("date_time")
         absent += int((~idx.isin(sub.index)).sum())
-        aligned = sub.reindex(idx)[VARIABLES].to_numpy(dtype=float)
+        aligned = sub.reindex(idx)
+        if "weekend" in binary_vars:
+            aligned["weekend"] = (idx.dayofweek >= 5).astype(float)
+        aligned = aligned[cols].to_numpy(dtype=float)
         if len(aligned) != int(row.n_days):
             raise SystemExit(f"{row.user_id}: window length {len(aligned)} != {row.n_days}")
         pieces.append(aligned)
@@ -112,11 +130,13 @@ def build_days() -> dict:
 
     values = np.vstack(pieces)
     user = np.concatenate(owners)
-    observed = np.isfinite(values)
-    for name in POSITIVE:
-        column = VARIABLES.index(name)
-        ok = observed[:, column]
-        values[ok, column] = np.log1p(values[ok, column])
+    cont_idx = [cols.index(name) for name in CONTINUOUS_VARIABLES]
+    observed = np.isfinite(values[:, cont_idx])
+    if use_log1p:
+        for name in POSITIVE:
+            column = cols.index(name)
+            ok = np.isfinite(values[:, column])
+            values[ok, column] = np.log1p(values[ok, column])
 
     uniq, start, counts = np.unique(user, return_index=True, return_counts=True)
     slices = {
@@ -131,8 +151,9 @@ def build_days() -> dict:
         "days_all_eight_missing_after_clip": int(all_missing.sum()),
         "fraction_all_eight_missing_after_clip": float(all_missing.mean()),
         "observed_fraction_by_variable": {
-            name: float(observed[:, j].mean()) for j, name in enumerate(VARIABLES)
+            name: float(np.isfinite(values[:, j]).mean()) for j, name in enumerate(cols)
         },
+        "binary_variables": binary_vars,
     }
     return {"X": values, "user": user, "slices": slices, "all_missing": all_missing, "coverage": coverage}
 
@@ -558,10 +579,52 @@ def summarize() -> None:
 
 
 def main() -> None:
-    global DAYS, CLINICAL, PARTITIONS, SEEDS, PAIRS
+    global DAYS, CLINICAL, PARTITIONS, SEEDS, PAIRS, OUT, USE_LOG1P, USE_BINARIES, VARIABLES, BINARY_SET
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--no-log1p",
+        action="store_true",
+        help="Skip log1p on the seven positive variables; clip + fold scaling unchanged.",
+    )
+    parser.add_argument(
+        "--with-binaries",
+        action="store_true",
+        help="Add weekend and practiced_sport (same 10 features as the frozen VQ-VAE).",
+    )
+    parser.add_argument(
+        "--with-sport",
+        action="store_true",
+        help="Add practiced_sport only (9 features; no weekend).",
+    )
+    args = parser.parse_args()
+    USE_LOG1P = not args.no_log1p
+    if args.with_binaries and args.with_sport:
+        raise SystemExit("use either --with-binaries or --with-sport, not both")
+    if args.with_binaries:
+        BINARY_SET = list(BINARY_VARIABLES)
+    elif args.with_sport:
+        BINARY_SET = ["practiced_sport"]
+    else:
+        BINARY_SET = []
+    USE_BINARIES = bool(BINARY_SET)
+    VARIABLES = list(CONTINUOUS_VARIABLES) + list(BINARY_SET)
+    if args.no_log1p and args.with_binaries:
+        OUT = ROOT / "results/vq-vae/training_provenance/hdo_only_nolog1p_binaries"
+    elif args.no_log1p and args.with_sport:
+        OUT = ROOT / "results/vq-vae/training_provenance/hdo_only_nolog1p_sport"
+    elif args.no_log1p:
+        OUT = ROOT / "results/vq-vae/training_provenance/hdo_only_nolog1p"
+    elif args.with_binaries:
+        OUT = ROOT / "results/vq-vae/training_provenance/hdo_only_binaries"
+    elif args.with_sport:
+        OUT = ROOT / "results/vq-vae/training_provenance/hdo_only_sport"
     OUT.mkdir(parents=True, exist_ok=True)
-    print("Building the day matrix", flush=True)
-    DAYS = build_days()
+    print(
+        f"Building the day matrix (log1p={USE_LOG1P}, binaries={BINARY_SET}, "
+        f"p={len(VARIABLES)}) -> {OUT}",
+        flush=True,
+    )
+    DAYS = build_days(use_log1p=USE_LOG1P, binary_vars=BINARY_SET)
     patient_ids = set(DAYS["slices"])
     seeds, partitions = load_partitions()
     if set().union(*[set(frame["id"]) for frame in partitions.values()]) != patient_ids:
@@ -576,6 +639,15 @@ def main() -> None:
     PARTITIONS = partitions
     SEEDS = seeds
     PAIRS = sap_landmark_pairs()
+    transform_txt = (
+        "No log1p. Raw clipped continuous values. Mean and standard deviation of the "
+        "observed training-fold values. A missing value is 0 after that scaling, the training mean."
+        if not USE_LOG1P
+        else (
+            "log1p on the seven positive variables. Mean and standard deviation of the "
+            "observed training-fold values. A missing value is 0 after that scaling, the training mean."
+        )
+    )
     manifest = {
         "status": "fitted",
         "algorithm": "k-means",
@@ -587,10 +659,10 @@ def main() -> None:
         "random_state": "lda_seed of the SAP repeat. One initialisation, not a search over starts.",
         "variables": VARIABLES,
         "clip": "scripts/vqvae/constants.py CLIP_INFO",
-        "transform": (
-            "log1p on the seven positive variables. Mean and standard deviation of the "
-            "observed training-fold values. A missing value is 0 after that scaling, the training mean."
-        ),
+        "use_log1p": USE_LOG1P,
+        "use_binaries": USE_BINARIES,
+        "binary_variables": BINARY_SET,
+        "transform": transform_txt,
         "days": (
             "The calendar window of user_embeddings_checked_DB1_a0_summary.csv. "
             "Its length matches the embedding sequence used by the external-vocabulary alarm."

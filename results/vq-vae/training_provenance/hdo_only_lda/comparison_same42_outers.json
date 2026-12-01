@@ -1,0 +1,28 @@
+{
+  "n_outers": 42,
+  "aggregation": "mean of per-repeat means, restricted to the 42 outer refits where HDO-only could assign 3/3",
+  "hdo_only": {
+    "AUROC": 0.6181147522363715,
+    "sensitivity": 0.45701480517900805,
+    "specificity": 0.6916510721840167,
+    "lead": 91.75
+  },
+  "external_same_42": {
+    "AUROC": 0.62028608444205,
+    "sensitivity": 0.6547640196244299,
+    "specificity": 0.5148606472465801,
+    "lead": 94.36583333333334
+  },
+  "difference_hdo_minus_external": {
+    "AUROC": -0.0021713322056785556,
+    "sensitivity": -0.19774921444542182,
+    "specificity": 0.17679042493743657,
+    "lead": -2.6158333333333417
+  },
+  "note_external_all_50": {
+    "AUROC": 0.617335,
+    "sensitivity": 0.638461,
+    "specificity": 0.524307,
+    "lead": 95.25
+  }
+}

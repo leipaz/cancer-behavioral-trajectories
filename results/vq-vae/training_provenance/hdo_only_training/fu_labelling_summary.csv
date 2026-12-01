@@ -1,0 +1,3 @@
+arm,n_outers,n_labelled,label_rate,mean_pfs_gap,median_pfs_gap
+external_lda,50,50,1.0,0.2561332072193247,0.25562675911752725
+kmeans_only,50,50,1.0,0.2949013267708746,0.28417292151619755

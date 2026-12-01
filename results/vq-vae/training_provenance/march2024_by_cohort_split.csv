@@ -1,25 +1,22 @@
-cohort,split,participants,raw_rows,observed_days,first_day,last_day
-Eating disorders,train,1723,337483,211734,2020-04-06,2024-03-13
-Eating disorders,val,757,157216,98965,2020-04-03,2024-03-13
-Eating disorders,test,0,0,0,,
-Cancer patients,train,60,10928,10511,2021-07-27,2024-03-13
-Cancer patients,val,23,3585,3300,2021-11-10,2024-03-13
-Cancer patients,test,0,0,0,,
-Prevention of cognitive impairment,train,123,3297,2834,2023-09-19,2024-03-13
-Prevention of cognitive impairment,val,58,2111,1970,2023-09-25,2024-03-13
-Prevention of cognitive impairment,test,0,0,0,,
-Cognitive impairment follow-up,train,10,1685,776,2023-03-16,2024-03-13
-Cognitive impairment follow-up,val,5,863,526,2023-04-17,2024-03-13
-Cognitive impairment follow-up,test,0,0,0,,
-Suicide prevention,train,1565,328705,224631,2016-01-01,2024-03-13
-Suicide prevention,val,662,142994,91220,2016-01-01,2024-03-13
-Suicide prevention,test,320,82275,58998,2016-01-01,2024-03-13
-HIV,train,17,5285,3706,2022-08-30,2024-03-13
-HIV,val,7,3133,2164,2022-09-01,2024-03-12
-HIV,test,0,0,0,,
-Depression / anxiety disorders,train,113,21274,15166,2022-10-27,2024-03-13
-Depression / anxiety disorders,val,36,6151,4491,2022-10-27,2024-03-13
-Depression / anxiety disorders,test,0,0,0,,
-Bipolar disorder,train,37,9019,3880,2019-10-04,2024-01-05
-Bipolar disorder,val,15,6229,3819,2019-10-06,2023-05-06
-Bipolar disorder,test,0,0,0,,
+set,cohort,participants,raw_rows,observed_days,first_day,last_day,published_n,split
+train,Suicide prevention,1569,329079,224712,2016-01-01,2024-03-13,2555,train
+train,Eating disorders,1717,337104,211649,2020-04-06,2024-03-13,2464,train
+train,Prevention of cognitive impairment,123,3297,2834,2023-09-19,2024-03-13,182,train
+train,Depression / anxiety disorders,113,21274,15166,2022-10-27,2024-03-13,149,train
+train,Bipolar disorder,36,8935,3880,2019-10-04,2024-01-05,51,train
+train,HIV,17,5285,3706,2022-08-30,2024-03-13,24,train
+train,Cognitive impairment follow-up,10,1685,776,2023-03-16,2024-03-13,15,train
+validation,Suicide prevention,666,143129,91304,2016-01-01,2024-03-13,2555,validation
+validation,Eating disorders,747,156603,98664,2020-04-03,2024-03-13,2464,validation
+validation,Prevention of cognitive impairment,59,2429,2190,2022-11-28,2024-03-13,182,validation
+validation,Depression / anxiety disorders,36,6151,4491,2022-10-27,2024-03-13,149,validation
+validation,Bipolar disorder,15,6229,3819,2019-10-06,2023-05-06,51,validation
+validation,HIV,7,3133,2164,2022-09-01,2024-03-12,24,validation
+validation,Cognitive impairment follow-up,5,863,526,2023-04-17,2024-03-13,15,validation
+test,Suicide prevention,320,82275,59024,2016-01-01,2024-03-13,2555,test
+test,Eating disorders,0,0,0,,,2464,test
+test,Prevention of cognitive impairment,0,0,0,,,182,test
+test,Depression / anxiety disorders,0,0,0,,,149,test
+test,Bipolar disorder,0,0,0,,,51,test
+test,HIV,0,0,0,,,24,test
+test,Cognitive impairment follow-up,0,0,0,,,15,test

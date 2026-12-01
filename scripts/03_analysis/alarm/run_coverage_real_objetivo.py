@@ -584,8 +584,8 @@ def main() -> None:
         "sport_rule": SPORT_RULE,
         "frozen_load": "stored AUC_W from results/alarm/base_analysis/decision_points_collapsed.csv; alarm = load >= 1.0596384140662845",
         "progressions": "one progression per patient; n_progressions = patients with at least one positive 120-day horizon in the cell",
-        "zeros": "Observed zeros count as data after the range clip; values below the clip floor are blank. practiced_sport has no clip of its own. It is counted only when activity_walking survived [120, 15000] s. A stored sport value on a day whose walking was removed by that filter is missing. A stored 0 with raw walking and running both empty is already missing. This rule is applied before bands, the variable table, centre and tumour means, continuous coverage, and the availability indicators.",
-        "variable_table_denominator": "Same 90-day windows. Variable coverage_on_row divides by days that have a daily row (pct_days_with_row), not by all 90 calendar days. cov_practiced_sport counts only days whose walking survived the activity filter.",
+        "zeros": "Observed zeros count as data after the range clip; values below the clip floor are blank. practiced_sport has no clip of its own. It is counted only when at least one activity_* column (walking, running, vehicle) has a value that day in the daily file; otherwise it is missing. It need not match the coverage of activity_walking after the VQ-VAE filter. This rule is applied before bands, the variable table, centre and tumour means, continuous coverage, and the availability indicators.",
+        "variable_table_denominator": "Same 90-day windows. Variable coverage_on_row divides by days that have a daily row (pct_days_with_row), not by all 90 calendar days. cov_practiced_sport counts only days with a recorded activity.",
         "uncertainty": f"Patient-clustered bootstrap, n={N_BOOT}, seed={BOOT_SEED}",
         "comparator_block": "Not run here; coordinate with comparator pack (availability vs DCABP vs DCABP+availability).",
     }

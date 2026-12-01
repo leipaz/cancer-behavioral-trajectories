@@ -1,8 +1,8 @@
 # Provenance — sensitivity missingness
 
 - Pipeline cohort (mask → VQ-VAE → LDA): all DB1 daily patients (n=175)
-- Sport rule: practiced_sport_walking_gate_but_stored_ones_kept. Applied before the baseline missingness count and before the extra mask.
-- A stored 1 is always kept. A stored 0 stays observed only when activity_walking survived 120–15000 seconds.
+- Sport rule: practiced_sport_counts_only_when_any_activity_recorded. Applied before the baseline missingness count and before the extra mask.
+- practiced_sport is observed only when at least one activity_* column has a value that day (every stored 1 has one).
 - Mask applied before VQ-VAE imputation; learned parameters frozen
 - Alarm / landmark metrics: the 1013 decisions in objetivo.csv (114 / 155+ / 858−)
 - Alarm denominator in every scenario/seed: 1013 loads
@@ -14,4 +14,4 @@
 - Rates: [0.1, 0.2, 0.3, 0.4, 0.5]
 - Script: `scripts/03_analysis/alarm/run_sensitivity_db1_objetivo.py`
 - Report: `scripts/03_analysis/alarm/build_punto1_informe.py`
-- Run directory: `results/missingness/ramp_db1_175_sport_keep1`
+- Run directory: `results/missingness/ramp_db1_175_sport_anyactivity`

@@ -1,0 +1,6 @@
+outer_fold,threshold,reason,n_tied,n_decisions,n_positive,n_negative,sensitivity,specificity,youden,tie_rule,time,horizon_days,comparison
+0,,sin positivos o sin negativos,,,,,,,,,,,
+1,1.1666666666666665,,1.0,237.0,47.0,190.0,0.8723404255319149,0.531578947368421,0.4039193729003361,menor corte,Tiempo_obs_digital,120.0,1013 every 30 days
+2,0.5,,1.0,178.0,30.0,148.0,0.9666666666666667,0.15540540540540537,0.12207207207207205,menor corte,Tiempo_obs_digital,120.0,1013 every 30 days
+3,,sin positivos o sin negativos,,,,,,,,,,,
+4,,sin positivos o sin negativos,,,,,,,,,,,

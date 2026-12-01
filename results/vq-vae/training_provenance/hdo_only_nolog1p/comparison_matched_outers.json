@@ -1,0 +1,23 @@
+{
+  "n_outers_scored": 49,
+  "n_refits_reserved": 1,
+  "aggregation": "mean of per-repeat means over outers scored by k-means-only (no log1p)",
+  "kmeans_only_nolog1p": {
+    "AUROC": 0.5673812532025048,
+    "sensitivity": 0.6599258119268985,
+    "specificity": 0.4174277676193424,
+    "lead": 95.95
+  },
+  "external_same_outers": {
+    "AUROC": 0.6196816999107078,
+    "sensitivity": 0.6490065974544861,
+    "specificity": 0.5181622562402023,
+    "lead": 95.3
+  },
+  "difference_kmeans_minus_external": {
+    "AUROC": -0.052300446708203,
+    "sensitivity": 0.010919214472412397,
+    "specificity": -0.10073448862085987,
+    "lead": 0.6500000000000057
+  }
+}

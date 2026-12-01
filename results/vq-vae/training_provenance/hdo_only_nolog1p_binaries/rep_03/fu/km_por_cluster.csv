@@ -1,0 +1,151 @@
+model,outer_fold,inner_fold,n_train_patients_in_curve,topic,n,events,pfs_365,rmst_365,supported_365,etiqueta,criterio
+outer_0_inner_0,0,0,102,0,5,3,0.2666666666666667,266.26666666666665,True,,no estimable
+outer_0_inner_0,0,0,102,1,0,0,,,False,,no estimable
+outer_0_inner_0,0,0,102,2,25,9,0.6919006919006919,312.4524148690815,True,,no estimable
+outer_0_inner_0,0,0,102,3,0,0,,,False,,no estimable
+outer_0_inner_0,0,0,102,4,14,3,0.8357142857142857,332.6714285714286,True,,no estimable
+outer_0_inner_0,0,0,102,5,58,19,0.6492582564000713,305.25834280430445,True,,no estimable
+outer_0_inner_1,0,1,102,0,3,1,0.6666666666666667,294.33333333333337,True,,sin soporte a 365
+outer_0_inner_1,0,1,102,1,1,0,,365.0,False,,sin soporte a 365
+outer_0_inner_1,0,1,102,2,54,19,0.7127114210458543,310.869644393711,True,,sin soporte a 365
+outer_0_inner_1,0,1,102,3,7,3,0.42857142857142866,290.5714285714286,True,,sin soporte a 365
+outer_0_inner_1,0,1,102,4,13,5,0.7342657342657343,306.46153846153845,True,,sin soporte a 365
+outer_0_inner_1,0,1,102,5,24,8,0.7349308300395256,320.25992259552044,True,,sin soporte a 365
+outer_0_inner_2,0,2,102,0,31,10,0.6872981827609778,302.0920667354424,True,,no estimable
+outer_0_inner_2,0,2,102,1,0,0,,,False,,no estimable
+outer_0_inner_2,0,2,102,2,58,20,0.6680641289618638,316.7758634739773,True,,no estimable
+outer_0_inner_2,0,2,102,3,0,0,,,False,,no estimable
+outer_0_inner_2,0,2,102,4,1,1,0.0,153.0,True,,no estimable
+outer_0_inner_2,0,2,102,5,12,3,0.8181818181818181,314.45454545454544,True,,no estimable
+outer_0_inner_3,0,3,102,0,2,1,0.0,209.0,True,,no estimable
+outer_0_inner_3,0,3,102,1,26,5,0.8173452956061652,323.47941108810676,True,,no estimable
+outer_0_inner_3,0,3,102,2,57,23,0.6540996020209794,295.3506296796686,True,,no estimable
+outer_0_inner_3,0,3,102,3,3,1,0.6666666666666667,294.33333333333337,True,,no estimable
+outer_0_inner_3,0,3,102,4,14,4,0.8253968253968254,331.73809523809524,True,,no estimable
+outer_0_inner_3,0,3,102,5,0,0,,,False,,no estimable
+outer_0_refit,0,refit,136,0,39,12,0.708133301300514,311.77191617186577,True,,no estimable
+outer_0_refit,0,refit,136,1,7,4,0.23809523809523817,248.52380952380955,True,,no estimable
+outer_0_refit,0,refit,136,2,72,25,0.6881055437780896,309.70118005490417,True,,no estimable
+outer_0_refit,0,refit,136,3,0,0,,,False,,no estimable
+outer_0_refit,0,refit,136,4,0,0,,,False,,no estimable
+outer_0_refit,0,refit,136,5,18,5,0.8116319444444444,323.41666666666663,True,,no estimable
+outer_1_inner_0,1,0,102,0,2,1,0.5,259.0,True,U,pfs_365
+outer_1_inner_0,1,0,102,1,54,19,0.6752676516069389,298.58132004079016,True,U,pfs_365
+outer_1_inner_0,1,0,102,2,11,5,0.7792207792207793,322.3116883116883,True,F,pfs_365
+outer_1_inner_0,1,0,102,3,25,7,0.7485477908818872,313.1531640556241,True,F,pfs_365
+outer_1_inner_0,1,0,102,4,1,0,1.0,365.0,True,F,pfs_365
+outer_1_inner_0,1,0,102,5,9,3,0.5925925925925926,310.2962962962963,True,U,pfs_365
+outer_1_inner_1,1,1,102,0,10,5,0.5142857142857143,310.24285714285713,True,,no estimable
+outer_1_inner_1,1,1,102,1,56,21,0.6571992269472178,306.6651551334233,True,,no estimable
+outer_1_inner_1,1,1,102,2,14,5,0.8441558441558441,333.7857142857143,True,,no estimable
+outer_1_inner_1,1,1,102,3,20,5,0.8657407407407407,346.69444444444446,True,,no estimable
+outer_1_inner_1,1,1,102,4,0,0,,,False,,no estimable
+outer_1_inner_1,1,1,102,5,2,0,1.0,365.0,True,,no estimable
+outer_1_inner_2,1,2,101,0,54,22,0.6478641092893241,309.20006330644145,True,,no estimable
+outer_1_inner_2,1,2,101,1,31,9,0.6471162377994676,313.2152839396628,True,,no estimable
+outer_1_inner_2,1,2,101,2,0,0,,,False,,no estimable
+outer_1_inner_2,1,2,101,3,12,2,0.8888888888888888,347.77777777777777,True,,no estimable
+outer_1_inner_2,1,2,101,4,0,0,,,False,,no estimable
+outer_1_inner_2,1,2,101,5,4,2,0.6666666666666667,362.3333333333333,True,,no estimable
+outer_1_inner_3,1,3,103,0,51,19,0.6055695741080049,305.121589327219,True,,no estimable
+outer_1_inner_3,1,3,103,1,30,8,0.7657915340049063,330.06792760582493,True,,no estimable
+outer_1_inner_3,1,3,103,2,0,0,,,False,,no estimable
+outer_1_inner_3,1,3,103,3,13,4,0.8205128205128205,329.84615384615387,True,,no estimable
+outer_1_inner_3,1,3,103,4,3,1,0.6666666666666667,294.33333333333337,True,,no estimable
+outer_1_inner_3,1,3,103,5,6,3,0.5555555555555557,305.5555555555556,True,,no estimable
+outer_1_refit,1,refit,136,0,19,6,0.8039021164021164,329.2857142857143,True,,no estimable
+outer_1_refit,1,refit,136,1,10,4,0.6000000000000001,328.95,True,,no estimable
+outer_1_refit,1,refit,136,2,72,27,0.6517036201856585,304.51494474774336,True,,no estimable
+outer_1_refit,1,refit,136,3,0,0,,,False,,no estimable
+outer_1_refit,1,refit,136,4,35,10,0.7440516702548787,323.20214436187695,True,,no estimable
+outer_1_refit,1,refit,136,5,0,0,,,False,,no estimable
+outer_2_inner_0,2,0,101,0,44,13,0.7948615479812305,332.83668628592056,True,,no estimable
+outer_2_inner_0,2,0,101,1,0,0,,,False,,no estimable
+outer_2_inner_0,2,0,101,2,6,3,0.41666666666666674,285.0,True,,no estimable
+outer_2_inner_0,2,0,101,3,48,18,0.5640037146844735,292.9990990578341,True,,no estimable
+outer_2_inner_0,2,0,101,4,3,1,0.6666666666666667,294.33333333333337,True,,no estimable
+outer_2_inner_0,2,0,101,5,0,0,,,False,,no estimable
+outer_2_inner_1,2,1,102,0,3,1,0.6666666666666667,294.33333333333337,True,,no estimable
+outer_2_inner_1,2,1,102,1,0,0,,,False,,no estimable
+outer_2_inner_1,2,1,102,2,9,2,0.8888888888888888,327.55555555555554,True,,no estimable
+outer_2_inner_1,2,1,102,3,1,0,1.0,365.0,True,,no estimable
+outer_2_inner_1,2,1,102,4,41,13,0.7515222752941053,326.6653495093608,True,,no estimable
+outer_2_inner_1,2,1,102,5,48,20,0.5313430191282642,285.0310240260928,True,,no estimable
+outer_2_inner_2,2,2,103,0,59,20,0.6588840516043555,315.2350906142638,True,F,pfs_365
+outer_2_inner_2,2,2,103,1,11,5,0.6428571428571429,311.2714285714286,True,U,pfs_365
+outer_2_inner_2,2,2,103,2,19,5,0.6560257177033493,317.5548103212577,True,U,pfs_365
+outer_2_inner_2,2,2,103,3,1,0,1.0,365.0,True,F,pfs_365
+outer_2_inner_2,2,2,103,4,10,2,0.9,337.5,True,F,pfs_365
+outer_2_inner_2,2,2,103,5,3,3,0.33333333333333337,310.33333333333337,True,U,pfs_365
+outer_2_inner_3,2,3,102,0,2,0,1.0,365.0,True,,no estimable
+outer_2_inner_3,2,3,102,1,44,18,0.6665859093766071,312.97589714873436,True,,no estimable
+outer_2_inner_3,2,3,102,2,35,10,0.7011582167832169,321.3105757878485,True,,no estimable
+outer_2_inner_3,2,3,102,3,0,0,,,False,,no estimable
+outer_2_inner_3,2,3,102,4,10,3,0.75,317.70000000000005,True,,no estimable
+outer_2_inner_3,2,3,102,5,11,4,0.6734006734006733,290.49158249158245,True,,no estimable
+outer_2_refit,2,refit,136,0,3,1,0.6666666666666667,294.33333333333337,True,,no estimable
+outer_2_refit,2,refit,136,1,1,0,1.0,365.0,True,,no estimable
+outer_2_refit,2,refit,136,2,61,25,0.5591607295941632,299.85880692848497,True,,no estimable
+outer_2_refit,2,refit,136,3,56,16,0.7722815749891526,327.7167295480507,True,,no estimable
+outer_2_refit,2,refit,136,4,15,5,0.7272727272727273,304.6787878787879,True,,no estimable
+outer_2_refit,2,refit,136,5,0,0,,,False,,no estimable
+outer_3_inner_0,3,0,101,0,0,0,,,False,,no estimable
+outer_3_inner_0,3,0,101,1,51,18,0.7080210318142383,322.31984919261305,True,,no estimable
+outer_3_inner_0,3,0,101,2,9,4,0.5714285714285715,269.7777777777778,True,,no estimable
+outer_3_inner_0,3,0,101,3,0,0,,,False,,no estimable
+outer_3_inner_0,3,0,101,4,14,4,0.8461538461538461,322.2307692307692,True,,no estimable
+outer_3_inner_0,3,0,101,5,27,8,0.6877324414715719,309.0131906354515,True,,no estimable
+outer_3_inner_1,3,1,104,0,11,1,1.0,365.0,True,,no estimable
+outer_3_inner_1,3,1,104,1,0,0,,,False,,no estimable
+outer_3_inner_1,3,1,104,2,6,4,0.41666666666666674,285.0,True,,no estimable
+outer_3_inner_1,3,1,104,3,58,18,0.6944829118741805,308.08446625723934,True,,no estimable
+outer_3_inner_1,3,1,104,4,0,0,,,False,,no estimable
+outer_3_inner_1,3,1,104,5,29,12,0.5806984164903419,310.8371143607945,True,,no estimable
+outer_3_inner_2,3,2,101,0,11,4,0.6666666666666666,285.99999999999994,True,,no estimable
+outer_3_inner_2,3,2,101,1,9,4,0.6481481481481481,281.59259259259255,True,,no estimable
+outer_3_inner_2,3,2,101,2,51,17,0.6535358910095752,321.4703740061514,True,,no estimable
+outer_3_inner_2,3,2,101,3,1,0,1.0,365.0,True,,no estimable
+outer_3_inner_2,3,2,101,4,29,10,0.7267361111111111,325.23153935185184,True,,no estimable
+outer_3_inner_2,3,2,101,5,0,0,,,False,,no estimable
+outer_3_inner_3,3,3,102,0,49,19,0.6270349422663803,317.23589716478705,True,,no estimable
+outer_3_inner_3,3,3,102,1,31,10,0.7131615187881173,319.68944848842546,True,,no estimable
+outer_3_inner_3,3,3,102,2,0,0,,,False,,no estimable
+outer_3_inner_3,3,3,102,3,0,0,,,False,,no estimable
+outer_3_inner_3,3,3,102,4,15,4,0.8461538461538461,322.2307692307692,True,,no estimable
+outer_3_inner_3,3,3,102,5,7,1,1.0,365.0,True,,no estimable
+outer_3_refit,3,refit,136,0,39,13,0.7016375981893224,319.5390523528455,True,,no estimable
+outer_3_refit,3,refit,136,1,18,5,0.7954545454545454,317.9204545454545,True,,no estimable
+outer_3_refit,3,refit,136,2,0,0,,,False,,no estimable
+outer_3_refit,3,refit,136,3,11,4,0.6734006734006733,290.49158249158245,True,,no estimable
+outer_3_refit,3,refit,136,4,0,0,,,False,,no estimable
+outer_3_refit,3,refit,136,5,68,24,0.669251955835856,318.2639244956652,True,,no estimable
+outer_4_inner_0,4,0,101,0,20,6,0.7482300980752994,314.3777089783282,True,,no estimable
+outer_4_inner_0,4,0,101,1,2,1,0.5,303.0,True,,no estimable
+outer_4_inner_0,4,0,101,2,0,0,,,False,,no estimable
+outer_4_inner_0,4,0,101,3,51,19,0.662162746500361,302.61506891080984,True,,no estimable
+outer_4_inner_0,4,0,101,4,23,6,0.7254545454545455,315.6809090909091,True,,no estimable
+outer_4_inner_0,4,0,101,5,5,2,0.75,326.0,True,,no estimable
+outer_4_inner_1,4,1,101,0,6,1,1.0,365.0,True,,no estimable
+outer_4_inner_1,4,1,101,1,51,22,0.5893174347027953,284.878162043646,True,,no estimable
+outer_4_inner_1,4,1,101,2,0,0,,,False,,no estimable
+outer_4_inner_1,4,1,101,3,30,7,0.6596701649175412,316.07560505461555,True,,no estimable
+outer_4_inner_1,4,1,101,4,14,4,0.7503607503607502,319.46320346320346,True,,no estimable
+outer_4_inner_1,4,1,101,5,0,0,,,False,,no estimable
+outer_4_inner_2,4,2,104,0,57,21,0.6442792835425362,304.12587148638806,True,,no estimable
+outer_4_inner_2,4,2,104,1,0,0,,,False,,no estimable
+outer_4_inner_2,4,2,104,2,26,6,0.7477555555555555,322.73802222222224,True,,no estimable
+outer_4_inner_2,4,2,104,3,4,2,0.5,213.5,True,,no estimable
+outer_4_inner_2,4,2,104,4,13,5,0.717948717948718,314.4102564102564,True,,no estimable
+outer_4_inner_2,4,2,104,5,4,2,0.5,287.0,True,,no estimable
+outer_4_inner_3,4,3,102,0,1,0,,365.0,False,,sin soporte a 365
+outer_4_inner_3,4,3,102,1,32,9,0.6799870506397726,313.28573170640965,True,,sin soporte a 365
+outer_4_inner_3,4,3,102,2,11,3,0.8181818181818181,314.45454545454544,True,,sin soporte a 365
+outer_4_inner_3,4,3,102,3,2,0,1.0,365.0,True,,sin soporte a 365
+outer_4_inner_3,4,3,102,4,8,2,0.6666666666666667,330.83333333333337,True,,sin soporte a 365
+outer_4_inner_3,4,3,102,5,48,20,0.6625025264356459,310.7676561640112,True,,sin soporte a 365
+outer_4_refit,4,refit,136,0,58,16,0.7323905895833007,321.6215752829496,True,,no estimable
+outer_4_refit,4,refit,136,1,8,4,0.5833333333333334,265.5625,True,,no estimable
+outer_4_refit,4,refit,136,2,0,0,,,False,,no estimable
+outer_4_refit,4,refit,136,3,62,25,0.616978016053631,298.2723579138023,True,,no estimable
+outer_4_refit,4,refit,136,4,0,0,,,False,,no estimable
+outer_4_refit,4,refit,136,5,8,1,0.8571428571428572,334.7142857142857,True,,no estimable

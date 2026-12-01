@@ -13,7 +13,7 @@ The baseline is then the frozen alarm exactly, and each scenario carries only
 the change caused by its mask. The alarm is the anchored load >= threshold.
 Topic, pUF and load-change metrics do not depend on the anchor and are unchanged.
 
-Reads the saved per-decision loads of results/missingness/ramp_db1_175_sport_keep1
+Reads the saved per-decision loads of the sensitivity run (run_sensitivity_db1_objetivo.OUT)
 (ramp and fixed gaps) and writes *_anchored.csv next to them. Nothing is re-encoded.
 """
 

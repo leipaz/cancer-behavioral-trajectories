@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Word report for missingness point 1 after the sport-zero rule.
 
-Reads the rerun in results/missingness/ramp_db1_175_sport_keep1/ and writes
+Reads the rerun in results/missingness/ramp_db1_175_sport_anyactivity/ and writes
 report.md, report.docx and the ramp figures into
 results/missingness/Sensitivity_to_artificial_missingness/.
 """
@@ -25,7 +25,7 @@ import run_missingness_ramp as ramp
 from sport_missing import ALARM_SPORT_RULE as SPORT_RULE, load_daily_for_alarm
 
 ROOT = ramp.ROOT
-RUN = ROOT / "results/missingness/ramp_db1_175_sport_keep1"
+RUN = ROOT / "results/missingness/ramp_db1_175_sport_anyactivity"
 GAPS = RUN / "fixed_gaps"
 OUT = ROOT / "results/missingness/Sensitivity_to_artificial_missingness"
 EXAMPLE_ID = 62004
@@ -420,8 +420,9 @@ def build() -> None:
     )
     style.add_text(
         doc,
-        "practiced_sport: a stored 1 is always kept. A stored 0 counts only when activity_walking survived the "
-        "filter of 120–15000 seconds; otherwise it is missing and it is not in the pool of observed cells. The extra mask is applied after that rule and before VQ-VAE imputation. "
+        "practiced_sport counts as observed only when at least one activity column (walking, running or vehicle) "
+        "has a value that day; otherwise it is missing and it is not in the pool of observed cells. Every stored 1 "
+        "has a recorded activity, so only default zeros are blanked. The extra mask is applied after that rule and before VQ-VAE imputation. "
         "VQ-VAE a0, the LDA, "
         "the F/U grouping (topics 3–5) and the threshold 1.0596384140662845 stay fixed. Seeds 101–105.",
     )
@@ -613,7 +614,7 @@ def build() -> None:
         "# Provenance — sensitivity missingness\n\n"
         "- Pipeline cohort (mask → VQ-VAE → LDA): all DB1 daily patients (n=175)\n"
         f"- Sport rule: {SPORT_RULE}. Applied before the baseline missingness count and before the extra mask.\n"
-        "- A stored 1 is always kept. A stored 0 stays observed only when activity_walking survived 120–15000 seconds.\n"
+        "- practiced_sport is observed only when at least one activity_* column has a value that day (every stored 1 has one).\n"
         "- Mask applied before VQ-VAE imputation; learned parameters frozen\n"
         "- Alarm / landmark metrics: the 1013 decisions in objetivo.csv (114 / 155+ / 858−)\n"
         "- Alarm denominator in every scenario/seed: 1013 loads\n"
@@ -632,7 +633,7 @@ def build() -> None:
         "",
         "Masks, VQ-VAE a0 and LDA run on all 175 DB1 patients. Topics, pUF, the three-block load, F/U and the alarm use the 1013 decisions in `objetivo.csv`: 114 patients, 155 positive and 858 negative.",
         "",
-        "practiced_sport: a stored 1 is always kept. A stored 0 counts only when activity_walking survived 120–15000 seconds; otherwise it is missing, so the extra mask cannot select it.",
+        "practiced_sport counts as observed only when at least one activity column (walking, running or vehicle) has a value that day; otherwise it is missing, so the extra mask cannot select it. Every stored 1 has a recorded activity.",
         "",
         "The extra mask is applied before VQ-VAE imputation. The calendar, origin, windows, frozen VQ-VAE a0, LDA, F/U (topics 3–5) and the full threshold **1.0596384140662845** stay fixed. No parameters are re-learned.",
         "",

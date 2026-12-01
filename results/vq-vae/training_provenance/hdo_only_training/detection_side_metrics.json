@@ -1,0 +1,23 @@
+{
+  "external_scored_folds": {
+    "patient_detection": 0.731,
+    "patient_false_alarm_approx": 0.688,
+    "landmark_sens": 0.638,
+    "landmark_spec": 0.524,
+    "landmark_fpr": 0.476,
+    "outer_completeness": 1.0,
+    "landmark_completeness": 1.0,
+    "detection_vs_full50": 0.731
+  },
+  "kmeans_only_nolog1p_scored_folds": {
+    "patient_detection": 0.739,
+    "patient_false_alarm_approx": 0.432,
+    "landmark_sens": 0.66,
+    "landmark_spec": 0.417,
+    "landmark_fpr": 0.583,
+    "outer_completeness": 0.98,
+    "landmark_completeness": 0.9795656465942745,
+    "detection_vs_full50": 0.724
+  },
+  "why_completeness_drops": "Outer refits labelled F/U on 50/50 folds. One outer (repeat 0, outer 3) still drops because all four inner folds failed 3/3 labelling, so no held-out Youden cut. Preprocessing: clip + fold scaling, no log1p."
+}

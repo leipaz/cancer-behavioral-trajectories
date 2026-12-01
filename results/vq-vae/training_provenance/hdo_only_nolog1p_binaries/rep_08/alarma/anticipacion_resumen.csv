@@ -1,0 +1,6 @@
+outer_fold,n_event,n_detected,median_lead,q25_lead,q75_lead,min_lead,max_lead
+0,11,0,,,,,
+1,10,0,,,,,
+2,6,6,94.5,92.25,96.0,9.0,118.0
+3,10,0,,,,,
+4,8,0,,,,,

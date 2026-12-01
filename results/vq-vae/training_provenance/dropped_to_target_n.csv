@@ -1,0 +1,8 @@
+user,cohort,raw_rows,observed_days,first_day,last_day,n_days,services
+6982,Suicide prevention,2,0,2023-11-14,2023-11-23,2,72
+6978,Eating disorders,106,0,2023-11-29,2024-03-13,106,32
+6974,Eating disorders,1,0,2023-12-03,2023-12-03,1,71
+6967,Eating disorders,3,0,2022-12-22,2023-01-01,3,35
+6965,Eating disorders,1,0,2022-10-31,2022-10-31,1,36
+6960,Eating disorders,48,0,2023-12-04,2024-03-10,48,36
+6228,Bipolar disorder,84,0,2020-06-04,2020-09-02,84,15

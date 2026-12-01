@@ -1,0 +1,2 @@
+outer_fold,role,n_decisions,TP,FN,FP,TN,sensitivity,specificity,PPV,NPV,AUROC,patients_with_event,patients_detected,patients_false_alarm
+3,held_out,431,36,28,154,213,0.5625,0.5803814713896458,0.18947368421052632,0.8838174273858921,0.518392370572207,19,13,16

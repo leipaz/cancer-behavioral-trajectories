@@ -1,0 +1,4 @@
+arm,outers_scored,outers_dropped,landmark_slots_total,landmark_slots_scored,landmark_slots_dropped,frac_landmarks_dropped,mean_landmarks_kept_per_repeat,mean_frac_dropped_per_repeat
+external,50,0,10130,10130,0,0.0,1013.0,
+kmeans_lda,42,8,10130,8420,1710,0.1688055281342547,842.0,0.16880552813425467
+kmeans_only,37,13,10130,7462,2668,0.2633761105626851,746.2,0.26337611056268506

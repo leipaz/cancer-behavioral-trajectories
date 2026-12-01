@@ -1,0 +1,5 @@
+model,outer_fold,inner_fold,criterio
+outer_1_inner_0,1,0,no estimable
+outer_1_inner_2,1,2,no estimable
+outer_3_inner_2,3,2,no estimable
+outer_3_inner_3,3,3,sin soporte a 365

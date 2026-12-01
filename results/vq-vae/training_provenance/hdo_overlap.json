@@ -1,9 +1,115 @@
 {
-  "participants": 175,
-  "raw_rows": 51972,
-  "observed_days": 48048,
-  "first_day": "2023-02-16",
-  "last_day": "2025-10-22",
-  "ids_in_user_splits": 0,
-  "ids_in_eb2_daily": 0
+  "source": "data/daily_summaries/vq_vae_train/vqvae_leire/daily_summary_eb2.csv",
+  "partitions": [
+    "data/daily_summaries/vq_vae_train/vqvae_leire/train_0.csv",
+    "data/daily_summaries/vq_vae_train/vqvae_leire/validation_0.csv",
+    "data/daily_summaries/vq_vae_train/vqvae_leire/test_0.csv"
+  ],
+  "scope": "psychiatric training corpus; oncology service codes excluded",
+  "remap_note": "Locked remap: code 34 \u2192 prevention of cognitive impairment; code 72 \u2192 suicide prevention. Excess patients dropped to TABLE_S3_N.",
+  "oncology_excluded": {
+    "excluded_cohort": "Cancer patients",
+    "table_s3_n": 93,
+    "participants_in_extract": 83,
+    "raw_rows": 14513,
+    "observed_days": 13811,
+    "service_codes": "4 7 8 9 10 11 12 13 14 21 63",
+    "reason": "Oncology services in the March 2024 extract are not part of the psychiatric training corpus characterized here, and they are not HDO.",
+    "overlap_hdo": 0
+  },
+  "service_to_cohort_psychiatric": {
+    "0": "Prevention of cognitive impairment",
+    "1": "Cognitive impairment follow-up",
+    "2": "Suicide prevention",
+    "3": "HIV",
+    "15": "Bipolar disorder",
+    "16": "Depression / anxiety disorders",
+    "17": "Eating disorders",
+    "18": "Suicide prevention",
+    "23": "Suicide prevention",
+    "28": "Eating disorders",
+    "29": "Eating disorders",
+    "30": "Eating disorders",
+    "31": "Eating disorders",
+    "32": "Eating disorders",
+    "33": "Eating disorders",
+    "34": "Prevention of cognitive impairment",
+    "35": "Eating disorders",
+    "36": "Eating disorders",
+    "37": "Eating disorders",
+    "65": "Prevention of cognitive impairment",
+    "66": "Prevention of cognitive impairment",
+    "67": "Prevention of cognitive impairment",
+    "68": "Prevention of cognitive impairment",
+    "69": "Prevention of cognitive impairment",
+    "70": "Eating disorders",
+    "71": "Eating disorders",
+    "72": "Suicide prevention",
+    "73": "Eating disorders",
+    "74": "Prevention of cognitive impairment"
+  },
+  "participants_full_extract": 5530,
+  "participants_psychiatric_corpus": 5440,
+  "participants_oncology_excluded": 83,
+  "user_uid_psychiatric": 5432,
+  "raw_rows_psychiatric": 1107475,
+  "observed_days_psychiatric": 724880,
+  "first_day": "2016-01-01",
+  "last_day": "2024-03-13",
+  "user_min": 14,
+  "user_max": 6981,
+  "hdo_participants": 175,
+  "hdo_id_range": [
+    11001,
+    93002
+  ],
+  "user_overlap_hdo_psychiatric": 0,
+  "user_uid_overlap_hdo_psychiatric": 0,
+  "user_overlap_hdo_full_extract": 0,
+  "user_uid_overlap_hdo_full_extract": 0,
+  "user_overlap_hdo_oncology_excluded": 0,
+  "valset_candidates": 48,
+  "user_overlap_valset": 0,
+  "user_uid_overlap_valset": 0,
+  "valset_with_daily": 42,
+  "user_overlap_db3_daily": 0,
+  "user_uid_overlap_db3_daily": 0,
+  "shared_two_cohorts": {
+    "user": 5906,
+    "codes": [
+      17,
+      23
+    ],
+    "cohorts": [
+      "Eating disorders",
+      "Suicide prevention"
+    ]
+  },
+  "length_filter": {
+    "train_min_length": 257,
+    "validation_min_length": 256,
+    "test": "all test participants retained",
+    "train_participants_full_lists": 1063,
+    "validation_participants_full_lists": 484,
+    "test_participants": 320,
+    "train_participants_psychiatric": 1063,
+    "validation_participants_psychiatric": 484
+  },
+  "fixed_cohort_n": {
+    "Suicide prevention": 2555,
+    "Eating disorders": 2464,
+    "Prevention of cognitive impairment": 182,
+    "Depression / anxiety disorders": 149,
+    "Bipolar disorder": 51,
+    "HIV": 24,
+    "Cognitive impairment follow-up": 15
+  },
+  "dropped_to_target_n": 7,
+  "adequacy_cohorts": [
+    "Depression / anxiety disorders",
+    "Eating disorders",
+    "Prevention of cognitive impairment",
+    "Suicide prevention"
+  ],
+  "cohort_rule": "Seven psychiatric programmes at fixed N after remap 34/72 and shortest-follow-up trim; cancer excluded; adequacy uses four of them."
 }

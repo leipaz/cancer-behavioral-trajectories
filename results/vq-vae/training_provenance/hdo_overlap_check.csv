@@ -1,0 +1,14 @@
+check,n_left,n_right,overlap
+full_eb2_user vs HDO_user,5530,175,0
+full_eb2_user_uid vs HDO_user,5532,175,0
+full_eb2_user vs Subjects_data,5530,178,0
+full_eb2_user_uid vs Subjects_data,5532,178,0
+filtered_trainval_user vs HDO,1575,175,0
+filtered_trainval_user_uid vs HDO,1590,175,0
+filtered_trainval_user vs Subjects,1575,178,0
+filtered_trainval_user_uid vs Subjects,1590,178,0
+train_0_user vs HDO,3647,175,0
+validation_0_user vs HDO,1563,175,0
+test_0_user vs HDO,320,175,0
+cancer_user vs HDO,83,175,0
+cancer_user_uid vs HDO,93,175,0

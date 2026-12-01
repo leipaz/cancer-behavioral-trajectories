@@ -1,0 +1,4 @@
+model,outer_fold,inner_fold,criterio
+outer_0_inner_1,0,1,no estimable
+outer_4_inner_0,4,0,no estimable
+outer_4_inner_2,4,2,no estimable

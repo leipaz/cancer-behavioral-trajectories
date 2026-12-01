@@ -1,9 +1,8 @@
 """Adequacy of the external pretraining for HDO.
 
-The VQ-VAE a0, its scaler and the 6-topic LDA stay frozen. The comparison
-uses the Table S3 names Eating disorders, Cognitive impairment, Suicide
-prevention and Depression / Anxiety disorders. The patient count is the
-published count or lower. HDO is DB1 and was not part of the fit.
+The VQ-VAE a0, its scaler and the 6-topic LDA stay frozen. Four psychiatric
+training cohorts are compared with HDO at reconstruction, topics, vocabulary
+and examples. Complete held-out cohorts from those programmes are not available.
 
 Reconstruction error uses only observed continuous components.
 """
@@ -36,14 +35,21 @@ from .inference import inverse_transform_signal, load_models
 
 ROOT = c.PROJECT_ROOT
 OUT = ROOT / "results" / "vq-vae" / "adequacy_external_pretraining"
-MENTAL_CSV = ROOT / "data" / "daily_summaries" / "daily_summary_eb2prod_may26.csv"
-SPLITS_CSV = ROOT / "data" / "daily_summaries" / "daily_mental" / "user_splits.csv"
+MENTAL_CSV = (
+    ROOT
+    / "data"
+    / "daily_summaries"
+    / "vq_vae_train"
+    / "vqvae_leire"
+    / "daily_summary_eb2.csv"
+)
 HDO_CSV = ROOT / "data" / "daily_summaries" / "DB1" / "daily_summary_checked.csv"
 SUBJECTS_XLSX = ROOT / "data" / "processed" / "clinical" / "Subjects_data.xlsx"
 LDA_PATH = ROOT / "models" / "lda" / "LDA_model_vdec25.gensim"
 DICT_PATH = ROOT / "models" / "lda" / "dictionary_LDA_vdec25.dict"
 
 WINDOW = 30
+MIN_TOPIC_DAYS = 15
 N_CONT = 8
 N_CODES = 256
 FEATURE_LABELS = {
@@ -72,7 +78,7 @@ CENTER_LABEL = {
 COHORT_LABEL = {
     "hdo": "HDO",
     "eating": "Eating disorders",
-    "cognitive": "Cognitive impairment",
+    "cognitive": "Prevention of cognitive impairment",
     "suicide": "Suicide prevention",
     "tmc": "Depression / Anxiety disorders",
 }
@@ -85,112 +91,138 @@ COLORS = {
     "tmc": "#b0893e",
 }
 
-
-def program_of_service(service: str) -> str:
-    if service == "adalmed" or service.startswith("ita_"):
-        return "eating"
-    if service.startswith("DC_"):
-        return "cognitive"
-    if service == "das":
-        return "das"
-    if service in {"afsp", "FJD_smartcrisis_2_0"}:
-        return "suicide"
-    if service == "TMC":
-        return "tmc"
-    if service == "SJD":
-        return "sjd"
-    if service.startswith("GM_"):
-        return "cancer_gm"
-    if service == "DM":
-        return "dm"
-    if service.startswith("PMP_"):
-        return "eb2_pmp"
-    if service == "cnio_caspar":
-        return "cnio"
-    return "other"
-
-
-TABLE_S3_CAP = {
+# Locked with training_provenance: remap 34/72, then trim to exact N.
+# Adequacy keeps only these four programmes for the HDO comparison.
+SERVICE_CODES = {
+    "eating": {17, 28, 29, 30, 31, 32, 33, 35, 36, 37, 70, 71, 73},
+    "cognitive": {0, 34, 65, 66, 67, 68, 69, 74},
+    "suicide": {2, 18, 23, 72},
+    "tmc": {16},
+}
+REMAP_NOTES = (
+    "Temporary service remapping to match Table S3 counts: code 34 → prevention "
+    "of cognitive impairment; code 72 → suicide prevention. Cohorts above the "
+    "Table S3 N then drop the shortest observed follow-ups."
+)
+TABLE_S3_N = {
     "eating": 2464,
-    "cognitive": 182 + 15,
+    "cognitive": 182,
     "suicide": 2555,
     "tmc": 149,
 }
+CODE_TO_PROGRAM = {
+    code: program for program, codes in SERVICE_CODES.items() for code in codes
+}
 
 
-def cap_to_table_s3(reference_ids: pd.DataFrame, daily: pd.DataFrame) -> pd.DataFrame:
-    """Keep at most the published Table S3 count.
+def build_reference_from_eb2(daily: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Assign each user to at most one of the four psychiatry cohorts.
 
-    A larger extract is cut by first observed day, then user id. A smaller
-    extract is kept whole, as a subset of the published count.
+    Primary cohort = the Table S3 program with the most observed days under the
+    remapped service codes. Any cohort above its Table S3 count drops patients
+    with the fewest observed days (then the larger user id) until the counts
+    match exactly.
     """
-    first_day = daily.groupby("user")["date_time"].min()
-    kept = []
-    for program, sub in reference_ids.groupby("program", sort=False):
-        cap = TABLE_S3_CAP[program]
-        ordered = sub.copy()
-        ordered["first_day"] = ordered["user"].map(first_day)
-        ordered = ordered.dropna(subset=["first_day"]).sort_values(["first_day", "user"])
-        if len(ordered) > cap:
-            ordered = ordered.iloc[:cap]
-        kept.append(ordered.drop(columns=["first_day"]))
-        print(f"  {program}: {len(ordered)} of {len(sub)} (Table S3 {cap})", flush=True)
-    return pd.concat(kept, ignore_index=True)
+    work = daily[["user", "service"]].copy()
+    work["user"] = work["user"].astype(int)
+    work["service"] = pd.to_numeric(work["service"], errors="coerce")
+    work = work.dropna(subset=["service"])
+    work["service"] = work["service"].astype(int)
+    work["program"] = work["service"].map(CODE_TO_PROGRAM)
+    work = work.dropna(subset=["program"])
 
+    day_counts = (
+        work.groupby(["user", "program", "service"], sort=False)
+        .size()
+        .rename("n_days")
+        .reset_index()
+    )
+    by_program = (
+        day_counts.groupby(["user", "program"], sort=False)["n_days"]
+        .sum()
+        .rename("n_days")
+        .reset_index()
+    )
+    by_program = by_program.sort_values(
+        ["user", "n_days", "program"], ascending=[True, False, True]
+    )
+    primary = by_program.drop_duplicates("user", keep="first").copy()
+    primary_service = (
+        day_counts.sort_values(["user", "n_days", "service"], ascending=[True, False, True])
+        .drop_duplicates("user", keep="first")[["user", "service"]]
+        .rename(columns={"service": "service_code"})
+    )
+    primary = primary.merge(primary_service, on="user", how="left")
+    available = primary.groupby("program")["user"].nunique().to_dict()
 
-def build_roster(splits: pd.DataFrame) -> pd.DataFrame:
-    """One row per program. The reference is mental-health and vqvae == 1."""
-    meta = [
-        ("eating", "Eating disorders", "Eating disorders", 2464, True, False,
-         "Eating disorder 1 (ED1, ita_*) and Eating disorder 2 (ED2, adalmed). Table S3 has one eating-disorders row. The comparison uses patients with vqvae=1."),
-        ("cognitive", "Cognitive impairment", "Prevention of cognitive impairment; Cognitive impairment follow-up", 197, True, False,
-         "Code CI. Services DC_vizcaya, DC_huelva, DC_madrid, DC_lleida, DC_alicante, DC_barcelona and DC_albacete. Table S3 splits prevention (182) and follow-up (15). This extract does not. The comparison uses patients with vqvae=1."),
-        ("das", "das", "", None, False, False,
-         "Code das, service das. Table S3 does not use this name, so das is not one of the four comparison cohorts."),
-        ("suicide", "Suicide prevention", "Suicide prevention", 2555, True, False,
-         "Code SR. Services afsp and FJD_smartcrisis_2_0. The comparison uses the Table S3 name. Every patient in the extract is marked vqvae=0. The comparison uses the patients present, not the published 2,555."),
-        ("tmc", "Depression / Anxiety disorders", "Depression / Anxiety disorders", 149, True, False,
-         "Service TMC only. The extract has 140 patients, below the published 149, so all of them enter as a subset. SJD is not added: TMC and SJD together would be 181, above 149."),
-        ("cancer_gm", "Gregorio Marañón", "Cancer Patients", 93, False, False,
-         "Code GM. Services GM_colon and GM_MCEI. Table S3 lists Cancer Patients. This is not the HDO study and not one of the four comparison cohorts."),
-        ("dm", "DM", "HIV Patients", 24, False, False,
-         "Code DM, service DM. Table S3 lists HIV Patients. Not one of the four comparison cohorts."),
-        ("eb2_pmp", "PMP", "", None, False, False,
-         "Code PMP. Services PMP_IDIBELL, PMP_CHUAC, PMP_FUENLABRADA, PMP_HUVM, PMP_PRINCESA, PMP_BALEARES, PMP_NAVARRA, PMP_VALENCIA and PMP_CACERES. These identifiers are not the DB1 HDO patients and they are not CNIO. Table S3 does not use this name."),
-        ("cnio", "CNIO", "", None, False, False,
-         "Code CNIO, service cnio_caspar. CNIO did not enter the VQ-VAE training. Not one of the four comparison cohorts."),
-        ("hdo", "HDO", "", None, True, True,
-         "DB1 patients. No identifier is in user_splits. They were not part of the VQ-VAE fit."),
-    ]
-    rows = []
-    for program, label, table_name, table_n, in_reference, is_hdo, note in meta:
-        if program == "hdo":
-            n_all = n1 = n0 = np.nan
-            services = ""
+    kept_parts = []
+    notes = {}
+    for program in ("suicide", "eating", "cognitive", "tmc"):
+        sub = primary[primary["program"] == program].copy()
+        target = TABLE_S3_N[program]
+        n_available = int(len(sub))
+        if n_available > target:
+            ordered = sub.sort_values(["n_days", "user"], ascending=[True, False])
+            dropped = n_available - target
+            drop_ids = set(ordered.head(dropped)["user"].astype(int))
+            sub = sub[~sub["user"].isin(drop_ids)].copy()
+            notes[program] = (
+                f"{COHORT_LABEL[program]}: {n_available} available after remapping; "
+                f"dropped {dropped} with the fewest observed days (then larger user id) "
+                f"to match Table S3 ({target})."
+            )
+        elif n_available < target:
+            raise SystemExit(
+                f"{COHORT_LABEL[program]}: extract has {n_available}, below Table S3 "
+                f"{target}, after the temporary remapping."
+            )
         else:
-            sub = splits[splits["program"] == program]
-            n_all = int(sub["user"].nunique())
-            n1 = int(sub.loc[sub["vqvae"] == 1, "user"].nunique())
-            n0 = int(sub.loc[sub["vqvae"] == 0, "user"].nunique())
-            services = " ".join(sorted(sub["service"].unique()))
-        rows.append(
+            notes[program] = (
+                f"{COHORT_LABEL[program]}: {n_available} patients, matches Table S3 ({target})."
+            )
+        print(
+            f"  {program}: keep {len(sub)} (available {n_available}, Table S3 {target})",
+            flush=True,
+        )
+        kept_parts.append(sub)
+
+    reference = pd.concat(kept_parts, ignore_index=True)
+    roster_rows = []
+    for program in ("suicide", "eating", "cognitive", "tmc"):
+        sub = reference[reference["program"] == program]
+        roster_rows.append(
             {
                 "program": program,
-                "label": label,
-                "table_s3": table_name,
-                "table_s3_n": table_n,
-                "services": services,
-                "n_users_in_splits": n_all,
-                "n_vqvae_1": n1,
-                "n_vqvae_0": n0,
-                "in_reference": in_reference and program != "hdo",
-                "formed_part_of_vqvae_train": program in {"eating", "cognitive", "das", "suicide", "tmc"}
-                or (program not in {"hdo", "cnio"} and isinstance(n1, (int, np.integer)) and n1 > 0),
-                "is_hdo": is_hdo,
-                "note": note,
+                "label": COHORT_LABEL[program],
+                "table_s3": COHORT_LABEL[program],
+                "table_s3_n": TABLE_S3_N[program],
+                "service_codes": " ".join(str(code) for code in sorted(SERVICE_CODES[program])),
+                "n_available_in_extract": int(available.get(program, 0)),
+                "n_used": int(len(sub)),
+                "in_reference": True,
+                "formed_part_of_vqvae_train": True,
+                "is_hdo": False,
+                "note": notes[program],
             }
         )
-    return pd.DataFrame(rows)
+    roster_rows.append(
+        {
+            "program": "hdo",
+            "label": "HDO",
+            "table_s3": "",
+            "table_s3_n": np.nan,
+            "service_codes": "",
+            "n_available_in_extract": np.nan,
+            "n_used": np.nan,
+            "in_reference": False,
+            "formed_part_of_vqvae_train": False,
+            "is_hdo": True,
+            "note": "DB1 patients. They were not part of the VQ-VAE fit.",
+        }
+    )
+    roster = pd.DataFrame(roster_rows)
+    reference = reference.rename(columns={"service_code": "service"})
+    return reference[["user", "program", "service", "n_days"]], roster
 
 
 def load_subjects() -> pd.DataFrame:
@@ -286,6 +318,20 @@ def window_topics(codes: np.ndarray, dictionary, lda) -> np.ndarray:
     totals = gamma.sum(axis=1, keepdims=True)
     totals[totals <= 0] = 1.0
     return gamma / totals
+
+
+def full_sequence_topics(codes: np.ndarray, dictionary, lda) -> np.ndarray:
+    """One LDA document = the patient's full observed-code sequence (monthly / assign rule)."""
+    if len(codes) < MIN_TOPIC_DAYS:
+        return np.full(lda.num_topics, np.nan)
+    bow = dictionary.doc2bow([str(int(code)) for code in codes])
+    if not bow:
+        return np.full(lda.num_topics, np.nan)
+    topics = lda.get_document_topics(bow, minimum_probability=0.0)
+    out = np.zeros(lda.num_topics, dtype=np.float64)
+    for topic_id, prob in topics:
+        out[int(topic_id)] = float(prob)
+    return out
 
 
 def entropy_and_mass(codes: np.ndarray) -> dict:
@@ -393,21 +439,8 @@ def encode_cohort(
                 vocab = entropy_and_mass(codes)
                 code_counts += np.bincount(codes, minlength=N_CODES)
                 distances.append(eu)
-                windows = window_topics(codes, dictionary, lda)
-                if len(windows):
-                    mean_window = windows.mean(axis=0)
-                    for w_index, probs in enumerate(windows):
-                        window_rows.append(
-                            {
-                                "cohort": name,
-                                "user": uid,
-                                "window": w_index,
-                                "n_days": WINDOW,
-                                **{f"topic_{k}": float(probs[k]) for k in range(6)},
-                            }
-                        )
-                else:
-                    mean_window = np.full(6, np.nan)
+                patient_topics = full_sequence_topics(codes, dictionary, lda)
+                topic_ok = bool(np.isfinite(patient_topics).all())
                 n_cells = int(finite[:, keep].sum()) if keep.any() else 0
                 patient_rows.append(
                     {
@@ -423,8 +456,9 @@ def encode_cohort(
                         "median_eu": float(np.median(eu)) if len(eu) else np.nan,
                         "median_margin": float(np.median(mar)) if len(mar) else np.nan,
                         "median_winner_prob": float(np.median(pwin)) if len(pwin) else np.nan,
-                        "n_windows": int(len(windows)),
-                        **{f"topic_{k}": float(mean_window[k]) for k in range(6)},
+                        "topic_ok": topic_ok,
+                        "n_windows": int(len(codes) // WINDOW) if topic_ok else 0,
+                        **{f"topic_{k}": float(patient_topics[k]) for k in range(6)},
                         **vocab,
                     }
                 )
@@ -549,14 +583,10 @@ def summarize(results: dict[str, dict], subjects: pd.DataFrame) -> dict[str, pd.
     quant = quant.merge(patient_quant, on="cohort")
     vocab = pd.DataFrame(vocab_rows)
 
-    windows = pd.concat([results[name]["windows"] for name in results if len(results[name]["windows"])], ignore_index=True)
     topic_cols = [f"topic_{k}" for k in range(6)]
-    topic_cohort = windows.groupby("cohort")[topic_cols].mean().reset_index()
-    topic_cohort["n_windows"] = windows.groupby("cohort").size().values
-    topic_cohort["n_patients"] = windows.groupby("cohort")["user"].nunique().values
-    patient_topic = patients[patients["n_windows"] > 0].groupby("cohort")[topic_cols].mean().reset_index()
-    patient_topic = patient_topic.rename(columns={col: f"patient_mean_{col}" for col in topic_cols})
-    topic_cohort = topic_cohort.merge(patient_topic, on="cohort")
+    topic_patients = patients[patients["topic_ok"] == True].copy()
+    topic_cohort = topic_patients.groupby("cohort")[topic_cols].mean().reset_index()
+    topic_cohort["n_patients"] = topic_patients.groupby("cohort")["user"].nunique().values
     hdo_mix = topic_cohort.loc[topic_cohort["cohort"] == "hdo", topic_cols]
     if len(hdo_mix):
         hdo_vec = hdo_mix.iloc[0].to_numpy()
@@ -595,10 +625,14 @@ def summarize(results: dict[str, dict], subjects: pd.DataFrame) -> dict[str, pd.
         .reset_index()
         .sort_values("n_patients", ascending=False)
     )
-    hdo_windows = windows[windows["cohort"] == "hdo"].merge(hdo[["user", "tumor", "age"]], on="user", how="left")
-    by_tumor_topic = hdo_windows.groupby("tumor")[topic_cols].mean().reset_index()
-    by_tumor_topic["n_windows"] = hdo_windows.groupby("tumor").size().values
-    aged = hdo[hdo["age"].notna() & (hdo["n_windows"] > 0)].copy()
+    hdo_topic = topic_patients[topic_patients["cohort"] == "hdo"].copy()
+    by_tumor_topic = (
+        hdo_topic.groupby("tumor")[topic_cols]
+        .mean()
+        .reset_index()
+    )
+    by_tumor_topic["n_patients"] = hdo_topic.groupby("tumor")["user"].nunique().values
+    aged = hdo_topic[hdo_topic["age"].notna()].copy()
     if len(aged) >= 9:
         aged["age_tertile"] = pd.qcut(aged["age"], 3, duplicates="drop")
         rows = []
@@ -636,7 +670,7 @@ def summarize(results: dict[str, dict], subjects: pd.DataFrame) -> dict[str, pd.
         "by_center_recon": by_center_recon,
         "by_tumor_topic": by_tumor_topic,
         "by_age_topic": age_topic,
-        "windows": windows,
+        "windows": pd.DataFrame(),
     }
 
 
@@ -727,9 +761,24 @@ def write_informe(roster: pd.DataFrame, tables: dict, examples: pd.DataFrame, da
     lines.append("")
     lines.append("## Cohorts")
     lines.append("")
-    lines.append("The comparison is with these psychiatry cohorts from the VQ-VAE training: Eating disorders, Cognitive impairment, Suicide prevention and Depression / Anxiety disorders. HDO is the study cohort. These four cohorts are training patients. The extract does not contain patients from these programs who were held out of the VQ-VAE fit, so the reference is identified as training data.")
+    lines.append(
+        "Four cohorts are taken from the psychiatric training corpus of the frozen VQ-VAE: "
+        "Eating disorders, Prevention of cognitive impairment, Suicide prevention and "
+        "Depression / Anxiety disorders. Complete held-out cohorts from those programmes "
+        "are not available here, so the comparison uses training patients and states that "
+        "expressly. HDO is the study cohort and was not part of the fit. The same frozen "
+        "model is read on both sides at several levels — reconstruction and quantization, "
+        "topic occupation, vocabulary use and individual examples — to see how HDO is "
+        "represented and whether that reading depends on the external corpus. A similar "
+        "reconstruction, or a different topic mix, does not by itself show absence of bias "
+        "or clinical relevance."
+    )
     lines.append("")
-    lines.append("Age and coverage are reported because they can contribute to differences in topic occupation. Age is in the HDO clinical file. It is not in the mental-health daily or in `user_splits`, so age is not compared across cohorts.")
+    lines.append(
+        "Age and coverage are reported because they can contribute to differences in topic "
+        "occupation. Age is in the HDO clinical file and is not available for the external "
+        "cohorts."
+    )
     lines.append("")
     lines.append("| Cohort | Patients | Observed days | Median days | Median coverage | Median age |")
     lines.append("| --- | ---: | ---: | ---: | ---: | ---: |")
@@ -751,7 +800,12 @@ def write_informe(roster: pd.DataFrame, tables: dict, examples: pd.DataFrame, da
         noun = "patient" if n_zero == 1 else "patients"
         zero_bits.append(f"{fmt_int(n_zero)} {COHORT_LABEL[name]} {noun}")
     lines.append(
-        "Coverage is the share of observed continuous cells over each patient's densified calendar (8 variables × days from the first to the last day). Weekend is excluded. "
+        "Observed days are participant-dates with at least one of the eight continuous "
+        "variables present after the frozen clip, on the densified calendar from the first "
+        "to the last recorded day. The table column is the sum across patients; Median days "
+        "is the median of that count per patient. Coverage is the share of observed continuous "
+        "cells over the same densified calendar (8 variables × calendar days). The binary "
+        "weekend indicator is not one of those eight variables. "
         + ((", ".join(zero_bits[:-1]) + " and " + zero_bits[-1] if len(zero_bits) > 1 else zero_bits[0]) + " have no day with a continuous variable inside range. They do not enter the error, the topics or the vocabulary." if zero_bits else "")
     )
     lines.append("")
@@ -817,31 +871,40 @@ def write_informe(roster: pd.DataFrame, tables: dict, examples: pd.DataFrame, da
     lines.append("")
     lines.append("## 2. Topic occupation")
     lines.append("")
-    lines.append("The same frozen LDA. Each document is a window of 30 days with at least one observed continuous variable, without overlap. The windows have the same length. A patient who does not reach 30 observed days is left out of this section. In mental health the topics are read as T0–T5. The oncological prognostic meaning of favorable or unfavorable is not transferred to them.")
+    lines.append(
+        "The same frozen LDA, with the same rule in every cohort. A patient enters if they have at "
+        f"least {MIN_TOPIC_DAYS} observed days (days with at least one continuous variable in range). "
+        "Each document is that patient's full sequence of VQ codes; the LDA returns one topic mix per patient. "
+        "This matches the patient-level assignment used with the monthly collapsed pipeline (minimum "
+        f"{MIN_TOPIC_DAYS} embeddings, then the whole sequence). In mental health the topics are read as T0–T5. "
+        "The oncological prognostic meaning of favorable or unfavorable is not transferred to them."
+    )
     lines.append("")
     lines.append("The comparison is descriptive. The distributions do not need to differ for the representation to be considered valid. Age is not available for the external reference. Coverage and duration are, in the cohort table: a longer follow-up or a different coverage can change the mix even when the model is the same.")
     lines.append("")
-    lines.append("Mean occupation of the windows. Each window has equal weight.")
+    lines.append("Mean topic mix across patients. Each patient with a topic assignment has equal weight.")
     lines.append("")
-    lines.append("| Cohort | Windows | Patients | T0 | T1 | T2 | T3 | T4 | T5 | JS versus HDO |")
-    lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
+    lines.append("| Cohort | Patients | T0 | T1 | T2 | T3 | T4 | T5 | JS versus HDO |")
+    lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for name in COHORT_ORDER:
         if name not in topics.index:
             continue
         row = topics.loc[name]
         cells = " | ".join(fmt(row[f"topic_{k}"], 2) for k in range(6))
-        lines.append(f"| {COHORT_LABEL[name]} | {fmt_int(row.n_windows)} | {fmt_int(row.n_patients)} | {cells} | {fmt(row.js_vs_hdo, 3)} |")
+        lines.append(f"| {COHORT_LABEL[name]} | {fmt_int(row.n_patients)} | {cells} | {fmt(row.js_vs_hdo, 3)} |")
     lines.append("")
-    lines.append("HDO by tumor, the same mean of 30-day windows.")
+    lines.append("HDO by tumor, the same patient-level mean of full-sequence topic mixes.")
     lines.append("")
-    lines.append("| Tumor | Windows | T0 | T1 | T2 | T3 | T4 | T5 |")
+    lines.append("| Tumor | Patients | T0 | T1 | T2 | T3 | T4 | T5 |")
     lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for rec in tables["by_tumor_topic"].itertuples(index=False):
         cells = " | ".join(fmt(getattr(rec, f"topic_{k}"), 2) for k in range(6))
-        lines.append(f"| {rec.tumor or 'no record'} | {fmt_int(rec.n_windows)} | {cells} |")
+        lines.append(f"| {rec.tumor or 'no record'} | {fmt_int(rec.n_patients)} | {cells} |")
     lines.append("")
     if len(tables["by_age_topic"]):
-        lines.append("HDO by age tertile, only patients with at least one window and age in the clinical file. This remains descriptive.")
+        lines.append(
+            f"HDO by age tertile, only patients with at least {MIN_TOPIC_DAYS} observed days and age in the clinical file. This remains descriptive."
+        )
         lines.append("")
         lines.append("| Age tertile | Patients | Median age | Median coverage | T0 | T1 | T2 | T3 | T4 | T5 |")
         lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
@@ -882,7 +945,7 @@ def write_informe(roster: pd.DataFrame, tables: dict, examples: pd.DataFrame, da
     append_day_occupation(lines, tables.get("day_occupation"))
     lines.append("## 4. Individual examples")
     lines.append("")
-    lines.append("The five examples are HDO patients with at least 30 observed days. The criterion is written on each row. If a patient has already been selected, the next one is taken. The day is the VQ-VAE representation: code, distance, margin over the second code and that day's error. The window is the LDA summary: the T0–T5 mix of that patient's 30-day windows. They are not the same object.")
+    lines.append("The six examples are HDO patients with at least 30 observed days. The criterion is written on each row. If a patient has already been selected, the next one is taken. The day is the VQ-VAE representation: code, distance, margin over the second code and that day's error. The patient mix is the LDA summary on that patient's full observed-code sequence. They are not the same object.")
     lines.append("")
     lines.append("| Patient | Tumor | Center | Criterion | Days | Coverage | MAE | Effective number | Share of the top code | Median distance |")
     lines.append("| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |")
@@ -905,17 +968,21 @@ def write_informe(roster: pd.DataFrame, tables: dict, examples: pd.DataFrame, da
             f"| {int(rec.user)} | {rec.day_role} | {rec.date} | {int(rec.code)} | {fmt(rec.eu_dist, 2)} | {fmt(rec.margin, 2)} | {fmt(rec.mae_scaled_day, 2)} | {int(rec.n_observed_features)} |"
         )
     lines.append("")
-    lines.append("Mean LDA-window mix for these patients. This summarizes the sequence. It is not the code of the day.")
+    lines.append("Full-sequence LDA mix for these patients. This summarizes the follow-up. It is not the code of the day.")
     lines.append("")
-    lines.append("| Patient | Windows | T0 | T1 | T2 | T3 | T4 | T5 |")
+    lines.append("| Patient | Observed days | T0 | T1 | T2 | T3 | T4 | T5 |")
     lines.append("| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for rec in examples.itertuples(index=False):
         cells = " | ".join(fmt(getattr(rec, f"topic_{k}"), 2) for k in range(6))
-        lines.append(f"| {int(rec.user)} | {fmt_int(rec.n_windows)} | {cells} |")
+        lines.append(f"| {int(rec.user)} | {fmt_int(rec.n_observed_days)} | {cells} |")
     lines.append("")
     lines.append("## Reading")
     lines.append("")
-    lines.append("The comparison is with Eating disorders, Cognitive impairment, Suicide prevention and Depression / Anxiety disorders, psychiatry cohorts from the VQ-VAE training. HDO is the study cohort. The observed day is reconstructed on both sides, with the error and quantization distance in the tables. The 30-day windows need not occupy the topics in the same way; any difference is read together with coverage and duration, and without age in the external cohort. The vocabulary is inspected for collapse or a code that takes over a follow-up, not to require that all 256 codes appear. The examples separate the quantized day from the LDA summary.")
+    lines.append(
+        "The comparison uses four psychiatric training cohorts and HDO. The observed day is reconstructed on both sides, with the error and quantization distance in the tables. "
+        f"Topic occupation uses the same rule on every cohort: at least {MIN_TOPIC_DAYS} observed days, then one LDA mix on the full code sequence; any difference is read together with coverage and duration, and without age in the external cohort. "
+        "The vocabulary is inspected for collapse or a code that takes over a follow-up, not to require that all 256 codes appear. The examples separate the quantized day from the LDA summary."
+    )
     lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
 
@@ -930,7 +997,7 @@ def write_docx(markdown_path: Path, docx_path: Path) -> Path:
 
     figures = {
         "1. Reconstruction and quantization": ("fig_reconstruction_mae.png", "Figure 1. Scaled reconstruction error by variable and cohort."),
-        "2. Topic occupation": ("fig_topic_occupation.png", "Figure 2. Mean topic occupation of the 30-day windows."),
+        "2. Topic occupation": ("fig_topic_occupation.png", "Figure 2. Mean topic occupation of full-sequence LDA mixes (equal weight per patient)."),
         "3. Vocabulary use": ("fig_vocabulary_vs_duration.png", "Figure 3. Effective number of codes against observed duration."),
         "Days covered by the most used day-types": (
             "fig_daytype_coverage.png",
@@ -1232,7 +1299,7 @@ def plot_all(tables: dict, path: Path) -> None:
         ax.bar(x + i * width, vals, width=width, label=COHORT_LABEL[name], color=COLORS[name])
     ax.set_xticks(x + width * (len(present) - 1) / 2)
     ax.set_xticklabels([f"T{k}" for k in range(6)])
-    ax.set_ylabel("Mean share of the 30-day windows")
+    ax.set_ylabel("Mean share of the full-sequence mix")
     ax.legend(frameon=False, ncol=3)
     fig.tight_layout()
     fig.savefig(path / "fig_topic_occupation.png", dpi=140)
@@ -1269,17 +1336,13 @@ def main() -> None:
     parser.add_argument("--limit-users", type=int, default=None, help="Limit each cohort. Used for a trial run.")
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument(
+        "--skip-docx",
+        action="store_true",
+        help="Write report.md and CSVs/figures but do not overwrite report.docx (preserve manual edits).",
+    )
     args = parser.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
-
-    splits = pd.read_csv(SPLITS_CSV)
-    splits["program"] = splits["service"].map(program_of_service)
-    roster = build_roster(splits)
-    roster.to_csv(OUT / "reference_cohorts.csv", index=False)
-    in_subset = splits["program"].isin(["eating", "cognitive"]) & splits["vqvae"].eq(1)
-    in_extract = splits["program"].isin(["suicide", "tmc"])
-    reference_ids = splits.loc[in_subset | in_extract, ["user", "program", "service"]].copy()
-    reference_ids["user"] = reference_ids["user"].astype(int)
 
     scaler = load_scaler_params(c.DEFAULT_SCALER)
     model = load_models(c.DEFAULT_MODELS_DIR, modes=("a0",), device=args.device)["a0"]
@@ -1288,22 +1351,26 @@ def main() -> None:
     code_topic = code_topic_map(dictionary, lda)
     subjects = load_subjects()
 
-    print("Reading the mental-health daily", flush=True)
+    print("Reading the March 2024 eB2 daily (vqvae_leire)", flush=True)
     mental = read_daily(MENTAL_CSV)
     mental["user"] = mental["user"].astype(int)
-    print("Capping comparison cohorts at the Table S3 counts", flush=True)
-    reference_ids = cap_to_table_s3(reference_ids, mental)
+    print("Building Table S3 psychiatry reference from numeric service codes", flush=True)
+    reference_ids, roster = build_reference_from_eb2(mental)
+    roster.to_csv(OUT / "reference_cohorts.csv", index=False)
     print(f"Comparison patients: {reference_ids.user.nunique()}", flush=True)
+
     print("Reading HDO", flush=True)
     hdo = read_daily(HDO_CSV)
     hdo["user"] = hdo["user"].astype(int)
     hdo_ids = set(hdo["user"].unique())
     overlap = int(reference_ids["user"].isin(hdo_ids).sum())
-    split_overlap = int(splits["user"].isin(hdo_ids).sum())
 
     frames = {"hdo": hdo}
     for program, ids in reference_ids.groupby("program")["user"]:
-        frames[program] = mental[mental["user"].isin(set(ids))]
+        # Keep original daily rows for these users (all their services/days).
+        frames[program] = mental[mental["user"].isin(set(ids.astype(int)))].copy()
+        # Tag service with a stable string so centre tables stay readable for HDO only.
+        frames[program]["service"] = program
 
     results = {}
     for name in COHORT_ORDER:
@@ -1346,8 +1413,14 @@ def main() -> None:
     tables["by_age_topic"].to_csv(OUT / "hdo_topics_by_age.csv", index=False)
     examples.to_csv(OUT / "example_selection.csv", index=False)
     days.to_csv(OUT / "example_days.csv", index=False)
+    reference_ids.to_csv(OUT / "reference_patients.csv", index=False)
     plot_all(tables, OUT)
     write_informe(roster, tables, examples, days, OUT / "report.md", args.limit_users)
+    if args.skip_docx:
+        print(f"Skipping Word overwrite (--skip-docx). Manual report kept at {OUT / 'report.docx'}", flush=True)
+    else:
+        written = write_docx(OUT / "report.md", OUT / "report.docx")
+        print(f"Word: {written}", flush=True)
     provenance = {
         "vqvae": "models/vq-vae/vqvae_a0.pt",
         "scaler": "models/vq-vae/preprocessing_scaler_vqvae.npz",
@@ -1355,19 +1428,32 @@ def main() -> None:
         "dictionary": "models/lda/dictionary_LDA_vdec25.dict",
         "mental_daily": str(MENTAL_CSV),
         "hdo_daily": str(HDO_CSV),
-        "splits": str(SPLITS_CSV),
         "window_observed_days": WINDOW,
-        "vqvae_training_mental_cohorts": "eB2 mental-health training cohorts; HDO excluded",
-        "reference_rule": "Table S3 names only: Eating disorders 2464, Cognitive impairment 197 (prevention 182 + follow-up 15), Suicide prevention 1091 of 2555, Depression / Anxiety disorders 140 of 149. Counts are at most the published N. A larger extract keeps the earliest first observed day, then the smaller user id.",
+        "topic_rule": {
+            "min_observed_days": MIN_TOPIC_DAYS,
+            "document": "full observed-code sequence per patient",
+            "aggregation": "mean across patients with equal weight",
+            "same_rule_all_cohorts": True,
+        },
+        "reference": "Four Table S3 psychiatry cohorts from March 2024 eB2 (vqvae_leire), identified as VQ-VAE training data",
+        "service_codes": {k: sorted(v) for k, v in SERVICE_CODES.items()},
+        "table_s3_n": TABLE_S3_N,
+        "temporary_remap": {
+            "34": "eating → prevention of cognitive impairment (1 patient)",
+            "72": "eating → suicide prevention (9 patients)",
+            "trim_rule": "If N > Table S3, drop fewest observed days then larger user id",
+        },
+        "remap_note": REMAP_NOTES,
+        "n_used": {
+            program: int((reference_ids["program"] == program).sum())
+            for program in ("suicide", "eating", "cognitive", "tmc")
+        },
         "hdo_in_vqvae_train": False,
-        "hdo_ids_in_user_splits": split_overlap,
         "hdo_ids_in_reference": overlap,
         "limit_users": args.limit_users,
     }
     (OUT / "PROVENANCE.json").write_text(json.dumps(provenance, indent=2), encoding="utf-8")
-    written = write_docx(OUT / "report.md", OUT / "report.docx")
     print(f"Report: {OUT / 'report.md'}", flush=True)
-    print(f"Word: {written}", flush=True)
 
 
 if __name__ == "__main__":

@@ -13,6 +13,7 @@ and the alarm threshold stay fixed. Each ramp is repeated with registered seeds.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -51,6 +52,10 @@ THR_SUM = 1.0596384140662845
 RATES = (0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90)
 SEEDS = (101, 102, 103, 104, 105)
 GAP_SEED = 20261102
+# Published LDA_model_vdec25 stores a RandomState mid-stream, not an inference seed.
+# Val_2 refits use 20261103; we reuse it so get_document_topics is reproducible.
+# The same code window always gets the same variational init.
+LDA_INFER_SEED = 20261103
 
 
 def missingness_table(frame: pd.DataFrame) -> pd.DataFrame:
@@ -190,10 +195,18 @@ def mask_consecutive_gap(frame: pd.DataFrame, span_frac: float, seed: int) -> pd
 
 
 def topic_probs(codes: np.ndarray, lda: LdaModel, dictionary, cache: dict) -> np.ndarray:
+    """Topic mix for a 30-day code window.
+
+    gensim draws a fresh gamma init from ``lda.random_state`` on every call.
+    Without a reset, the same codes can yield slightly different loads across
+    scenarios. We seed from ``LDA_INFER_SEED`` and the code tuple, then cache.
+    """
     key = tuple(int(x) for x in codes)
     hit = cache.get(key)
     if hit is not None:
         return hit
+    mix = hashlib.sha256(f"{LDA_INFER_SEED}:{key}".encode()).digest()
+    lda.random_state = np.random.RandomState(int.from_bytes(mix[:4], "little"))
     bow = dictionary.doc2bow([str(tok) for tok in key])
     probs = np.zeros(6, dtype=float)
     for tid, p in lda.get_document_topics(bow, minimum_probability=0.0):

@@ -1,0 +1,8 @@
+set,cohort,participants,raw_rows,observed_days,first_day,last_day,published_n
+available_after_remap,Suicide prevention,2556,554485,375040,2016-01-01,2024-03-13,2555
+available_after_remap,Eating disorders,2469,493866,310313,2020-04-03,2024-03-13,2464
+available_after_remap,Prevention of cognitive impairment,182,5726,5024,2022-11-28,2024-03-13,182
+available_after_remap,Depression / anxiety disorders,149,27425,19657,2022-10-27,2024-03-13,149
+available_after_remap,Bipolar disorder,52,15248,7699,2019-10-04,2024-01-05,51
+available_after_remap,HIV,24,8418,5870,2022-08-30,2024-03-13,24
+available_after_remap,Cognitive impairment follow-up,15,2548,1302,2023-03-16,2024-03-13,15

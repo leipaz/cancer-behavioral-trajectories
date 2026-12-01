@@ -3,14 +3,71 @@
   "scaler": "models/vq-vae/preprocessing_scaler_vqvae.npz",
   "lda": "models/lda/LDA_model_vdec25.gensim",
   "dictionary": "models/lda/dictionary_LDA_vdec25.dict",
-  "mental_daily": "/Users/lparbaiza/cancer-behavioral-trajectories/data/daily_summaries/daily_summary_eb2prod_may26.csv",
-  "hdo_daily": "/Users/lparbaiza/cancer-behavioral-trajectories/data/daily_summaries/DB1/daily_summary_checked.csv",
-  "splits": "/Users/lparbaiza/cancer-behavioral-trajectories/data/daily_summaries/daily_mental/user_splits.csv",
+  "mental_daily": "/lustre/uc3m/gts_c3_cluster_1-12/lpaz/cancer-behavioral-trajectories/data/daily_summaries/vq_vae_train/vqvae_leire/daily_summary_eb2.csv",
+  "hdo_daily": "/lustre/uc3m/gts_c3_cluster_1-12/lpaz/cancer-behavioral-trajectories/data/daily_summaries/DB1/daily_summary_checked.csv",
   "window_observed_days": 30,
-  "vqvae_training_mental_cohorts": "eB2 mental-health training cohorts; HDO excluded",
-  "reference_rule": "Table S3 names only: Eating disorders 2464, Cognitive impairment 197 (prevention 182 + follow-up 15), Suicide prevention 1091 of 2555, Depression / Anxiety disorders 140 of 149. Counts are at most the published N. A larger extract keeps the earliest first observed day, then the smaller user id.",
+  "topic_rule": {
+    "min_observed_days": 15,
+    "document": "full observed-code sequence per patient",
+    "aggregation": "mean across patients with equal weight",
+    "same_rule_all_cohorts": true
+  },
+  "reference": "Four Table S3 psychiatry cohorts from March 2024 eB2 (vqvae_leire), identified as VQ-VAE training data",
+  "service_codes": {
+    "eating": [
+      17,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      35,
+      36,
+      37,
+      70,
+      71,
+      73
+    ],
+    "cognitive": [
+      0,
+      34,
+      65,
+      66,
+      67,
+      68,
+      69,
+      74
+    ],
+    "suicide": [
+      2,
+      18,
+      23,
+      72
+    ],
+    "tmc": [
+      16
+    ]
+  },
+  "table_s3_n": {
+    "eating": 2464,
+    "cognitive": 182,
+    "suicide": 2555,
+    "tmc": 149
+  },
+  "temporary_remap": {
+    "34": "eating \u2192 prevention of cognitive impairment (1 patient)",
+    "72": "eating \u2192 suicide prevention (9 patients)",
+    "trim_rule": "If N > Table S3, drop fewest observed days then larger user id"
+  },
+  "remap_note": "Temporary service remapping to match Table S3 counts: code 34 \u2192 prevention of cognitive impairment; code 72 \u2192 suicide prevention. Cohorts above the Table S3 N then drop the shortest observed follow-ups.",
+  "n_used": {
+    "suicide": 2555,
+    "eating": 2464,
+    "cognitive": 182,
+    "tmc": 149
+  },
   "hdo_in_vqvae_train": false,
-  "hdo_ids_in_user_splits": 0,
   "hdo_ids_in_reference": 0,
   "limit_users": null
 }

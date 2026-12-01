@@ -668,8 +668,8 @@ def build_docx(
     add_text(
         doc,
         "Coverage is the fraction of expected variable–day cells with a real observation. Observed zeros count. "
-        "activity_walking outside 120–15000 seconds is missing, and practiced_sport on that day is missing too. "
-        "A stored sport 0 with no recorded walking and no recorded running is also missing. "
+        "Values outside the VQ-VAE ranges are missing (for example, activity_walking outside 120–15000 seconds). "
+        "practiced_sport is derived from the activity durations (1 when the activity reaches 900 s, else 0), but a 0 was also stored when no activity was recorded. It counts as observed only when at least one activity column (walking, running or vehicle) has a value that day; otherwise it is missing. It does not have to match the coverage of activity_walking after the VQ-VAE filter, because it can come from running, and walking outside 120–15000 s is still a recorded activity. "
         "Imputed values do not count. The window is the calendar days the alarm used: the 90 (or 30) days ending "
         "at the decision date, with every empty day kept. In 6 of the 1,013 decisions (6 patients) the data end "
         "1–18 days before the decision; the alarm then takes the last 30 days with data as its final block, so "
@@ -733,8 +733,8 @@ def build_docx(
         "of its variables; for a centre or tumour, the share of all nine variables × 90 days (the coverage of the "
         "bands). Days observed is the share of the 90 days with at least one value of that variable, source or (for centre and tumour) any variable; for a single variable it equals its coverage. Mean and median [IQR] are across decisions. The last column is the share of decisions with at "
         "least one run of 2 or more consecutive days with nothing observed for that variable, source or (for "
-        "centre and tumour) any variable. practiced_sport is derived from activity duration and is counted only "
-        "when walking survived the 120–15000 s filter, so it has the same coverage as walking.",
+        "centre and tumour) any variable. practiced_sport counts only on days with a recorded activity (walking, "
+        "running or vehicle), so its coverage is close to, but not the same as, that of walking after the filter.",
     )
     add_text(
         doc,

@@ -1,0 +1,32 @@
+{
+  "hdo_only_mean_of_repeat_means": {
+    "AUROC": 0.5673812532025048,
+    "sensitivity": 0.6599258119268985,
+    "specificity": 0.4174277676193424,
+    "lead": 95.95
+  },
+  "hdo_only_sd_of_repeat_means": {
+    "AUROC": 0.025828158676318488,
+    "sensitivity": 0.11183136593156984,
+    "specificity": 0.10763196195713694,
+    "lead": 2.6188419832691956
+  },
+  "external_vocabulary_mean_of_repeat_means": {
+    "AUROC": 0.6173353020792404,
+    "sensitivity": 0.6384605071200893,
+    "specificity": 0.5243065384355968,
+    "lead": 95.25
+  },
+  "external_vocabulary_sd_of_repeat_means": {
+    "AUROC": 0.0479425762543835,
+    "sensitivity": 0.10723444982150553,
+    "specificity": 0.08406243657326207,
+    "lead": 2.1762608095334324
+  },
+  "difference_hdo_minus_external": {
+    "AUROC": -0.0499540488767356,
+    "sensitivity": 0.021465304806809193,
+    "specificity": -0.10687877081625441,
+    "lead": 0.7000000000000028
+  }
+}

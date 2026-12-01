@@ -1,0 +1,6 @@
+threshold,n_tied,n_decisions,n_positive,n_negative,sensitivity,specificity,youden,outer_fold,tie_rule,time,horizon_days,comparison,reason
+0.5,1.0,845.0,124.0,721.0,0.8387096774193549,0.2593619972260749,0.09807167464542976,0,menor corte,Tiempo_obs_digital,120.0,1013 every 30 days,
+1.2333333333333332,1.0,824.0,123.0,701.0,0.6585365853658537,0.5420827389443652,0.20061932431021878,1,menor corte,Tiempo_obs_digital,120.0,1013 every 30 days,
+0.6666666666666667,1.0,803.0,134.0,669.0,0.7014925373134329,0.40657698056801195,0.10806951788144481,2,menor corte,Tiempo_obs_digital,120.0,1013 every 30 days,
+,,,,,,,,3,,,,,sin positivos o sin negativos
+1.4333333333333333,1.0,774.0,116.0,658.0,0.6293103448275862,0.452887537993921,0.0821978828215073,4,menor corte,Tiempo_obs_digital,120.0,1013 every 30 days,

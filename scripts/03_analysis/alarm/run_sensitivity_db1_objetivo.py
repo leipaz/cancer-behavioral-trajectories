@@ -28,7 +28,7 @@ from vqvae.data import load_scaler_params  # noqa: E402
 from vqvae.inference import load_models  # noqa: E402
 
 ROOT = ramp.ROOT
-OUT = ROOT / "results/missingness/ramp_db1_175_sport_keep1"
+OUT = ROOT / "results/missingness/ramp_db1_175_sport_anyactivity"
 OBJETIVO = ROOT / "results/lda/val_2/anidada_estratificada/objetivo.csv"
 RATES = (0.10, 0.20, 0.30, 0.40, 0.50)
 SEEDS = ramp.SEEDS

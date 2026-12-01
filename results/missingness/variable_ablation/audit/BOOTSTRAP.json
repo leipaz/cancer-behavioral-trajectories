@@ -1,0 +1,73 @@
+{
+  "population": {
+    "source": "results/lda/val_2/anidada_estratificada/objetivo.csv",
+    "n_decisions": 1013,
+    "n_patients": 114,
+    "n_positive_outcome_120d": 155,
+    "n_negative": 858,
+    "n_patients_with_at_least_one_positive_decision": 45,
+    "outcome": "outcome_120d at each decision (y). event is the patient-level event flag carried on the decision row.",
+    "encode_cohort": "all 175 DB1 daily patients; scores reported only on the 1013 decisions of 114 patients",
+    "reference_load": "results/alarm/base_analysis/decision_points_collapsed.csv column AUC_W, the 1013-decision alarm (114 patients, 155 positive, 858 negative). There is no second full-model row."
+  },
+  "fixed_threshold": {
+    "name": "THR_SUM",
+    "value": 1.0596384140662845,
+    "rule": "alarm = 1 if load >= threshold. The cut is not re-chosen inside a scenario or inside the bootstrap.",
+    "score": "load = sum of LDA probabilities of unfavourable topics 3, 4 and 5 over the three 30-day blocks",
+    "scored_on": "all 1013 emitted loads. a0 imputes a blanked input, so every scenario emits 1013 scores. valid is a coverage flag and is not the denominator of sensitivity or specificity."
+  },
+  "bootstrap": {
+    "name": "patient-weighted bootstrap, percentile interval",
+    "n_boot": 2000,
+    "seed": 20261020,
+    "generator": "numpy.random.default_rng(20261020)",
+    "unit": "patient. There are 114 patients. Each replicate draws 114 patient ids with replacement.",
+    "weight": "each decision is weighted by how many times its patient was drawn. All decisions of a drawn patient are kept.",
+    "point_estimate": "unweighted classification on the 1013 decisions. The interval is the 2.5 and 97.5 percentiles of the 2000 weighted replicates. Replicates with a non-finite metric are dropped; the interval is reported when at least 20 finite replicates remain.",
+    "metrics_inside": [
+      "AUROC with sample_weight",
+      "sensitivity",
+      "specificity",
+      "PPV",
+      "NPV"
+    ],
+    "threshold_inside_replicate": "fixed at 1.0596384140662845",
+    "same_as": "results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/youden_1016_teb2.csv (same method and seed)",
+    "paired_auroc": "AUROC(scenario) - AUROC(unmasked re-encode), same draws and seed. The reference row of performance_by_scenario.csv is the frozen stored AUC_W, not that re-encode.",
+    "code": "scripts/03_analysis/alarm/run_variable_ablation.py patient_bootstrap_ci"
+  },
+  "checks": {
+    "max_abs_diff_sensitivity_vs_published": 1.1102230246251565e-16,
+    "max_abs_diff_specificity_vs_published": 1.1102230246251565e-16,
+    "reference_confusion_TP_FN_FP_TN": [
+      137,
+      18,
+      471,
+      387
+    ],
+    "alarm_column_vs_threshold_mismatches": 0,
+    "only_app_vs_only_group_phone": {
+      "same_kept_variable": "app_usage_total",
+      "max_abs_load_diff": 0.0,
+      "mean_abs_load_diff": 0.0,
+      "n_alarm_discordant": 0,
+      "n_valid_discordant": 0,
+      "pearson": 1.0
+    },
+    "drop_app_vs_drop_group_phone": {
+      "same_kept_variables": "all ablation columns except app_usage_total",
+      "max_abs_load_diff": 0.0,
+      "mean_abs_load_diff": 0.0,
+      "n_alarm_discordant": 0
+    }
+  },
+  "lda_topic_inference": {
+    "what_it_affects": "Only the mapping from a 30-day code window to topic probabilities (and therefore the continuous load). Day codes from VQ-VAE a0, the fixed alarm cut, and the patient bootstrap are separate.",
+    "why_phone_and_app_differed_before": "only_group_phone and only_app keep the same variable (app_usage_total). Codes matched, but gensim get_document_topics drew a fresh random gamma init on every call, so loads differed at ~1e-6 and AUROC moved from 0.463 to 0.460 while sensitivity/specificity stayed identical.",
+    "what_was_done": "LDA_INFER_SEED=20261103 (same seed used in val_2 LDA refits). Before each get_document_topics, random_state is set from that seed mixed with the code-window tuple; results are cached by codes. Same codes => same topics.",
+    "scope_of_rerun": "All variable_ablation landmarks, performance_by_scenario.csv, stepwise, report, and audit outputs were regenerated with this deterministic inference. The published alarm reference row remains frozen AUC_W (0.702; 137/18/471/387).",
+    "lda_infer_seed": 20261103,
+    "code": "scripts/03_analysis/alarm/run_missingness_ramp.py topic_probs"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "use_log1p": false,
+  "km_root": "results/vq-vae/training_provenance/hdo_only_nolog1p",
+  "external_lda": {
+    "outers": 50,
+    "labelled": 50,
+    "label_rate": 1.0,
+    "mean_pfs_gap_F_minus_U_labelled": 0.2561332072193247
+  },
+  "kmeans_only": {
+    "outers": 50,
+    "labelled": 50,
+    "label_rate": 1.0,
+    "mean_pfs_gap_F_minus_U_labelled": 0.2949013267708746,
+    "mean_euclidean_F_U_scaled": 0.9968609690192503
+  },
+  "note": "LDA topics are sequences of VQ codes, not points in the 8-D daily space; feature profiles are reported for k-means clusters. Association quality is compared via 3/3 label success and the PFS gap between F and U states."
+}
