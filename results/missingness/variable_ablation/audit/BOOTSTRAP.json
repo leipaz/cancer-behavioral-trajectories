@@ -8,7 +8,7 @@
     "n_patients_with_at_least_one_positive_decision": 45,
     "outcome": "outcome_120d at each decision (y). event is the patient-level event flag carried on the decision row.",
     "encode_cohort": "all 175 DB1 daily patients; scores reported only on the 1013 decisions of 114 patients",
-    "reference_load": "results/alarm/base_analysis/decision_points_collapsed.csv column AUC_W, the 1013-decision alarm (114 patients, 155 positive, 858 negative). There is no second full-model row."
+    "reference_load": "scenario=reference in scores_by_patient_date.csv is the unmasked re-encode (landmarks/reference.csv), AUROC ~0.703, TP/FN/FP/TN 137/18/470/388. This is the control for AUROC_diff_vs_ref. The report absolute baseline 0.702 remains frozen AUC_W (137/18/471/387) and is not written again in this CSV."
   },
   "fixed_threshold": {
     "name": "THR_SUM",
@@ -43,8 +43,8 @@
     "reference_confusion_TP_FN_FP_TN": [
       137,
       18,
-      471,
-      387
+      470,
+      388
     ],
     "alarm_column_vs_threshold_mismatches": 0,
     "only_app_vs_only_group_phone": {
@@ -61,13 +61,5 @@
       "mean_abs_load_diff": 0.0,
       "n_alarm_discordant": 0
     }
-  },
-  "lda_topic_inference": {
-    "what_it_affects": "Only the mapping from a 30-day code window to topic probabilities (and therefore the continuous load). Day codes from VQ-VAE a0, the fixed alarm cut, and the patient bootstrap are separate.",
-    "why_phone_and_app_differed_before": "only_group_phone and only_app keep the same variable (app_usage_total). Codes matched, but gensim get_document_topics drew a fresh random gamma init on every call, so loads differed at ~1e-6 and AUROC moved from 0.463 to 0.460 while sensitivity/specificity stayed identical.",
-    "what_was_done": "LDA_INFER_SEED=20261103 (same seed used in val_2 LDA refits). Before each get_document_topics, random_state is set from that seed mixed with the code-window tuple; results are cached by codes. Same codes => same topics.",
-    "scope_of_rerun": "All variable_ablation landmarks, performance_by_scenario.csv, stepwise, report, and audit outputs were regenerated with this deterministic inference. The published alarm reference row remains frozen AUC_W (0.702; 137/18/471/387).",
-    "lda_infer_seed": 20261103,
-    "code": "scripts/03_analysis/alarm/run_missingness_ramp.py topic_probs"
   }
 }

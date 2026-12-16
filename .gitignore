@@ -76,4 +76,17 @@ results/missingness/ramp_db1_175/
 results/missingness/gaps_3_7_14/
 results/missingness/procedure_check/
 results/missingness/**/~$*
+results/missingness/**/regen_*.log
 data/daily_summaries/vq_vae_train/
+
+# Large local VQ-VAE refits / backups (not part of the principal delivery)
+models/HDO VQ-VAE 2026 12/
+results/vq-vae/training_provenance/vqvae_hdo_held_external_vocab/
+results/vq-vae/training_provenance/vqvae_hdo_only/
+results/vq-vae/adequacy_external_pretraining/report_manual_sec01_backup.docx
+results/alarm/**/~$*
+
+# Regenerable Table S4 intermediates (canonical: table_S4_tested_metrics_both_windows.csv)
+results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/table_S4_all_window_pelt_scan.csv
+results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/table_S4_all_window_per_patient.csv
+results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/table_S4_tested_metrics_all_window.csv

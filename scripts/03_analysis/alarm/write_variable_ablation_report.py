@@ -44,6 +44,7 @@ def main() -> None:
         "- Discrimination: AUROC and cut-point metrics on all 1013 emitted loads (a0 always scores).",
         "- Uncertainty: same patient-weighted bootstrap for every scenario — 2000 resamples, seed 20261020. Paired AUROC difference versus unmasked re-encode.",
         "- LDA topic inference: deterministic (seed 20261103 mixed with each 30-day code window). Same codes always give the same topic mix.",
+        "- Absolute reference in the tables: frozen alarm load, AUROC 0.702. The unmasked re-encode of all nine variables on the same 1013 decisions (same deterministic LDA) gives AUROC 0.703 and is the control for Δ AUROC; sensitivity is unchanged, specificity moves from 0.451 to 0.452 because one decision (81009@120) crosses the cut.",
         "",
         "Ablatable inputs (9):",
         "",

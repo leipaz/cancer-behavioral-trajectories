@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+from sklearn.metrics import roc_auc_score
 
 ROOT = Path("/home/lpaz/lustre/lpaz/cancer-behavioral-trajectories")
 OUT = ROOT / "results/missingness/variable_ablation"
@@ -55,20 +56,10 @@ def main() -> None:
     ].copy()
 
     perf = pd.read_csv(OUT / "performance_by_scenario.csv")
-    stored = pd.read_csv(ROOT / "results/alarm/base_analysis/decision_points_collapsed.csv")
-    stored["id"] = stored["id"].astype(int)
-    stored["study_day"] = stored["decision_day"].astype(int)
-    frozen = meta.merge(stored[["id", "study_day", "AUC_W"]], on=["id", "study_day"], how="left")
-    if len(frozen) != 1013 or frozen["AUC_W"].isna().any():
-        raise SystemExit("frozen AUC_W does not cover the 1013 decisions")
-    frozen["load"] = frozen["AUC_W"]
-    frozen["alarm"] = (frozen["load"] >= THR).astype(int)
 
-    # One full-model row: the stored alarm load (AUC_W), the series behind the
-    # published 1013 / 114 / 155+ / 858− result. The unmasked re-encode is not
-    # written out as a second reference.
-    alarm_load = frozen.set_index(["id", "study_day"])["load"]
-    alarm_on = frozen.set_index(["id", "study_day"])["alarm"]
+    # Full-model control in this CSV = unmasked re-encode (landmarks/reference.csv),
+    # the series used for AUROC_diff_vs_ref. Same 1013 decisions as the alarm.
+    # The report's absolute 0.702 row remains the frozen AUC_W; it is not duplicated here.
     wide = meta.copy()
     long_parts = []
     conf_rows = []
@@ -89,14 +80,6 @@ def main() -> None:
         if merged["load"].isna().any():
             raise SystemExit(f"{rec.scenario}: missing loads after merge")
         merged["alarm"] = merged["alarm"].astype(int)
-        if rec.scenario == "reference":
-            key = list(zip(merged["id"], merged["study_day"]))
-            merged["load"] = [float(alarm_load.loc[k]) for k in key]
-            merged["alarm"] = [int(alarm_on.loc[k]) for k in key]
-            merged["pUF_m2"] = np.nan
-            merged["pUF_m1"] = np.nan
-            merged["pUF_m0"] = np.nan
-            n_mismatch = int((merged["alarm"].to_numpy() != (merged["load"].to_numpy() >= THR)).sum())
         merged["scenario"] = rec.scenario
         merged["family"] = rec.family
         merged["kept_variables"] = rec.kept_variables
@@ -112,6 +95,16 @@ def main() -> None:
         wide[f"alarm_{rec.scenario}"] = merged["alarm"].to_numpy()
         wide[f"valid_{rec.scenario}"] = merged["valid"].to_numpy()
         row = confusion(merged.y, merged.alarm)
+        # For the control row, publish the re-encode metrics (diff baseline), not the
+        # frozen overlay stored in performance_by_scenario.csv.
+        if rec.scenario == "reference":
+            pub_sens = row["sensitivity"]
+            pub_spec = row["specificity"]
+            pub_auc = float(roc_auc_score(merged.y, merged.load))
+        else:
+            pub_sens = float(rec.sensitivity)
+            pub_spec = float(rec.specificity)
+            pub_auc = float(rec.AUROC)
         row.update(
             scenario=rec.scenario,
             family=rec.family,
@@ -120,27 +113,28 @@ def main() -> None:
             threshold=THR,
             scored_on="all_1013_emitted",
             n_valid=int(merged["valid"].sum()),
-            published_sensitivity=float(rec.sensitivity),
-            published_specificity=float(rec.specificity),
-            published_AUROC=float(rec.AUROC),
-            sens_abs_diff=abs(row["sensitivity"] - float(rec.sensitivity)),
-            spec_abs_diff=abs(row["specificity"] - float(rec.specificity)),
+            published_sensitivity=pub_sens,
+            published_specificity=pub_spec,
+            published_AUROC=pub_auc,
+            sens_abs_diff=abs(row["sensitivity"] - pub_sens),
+            spec_abs_diff=abs(row["specificity"] - pub_spec),
             alarm_vs_threshold_mismatches=n_mismatch,
         )
         conf_rows.append(row)
 
     ref = next(part for part in long_parts if (part["scenario"] == "reference").all())
     ref_cell = confusion(ref["y"], ref["alarm"])
-    if (ref_cell["TP"], ref_cell["FN"], ref_cell["FP"], ref_cell["TN"]) != (137, 18, 471, 387):
-        raise SystemExit(f"reference confusion is not the alarm report: {ref_cell}")
+    # Unmasked re-encode control: one FP less than frozen alarm (81009@120).
+    if (ref_cell["TP"], ref_cell["FN"], ref_cell["FP"], ref_cell["TN"]) != (137, 18, 470, 388):
+        raise SystemExit(f"reference (re-encode control) confusion is {ref_cell}, expected 137/18/470/388")
     if int((ref["y"] == 1).sum()) != 155 or int((ref["y"] == 0).sum()) != 858:
         raise SystemExit("reference is not 155 positive and 858 negative")
     if ref["id"].nunique() != 114 or len(ref) != 1013:
         raise SystemExit("reference is not 1013 decisions of 114 patients")
 
     long = pd.concat(long_parts, ignore_index=True)
-    if (long["scenario"] == "frozen_AUC_W").any() or (long["family"] == "baseline").any():
-        raise SystemExit("a second full-model row is still in the export")
+    if (long["scenario"] == "reference_reencode").any() or (long["scenario"] == "frozen_AUC_W").any():
+        raise SystemExit("unexpected extra full-model scenario in export")
     long.to_csv(AUDIT / "scores_by_patient_date.csv", index=False)
     wide.to_csv(AUDIT / "scores_wide_by_patient_date.csv", index=False)
     conf = pd.DataFrame(conf_rows)
@@ -218,9 +212,11 @@ def main() -> None:
             "outcome": "outcome_120d at each decision (y). event is the patient-level event flag carried on the decision row.",
             "encode_cohort": "all 175 DB1 daily patients; scores reported only on the 1013 decisions of 114 patients",
             "reference_load": (
-                "results/alarm/base_analysis/decision_points_collapsed.csv column AUC_W, "
-                "the 1013-decision alarm (114 patients, 155 positive, 858 negative). "
-                "There is no second full-model row."
+                "scenario=reference in scores_by_patient_date.csv is the unmasked "
+                "re-encode (landmarks/reference.csv), AUROC ~0.703, TP/FN/FP/TN "
+                "137/18/470/388. This is the control for AUROC_diff_vs_ref. "
+                "The report absolute baseline 0.702 remains frozen AUC_W "
+                "(137/18/471/387) and is not written again in this CSV."
             ),
         },
         "fixed_threshold": {
