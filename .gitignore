@@ -9,6 +9,15 @@ data/daily_summaries/revision_cohort_samples/
 # Local revision workspace (QC dumps, backups, intermediates). Canonical daily lives in data/daily_summaries/
 data/revision/
 
+# Only canonical filtered dailies are versioned under daily_summaries/DB*/
+data/daily_summaries/DB1/**
+!data/daily_summaries/DB1/daily_summary_checked.csv
+data/daily_summaries/DB2/**
+!data/daily_summaries/DB2/daily_summary_checked.csv
+!data/daily_summaries/DB2/daily_summary_from_study_start_to_fin_DB2.csv
+data/daily_summaries/DB3/**
+!data/daily_summaries/DB3/daily_summary_checked.csv
+
 # Local exploratory notebooks (not part of the published pipeline)
 original_train_lda/
 
@@ -73,16 +82,23 @@ results/alarm/_local/
 
 # Missingness intermediates (keep only principal packs in results/missingness/)
 results/missingness/ramp_db1_175/
+results/missingness/ramp_db1_175_sport_*/
 results/missingness/gaps_3_7_14/
 results/missingness/procedure_check/
 results/missingness/**/~$*
 results/missingness/**/regen_*.log
+results/missingness/variable_ablation/audit/
+results/missingness/variable_ablation/stepwise/landmarks/
 data/daily_summaries/vq_vae_train/
 
 # Large local VQ-VAE refits / backups (not part of the principal delivery)
 models/HDO VQ-VAE 2026 12/
 results/vq-vae/training_provenance/vqvae_hdo_held_external_vocab/
 results/vq-vae/training_provenance/vqvae_hdo_only/
+results/vq-vae/training_provenance/hdo_only/
+results/vq-vae/training_provenance/hdo_only_*/
+# Heavy profile pickles only (keep comparison CSVs under mental_vs_cnio/)
+data/output_vq_vae/mental_vs_cnio/**/*.pkl
 results/vq-vae/adequacy_external_pretraining/report_manual_sec01_backup.docx
 results/alarm/**/~$*
 

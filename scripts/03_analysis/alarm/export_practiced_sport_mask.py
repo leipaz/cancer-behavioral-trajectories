@@ -26,8 +26,8 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_IN = ROOT / "data/daily_summaries/DB1/daily_summary_checked_DB1filt.csv"
-DEFAULT_OUT = ROOT / "data/daily_summaries/DB1/practiced_sport_mask.csv"
+DEFAULT_IN = ROOT / "data/daily_summaries/DB1/daily_summary_checked.csv"
+DEFAULT_OUT = ROOT / "data/processed/missingness/practiced_sport_mask_DB1.csv"
 
 
 def main() -> None:

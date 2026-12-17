@@ -25,21 +25,44 @@ data/
 ---
 
 
-## DB windows (DB1 / DB2 / DB3)
+## DB windows (DB1 / DB2 / DB3) — current canonical inputs
 
-Keep **dailys** and **clinic dates** in separate trees, one folder per DB:
+Keep **dailys** and **clinic dates** in separate trees, one folder per DB.
+These three checked dailys are the **final** inputs for encoding and topic extraction
+(not the older single-file dailys at the root of `daily_summaries/`).
 
 | Kind | Path |
 |------|------|
-| Daily (filtered) | `daily_summaries/DB1|DB2|DB3/daily_summary_checked.csv` |
-| Clinic dates (original) | `processed/clinical/DB1|DB2|DB3/fechas_cnio_oct_2_2026.xlsx` |
-| Analysis outputs | `results/by_db/DB1|DB2|DB3/` or `results/alarm/runs/<run_id>/` |
+| Daily (filtered) | `daily_summaries/DB1\|DB2\|DB3/daily_summary_checked.csv` |
+| Clinic dates (original) | `processed/clinical/DB1\|DB2\|DB3/fechas_cnio_oct_2_2026.xlsx` |
+| LDA / topics (per DB) | `processed/lda/DB1\|DB2\|DB3/` |
+| QC of dailys vs dates | `results/by_db/DB1\|DB2\|DB3/` |
+| Alarm runs | `results/alarm/runs/<run_id>/` |
+
+### Topic extraction (same method; only the DB changes)
+
+The **procedure** to go from a daily table to LDA topics (DCABPs) is unchanged:
+
+1. Daily behavioral summary → VQ-VAE day-type profiles  
+2. Profiles → user embedding sequences  
+3. LDA topics / monthly DCABPs (+ clinical merge as needed)
+
+What changes per analysis case is **which DB daily and which clinical dates** you point that
+pipeline at (`DB1`, `DB2`, or `DB3`). Do not mix a DB’s daily with another DB’s date table.
+
+Example notebooks under [`notebooks/vq-vae_lda_pipeline/`](../notebooks/vq-vae_lda_pipeline/)
+still illustrate the same steps; for DB-scoped work, set the daily input to the matching
+`daily_summaries/DB*/daily_summary_checked.csv` (and the matching `processed/clinical/DB*/`
+dates). Detail: [`daily_summaries/README.md`](daily_summaries/README.md).
 
 ## Pipeline data (detail)
 
 ### `daily_summaries/`
 
-Daily behavioral summaries for the oncology cohort (~175 patients, ~51k patient-days).
+**Canonical (prefer):** `DB1/`, `DB2/`, `DB3/` — one checked daily per clinical window
+(see [`daily_summaries/README.md`](daily_summaries/README.md)).
+
+**Legacy (root of this folder; example / older single-window runs):**
 
 | File | Description |
 |------|-------------|
@@ -48,7 +71,8 @@ Daily behavioral summaries for the oncology cohort (~175 patients, ~51k patient-
 | `oncology_daily_summary_raw.csv` | Full daily table: wearable / app / sleep / location / audio / circadian columns per `user` and `date_time`. |
 | `oncology_daily_summary_model_input.csv` | **VQ-VAE input**: model feature subset plus `user`, `date_time`, `service`. |
 
-**Notebook:** step 1 — [`daily_to_profiles.ipynb`](../notebooks/vq-vae_lda_pipeline/daily_to_profiles.ipynb).
+**Notebook:** step 1 — [`daily_to_profiles.ipynb`](../notebooks/vq-vae_lda_pipeline/daily_to_profiles.ipynb)
+(example paths; swap in `DB*/daily_summary_checked.csv` for the current DB-window workflow).
 
 ### `processed/clinical/`
 
@@ -62,6 +86,11 @@ Daily behavioral summaries for the oncology cohort (~175 patients, ~51k patient-
 **Notebook:** step 3 — [`profiles_to_dcabp.ipynb`](../notebooks/vq-vae_lda_pipeline/profiles_to_dcabp.ipynb).
 
 ### `processed/lda/`
+
+**Canonical (per DB):** `DB1/`, `DB2/`, `DB3/` — monthly / block topic tables from the shared
+extraction method. See [`processed/lda/README.md`](processed/lda/README.md).
+
+**Legacy / example pipeline (folder root):**
 
 | File | Description |
 |------|-------------|

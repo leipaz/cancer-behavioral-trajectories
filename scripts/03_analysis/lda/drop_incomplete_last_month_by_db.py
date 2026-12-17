@@ -22,17 +22,17 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 DB_CFG = {
     "DB2": {
-        "long": PROJECT_ROOT / "results/by_db/DB2/topics_mensuales_anclados_long.csv",
+        "long": PROJECT_ROOT / "data/processed/lda/DB2/topics_mensuales_anclados_long.csv",
         "clinical": PROJECT_ROOT
         / "data/processed/clinical/DB2/fechas_cnio_oct_2_2026_con_topics.xlsx",
-        "qc": PROJECT_ROOT / "results/by_db/DB2/topics_mensuales_anclados_QC.xlsx",
+        "qc": PROJECT_ROOT / "data/processed/lda/DB2/topics_mensuales_anclados_QC.xlsx",
         "mes_col": "mes_rel",
     },
     "DB3": {
-        "long": PROJECT_ROOT / "results/by_db/DB3/topics_mensuales_anclados_long.csv",
+        "long": PROJECT_ROOT / "data/processed/lda/DB3/topics_mensuales_anclados_long.csv",
         "clinical": PROJECT_ROOT
         / "data/processed/clinical/DB3/fechas_cnio_oct_2_2026_con_topics.xlsx",
-        "qc": PROJECT_ROOT / "results/by_db/DB3/topics_mensuales_anclados_QC.xlsx",
+        "qc": PROJECT_ROOT / "data/processed/lda/DB3/topics_mensuales_anclados_QC.xlsx",
         "mes_col": "mes",
     },
 }

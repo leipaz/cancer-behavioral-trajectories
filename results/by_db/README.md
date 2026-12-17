@@ -1,14 +1,15 @@
-# Results by clinical DB window
+# Results by clinical DB window (QC / densify logs)
 
-One folder per analysis case when outputs grow beyond a single Excel.
+QC of filtered dailys against CNIO dates, densify summaries, and VQ-VAE run logs.
+**LDA / topic tables** live under [`data/processed/lda/DB1|DB2|DB3/`](../../data/processed/lda/),
+not here.
 
 ```
 results/by_db/
-├── DB1/          # analyses scoped to DB1 dates / daily
+├── DB1/          # check_*, ventana_cnio_* …
 ├── DB2/
 └── DB3/
 ```
 
-Alarm runs already live under `results/alarm/runs/<run_id>/` (e.g. `Evento_DB1_clock`).
-For new DB2/DB3 alarm or topics work, prefer `results/by_db/DB2/...` or a dedicated
-`results/alarm/runs/<run_id>/` so each case stays self-contained (tables + figures + notes).
+Alarm runs: `results/alarm/runs/<run_id>/` (e.g. `Evento_DB1_clock`).
+Topics method (same for every DB): [`data/daily_summaries/README.md`](../../data/daily_summaries/README.md).

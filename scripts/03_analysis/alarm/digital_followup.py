@@ -141,9 +141,9 @@ def _first_block_start(db: str) -> pd.DataFrame:
 def load_patients(db: str) -> pd.DataFrame:
     """One row per patient. Digital time is Tiempo_obs minus the start gap."""
     if db == "DB1":
-        audit = _read(ROOT / "results/by_db/DB1/178_audit_oct_2_2026_topics_revision_v2.xlsx")
+        audit = _read(ROOT / "data/processed/lda/DB1/178_audit_oct_2_2026_topics_revision_v2.xlsx")
         audit = audit.dropna(subset=["id"]).copy()
-        rang = pd.read_csv(ROOT / "results/by_db/DB1/topics_meses_rangos_fechas.csv")
+        rang = pd.read_csv(ROOT / "data/processed/lda/DB1/topics_meses_rangos_fechas.csv")
         patients = audit.merge(rang[["id", "fecha_inicio_daily"]], on="id", how="left")
         patients = patients.rename(
             columns={
@@ -184,7 +184,7 @@ def load_monthly(db: str) -> pd.DataFrame | None:
         monthly = pd.read_csv(path)
         return monthly[["id", "month", "decision_day", "pUF"]]
     if db == "DB2":
-        path = ROOT / "results/by_db/DB2/topics_mensuales_anclados_long.csv"
+        path = ROOT / "data/processed/lda/DB2/topics_mensuales_anclados_long.csv"
         monthly = _puf_from_topics(pd.read_csv(path))
         monthly = monthly.rename(columns={"mes_rel": "month"})
         return monthly[["id", "month", "decision_day", "pUF"]]

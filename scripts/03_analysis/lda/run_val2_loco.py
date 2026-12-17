@@ -41,7 +41,7 @@ from run_val2_nested import (  # noqa: E402
 
 INNER_SEED = 20261104
 LOCO_DIR = OUT_DIR.parent / "loco"
-RANGOS = Path(__file__).resolve().parents[3] / "results/by_db/DB1/rangos_meses_t_eb2.csv"
+RANGOS = Path(__file__).resolve().parents[3] / "data/processed/lda/DB1/rangos_meses_t_eb2.csv"
 
 
 def as_date(value):
