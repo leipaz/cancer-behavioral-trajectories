@@ -1,7 +1,6 @@
 # Results
 
 Outputs from analysis scripts. Detail for each pack lives in that folder’s README.
-Large or regenerable artefacts stay local (see `.gitignore`).
 
 ## Layout
 

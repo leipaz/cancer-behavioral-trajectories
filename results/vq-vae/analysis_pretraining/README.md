@@ -14,7 +14,3 @@ results/vq-vae/analysis_pretraining/
 ├── *.csv                 # cohort / feature / vocabulary / topic summaries
 └── figures/
 ```
-
-**Local only:** `examples/` (per-patient panels) and large per-patient tables
-(`reconstruction_by_patient_feature.csv`, `topic_windows_by_patient.csv`,
-`patient_summary.csv`, `vocabulary_by_patient.csv`).

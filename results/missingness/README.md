@@ -12,15 +12,5 @@ results/missingness/
 └── variable_ablation/                       # drop/keep variable scenarios + stepwise
 ```
 
-## Versioned vs local
-
-**In git (~100 files):** reports (md/docx), PROVENANCE, summary/metrics CSVs,
-figures, ablation scenario landmarks + `performance_by_scenario.csv`.
-
-**Local only (gitignore):**
-- `ramp_db1_175_sport_*/` — full seed/ramp reruns that feed the Sensitivity pack
-- `variable_ablation/audit/`, `variable_ablation/stepwise/landmarks/`
-- `gaps_3_7_14/`, `procedure_check/`
-
 Scripts: [`scripts/03_analysis/alarm/`](../../scripts/03_analysis/alarm/)
 (`run_missingness_*`, `run_coverage_*`, `run_variable_ablation*`, `build_punto*_informe.py`).

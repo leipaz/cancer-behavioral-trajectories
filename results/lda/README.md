@@ -17,10 +17,4 @@ results/lda/
     └── loco/
 ```
 
-## Versioned vs local
-
-**In git:** notes, summary CSV/JSON, figures, VAL-2 manifests / alarm tables / partitions.
-
-**Local only (gitignore):** CV fold LDA binaries (`**/models/`, `.gensim*`), fold KM curves (`**/fu/curvas/`), duplicate stability forks, `per_point_scores.csv`, replica model archives, and heavy `block_probabilities` / `bloques_puf` / `topic_probabilities` tables.
-
-Regenerate heavy artefacts with scripts under [`scripts/03_analysis/lda/`](../../scripts/03_analysis/lda/).
+Regenerate artefacts with scripts under [`scripts/03_analysis/lda/`](../../scripts/03_analysis/lda/).

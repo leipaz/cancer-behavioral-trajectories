@@ -11,26 +11,20 @@ Versioned clock: [`data/processed/clinical/DB1/clock_bbdd.xlsx`](../../data/proc
 Same snapshot as `main_alarm/paper_W3_H4/clock_used.csv`.  
 `default_clock_path()` in `clock_schema.py` prefers this file (optional local fallback: `data/revision/clock_bbdd.xlsx`).
 
-## Layout (tracked vs local)
+## Layout
 
 ```
 results/alarm/
 ├── README.md
 ├── frozen_lock/                 # shared lock CSVs (1013 / 1019) for missingness & ablations
-├── main_alarm/                  # main DB1 alarm delivery (thin whitelist in git)
+├── main_alarm/                  # main DB1 alarm outputs
 │   ├── paper_W3_H4/             # paper metrics + clock_used + decision_points
 │   ├── monthly_teb2/            # Table S4 + Youden + build_teb2.py
 │   ├── granularity/             # W×H sweep CSVs + PROVENANCE
-│   ├── report/                  # granularity report (md/html) + delivery figures
+│   ├── report/                  # granularity report (md/html) + figures
 │   └── tables/                  # small shared metrics tables
-├── figures/                     # working plots — gitignored (local)
-└── runs/                        # secondary / experimental runs — gitignored
+└── figures/                     # working plots
 ```
-
-### What is versioned
-
-Only slim delivery files (whitelist in `.gitignore`). Still on disk but **not** in git:
-heavy pUF series under `main_alarm/`, working `figures/`, `frozen_lock/granularity_report.docx`, loose teb2 dumps at the root, etc.
 
 | Pack | Role |
 |------|------|
@@ -38,8 +32,8 @@ heavy pUF series under `main_alarm/`, working `figures/`, `frozen_lock/granulari
 | `main_alarm/monthly_teb2/youden_objective_teb2.csv` | Frozen Youden cut on the **1013** objective landmarks |
 | `main_alarm/paper_W3_H4/decision_points_W3_H4.csv` | Paper landmarks |
 | `frozen_lock/objective_landmarks.csv` + `decision_points_collapsed.csv` | Lock for missingness / LDA (1013 / 1019) |
-| [`results/missingness/`](../missingness/) | Revision sensitivity packs (DB1 / 1013) |
-| `main_alarm/report/` | Report + delivery panel figures |
+| [`results/missingness/`](../missingness/) | Missingness / coverage / ablation packs |
+| `main_alarm/report/` | Report + figures |
 
 ## Operating threshold
 

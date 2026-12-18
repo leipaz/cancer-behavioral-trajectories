@@ -7,7 +7,6 @@
 |--------|------|
 | Tablas stats | `tables/*.csv` |
 | Figuras dens/hist | `figures/univariate_matched_*.png` |
-| QC rangos (local) | `figures/qc_ranges_*`, `tables/qc_*`, `tables/pct_dias_presente_*` (not versioned) |
 | Cohortes | `data/processed/univariate/cohorts/` |
 | Matching | `data/processed/univariate/Base_Matching_matched_1to5_followup.csv` |
 | Informe | `data/processed/univariate/02_INFORME_MATCHING_UNIVARIATE.docx` |

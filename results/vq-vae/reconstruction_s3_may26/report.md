@@ -30,4 +30,4 @@ Scaled mean absolute error by variable.
 | Places | 0.31 | 0.31 | 0.29 | 0.33 | 0.31 | 0.31 |
 | Steps | 0.32 | 0.36 | 0.37 | 0.37 | 0.37 | 0.33 |
 
-The same residual across these cohorts means each observed variable is recovered with a similar error. It does not show that the representation is free of bias. The median absolute error in original units, the correlation and the cell counts are in `reconstruction_by_variable.csv`. Patient-level error CSVs (`patients_*.csv`) are local only (not versioned).
+The same residual across these cohorts means each observed variable is recovered with a similar error. It does not show that the representation is free of bias. The median absolute error in original units, the correlation and the cell counts are in `reconstruction_by_variable.csv`.

@@ -29,8 +29,6 @@ or `scripts/03_analysis/lda/`):
 
 - Topic tables, audits, rangos → `data/processed/lda/DB*/`
 - Densified VQ-VAE model inputs → `data/processed/vq-vae/DB*/`
-- QC checks (daily vs CNIO dates, duplicates) → local `results/by_db/DB*/` (not versioned)
-
 ## Legacy (root of this folder)
 
 Older single-window files (`daily_datesdb1*.csv`, `oncology_*`, zips). Prefer `DB1/` / `DB2/` / `DB3/` for new work.
