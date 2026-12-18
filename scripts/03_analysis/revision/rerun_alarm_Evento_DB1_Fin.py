@@ -103,7 +103,7 @@ def paper_row(dp: pd.DataFrame, version: str) -> dict:
 
 def main() -> None:
     clock = load_audit_clock()
-    clock.to_csv(OUT / "audit_Evento_DB1_clock.csv", index=False)
+    clock.to_csv(OUT / "audit_Event_DB1_clock.csv", index=False)
 
     # --- Monthly paper (W=3, H=4) ---
     master = pd.read_excel(PROJECT_ROOT / "data/processed/DCABPs/topics_probs.xlsx")

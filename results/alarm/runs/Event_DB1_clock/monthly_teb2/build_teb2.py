@@ -19,7 +19,7 @@ from docx import Document
 from docx.oxml.ns import qn
 
 ROOT = Path("/export/gts_usuarios/lparbaiza/cancer-behavioral-trajectories")
-BT = ROOT / "results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual"
+BT = ROOT / "results/alarm/runs/Event_DB1_clock/monthly_teb2"
 N_BOOT, SEED, H = 2000, 20261020, 120
 STEPS = [("Daily", 1), ("Weekly", 7), ("Every 14 days", 14), ("Every 30 days", 30)]
 
@@ -207,7 +207,7 @@ def main():
     cut_mean["at_B"] = {k: (float(v) if isinstance(v, (float, np.floating)) else v) for k, v in at_b.items()}
 
     # section 2, the 1,016
-    d1016 = pd.read_csv(ROOT / "results/alarm/runs/Evento_DB1_clock/paper_W3_H4/decision_points_W3_H4.csv")
+    d1016 = pd.read_csv(ROOT / "results/alarm/runs/Event_DB1_clock/paper_W3_H4/decision_points_W3_H4.csv")
     d1016["id"] = d1016["id"].astype(int)
     d1016 = d1016.merge(off[["id", "t_evento", "t_evento_eb2", "evento", "offset_days",
                              "fecha_inicio", "fecha_inicio_daily", "fecha_fin"]], on="id", how="left")
@@ -523,9 +523,9 @@ def main():
     pairs.to_csv(BT / "anticipacion_pares_teb2.csv", index=False)
     metrics.to_csv(BT / "metricas_cadencia_bootstrap_teb2.csv", index=False)
     diffs.to_csv(BT / "metricas_cadencia_diferencias_bootstrap_teb2.csv", index=False)
-    pd.DataFrame([cut_mean]).to_csv(BT / "youden_meses_teb2.csv", index=False)
+    pd.DataFrame([cut_mean]).to_csv(BT / "youden_months_teb2.csv", index=False)
     pd.DataFrame([{**cut16, **{k + "_lo": ci16[k][0] for k in ci16}, **{k + "_hi": ci16[k][1] for k in ci16}}]).to_csv(
-        BT / "youden_objetivo_teb2.csv", index=False)
+        BT / "youden_objective_teb2.csv", index=False)
     alt_sum.to_csv(BT / "metricas_alternativas_resumen_teb2.csv", index=False)
     alt.to_csv(BT / "metricas_alternativas_objetivo_teb2.csv", index=False)
     den = metrics[["cadence", "calendar", "missing_q", "with_B", "unresolved", "n", "patients", "events",

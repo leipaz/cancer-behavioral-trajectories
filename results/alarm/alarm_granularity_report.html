@@ -95,7 +95,7 @@
 <li><strong>W × H grid</strong> — W ∈ {60, 90, 120} d × H ∈ {90, 120, 180} d.  </li>
 <li><strong>Individual trajectories</strong> — example patients with and without PD.</li>
 </ol>
-<p>Outputs live under <code>results/alarm/</code> (<code>tables/</code>, <code>figures/</code>, <code>analysis_figures/</code>, <code>runs/Evento_DB1_clock/</code>). Primary monthly landmarks: <code>runs/Evento_DB1_clock/paper_W3_H4/decision_points_W3_H4.csv</code> (<strong>clock BBDD</strong>, n=1016).</p>
+<p>Outputs live under <code>results/alarm/</code> (<code>tables/</code>, <code>figures/</code>, <code>analysis_figures/</code>, <code>runs/Event_DB1_clock/</code>). Primary monthly landmarks: <code>runs/Event_DB1_clock/paper_W3_H4/decision_points_W3_H4.csv</code> (<strong>clock BBDD</strong>, n=1016).</p>
 <p><strong>Delivery summary figures</strong> (high-res, clock-aligned, AUROC with patient-bootstrap CIs): <a href="analysis_figures/"><code>analysis_figures/</code></a>.</p>
 <hr />
 <h2>4. Results — monthly collapsed baseline (W = 3 mo, H = 4 mo)</h2>
@@ -294,7 +294,7 @@ High-resolution delivery panel (metrics table + AUROC points with 95% CI + ROC; 
 </ul>
 <p><img alt="AUC heatmaps W×H" src="figures/wh_auc_heatmaps.png" /></p>
 <p><img alt="AUC vs horizon H" src="figures/wh_auc_vs_horizon.png" /></p>
-<p>Table: <code>runs/Evento_DB1_clock/granularity/granularity_sweep_summary.csv</code></p>
+<p>Table: <code>runs/Event_DB1_clock/granularity/granularity_sweep_summary.csv</code></p>
 <hr />
 <h2>7. Results — individual trajectories</h2>
 <p>Patients: <strong>62004</strong>, <strong>23003</strong>, <strong>31002</strong>, <strong>41006</strong>.</p>
@@ -352,7 +352,7 @@ High-resolution delivery panel (metrics table + AUROC points with 95% CI + ROC; 
 <h2>8. How to reproduce</h2>
 <pre><code class="language-bash"># Paper baseline + granularity (user clock BBDD)
 python scripts/03_analysis/alarm/run_alarm_pipeline.py \
-  --clock data/revision/clock_bbdd.xlsx --run-id Evento_DB1_clock \
+  --clock data/revision/clock_bbdd.xlsx --run-id Event_DB1_clock \
   --with-granularity --skip-lda
 
 # Monthly / granularity trajectories (θ=1.60)
@@ -366,7 +366,7 @@ python scripts/03_analysis/alarm/plot_analysis_figures.py \
   --clock data/revision/clock_bbdd.xlsx --n-boot 2000
 
 # This report (main-branch markdown layout)
-python scripts/03_analysis/alarm/write_granularity_report.py --run-id Evento_DB1_clock
+python scripts/03_analysis/alarm/write_granularity_report.py --run-id Event_DB1_clock
 </code></pre>
 <p>File map: <a href="README.md"><code>README.md</code></a>. Delivery panel: <a href="analysis_figures/"><code>analysis_figures/</code></a>.</p>
 <hr />
@@ -381,4 +381,4 @@ python scripts/03_analysis/alarm/write_granularity_report.py --run-id Evento_DB1
 <li>The delivery summary figure uses the <strong>same clinical follow-up field (clock BBDD)</strong> for all granularities as the monthly baseline (n=1016), with <strong>AUROC 95% CIs from patient-level bootstrap</strong>.</li>
 </ol>
 <hr />
-<p><em>Generated 2026-10-21 · run <code>Evento_DB1_clock</code> · clock <code>data/revision/clock_bbdd.xlsx</code></em></p><p><em>Generated 2026-10-21</em></p></body></html>
+<p><em>Generated 2026-10-21 · run <code>Event_DB1_clock</code> · clock <code>data/revision/clock_bbdd.xlsx</code></em></p><p><em>Generated 2026-10-21</em></p></body></html>

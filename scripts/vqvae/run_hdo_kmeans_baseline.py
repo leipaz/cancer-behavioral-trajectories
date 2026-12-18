@@ -55,7 +55,7 @@ SEED = 20261031
 N_BOOT = 2000
 BOOT_SEED = 42
 OUT = ROOT / "results/vq-vae/training_provenance/hdo_kmeans_baseline"
-COLLAPSED = ROOT / "results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/decision_points_collapsed_teb2.csv"
+COLLAPSED = ROOT / "results/alarm/runs/Event_DB1_clock/monthly_teb2/decision_points_collapsed_teb2.csv"
 
 
 def _metrics(frame: pd.DataFrame, threshold: float) -> dict:

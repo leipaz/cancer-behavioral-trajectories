@@ -26,4 +26,4 @@
 - **n_landmarks**: `1016`
 - **n_patients**: `116`
 - **AUROC**: `0.7001267143709005`
-- **out_dir**: `/export/gts_usuarios/lparbaiza/cancer-behavioral-trajectories/results/alarm/runs/Evento_DB1_clock/paper_W3_H4`
+- **out_dir**: `/export/gts_usuarios/lparbaiza/cancer-behavioral-trajectories/results/alarm/runs/Event_DB1_clock/paper_W3_H4`

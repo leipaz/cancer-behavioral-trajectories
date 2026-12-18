@@ -8,7 +8,7 @@ pipeline; not a VQ-VAE training step.
 
 | Path | Role |
 |------|------|
-| `data/processed/clinical/DB1/clock_bbdd.xlsx` | **Canonical** clinical clock for `Evento_DB1_clock` |
+| `data/processed/clinical/DB1/clock_bbdd.xlsx` | **Canonical** clinical clock for `Event_DB1_clock` |
 | `data/processed/lda/DB1/` | Monthly topics / rangos used with the DB1 clock |
 | `data/daily_summaries/DB1/daily_summary_checked.csv` | Filtered daily (missingness / ablation encode) |
 | `data/processed/DCABPs/topics_probs.xlsx` | Legacy master topics (pre-DB1 clock runs) |

@@ -24,4 +24,4 @@
 - **focus_W**: `90`
 - **focus_H**: `120`
 - **n_summary_rows**: `63`
-- **out_dir**: `/export/gts_usuarios/lparbaiza/cancer-behavioral-trajectories/results/alarm/runs/Evento_DB1_clock/granularity`
+- **out_dir**: `/export/gts_usuarios/lparbaiza/cancer-behavioral-trajectories/results/alarm/runs/Event_DB1_clock/granularity`

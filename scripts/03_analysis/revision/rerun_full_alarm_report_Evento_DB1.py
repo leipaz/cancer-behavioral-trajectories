@@ -131,7 +131,7 @@ def install_reclocked_puf(clock: pd.DataFrame) -> None:
 
 def main() -> None:
     clock = load_audit_clock()
-    clock.to_csv(DB1 / "audit_Evento_DB1_clock.csv", index=False)
+    clock.to_csv(DB1 / "audit_Event_DB1_clock.csv", index=False)
 
     try:
         overlay_clinical(clock)

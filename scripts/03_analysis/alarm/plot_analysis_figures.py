@@ -134,7 +134,7 @@ def build_series(root: Path, w: int = 90, h: int = 120, clock_path: Path | None 
     clock = load_clock(clock_path)
     print(f"Aligning all granularities to user clock BBDD → {clock_path}")
 
-    run_g = root / "results/alarm/runs/Evento_DB1_clock/granularity"
+    run_g = root / "results/alarm/runs/Event_DB1_clock/granularity"
     daily_src = run_g / "daily_sliding_puf_clock.csv"
     if not daily_src.exists():
         daily_src = tables / "daily_sliding_puf.csv"

@@ -48,7 +48,7 @@ def _wh_triplet(sweep: pd.DataFrame, gran: str, h: int) -> str:
     return " / ".join(parts)
 
 
-def write_report(root: Path, run_id: str = "Evento_DB1_clock") -> Path:
+def write_report(root: Path, run_id: str = "Event_DB1_clock") -> Path:
     alarm = root / "results/alarm"
     run = alarm / "runs" / run_id
     paper = pd.read_csv(run / "paper_W3_H4" / "alarm_metrics_W3_H4.csv").iloc[0]
@@ -427,7 +427,7 @@ File map: [`README.md`](README.md). Delivery panel: [`analysis_figures/`](analys
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=None)
-    p.add_argument("--run-id", type=str, default="Evento_DB1_clock")
+    p.add_argument("--run-id", type=str, default="Event_DB1_clock")
     args = p.parse_args()
     write_report(project_root_from(args.root), run_id=args.run_id)
 

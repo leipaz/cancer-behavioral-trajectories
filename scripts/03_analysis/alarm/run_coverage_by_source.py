@@ -24,7 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import run_coverage_real_objetivo as cov  # noqa: E402
 
 OUT = cov.OUT
-OBJETIVO = cov.ROOT / "results/alarm/base_analysis/objetivo.csv"
+OBJETIVO = cov.ROOT / "results/alarm/base_analysis/objective_landmarks.csv"
 SOURCES = {"wearable": cov.WEARABLE_COLS, "smartphone": cov.MOBILE_COLS}
 
 

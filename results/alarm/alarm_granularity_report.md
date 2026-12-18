@@ -50,7 +50,7 @@ We fix a main operating region and then sweep the knobs above:
 3. **W × H grid** — W ∈ {60, 90, 120} d × H ∈ {90, 120, 180} d.  
 4. **Individual trajectories** — example patients with and without PD.
 
-Outputs live under `results/alarm/` (`tables/`, `figures/`, `analysis_figures/`, `runs/Evento_DB1_clock/`). Primary monthly landmarks: `runs/Evento_DB1_clock/paper_W3_H4/decision_points_W3_H4.csv` (**clock BBDD**, n=1016).
+Outputs live under `results/alarm/` (`tables/`, `figures/`, `analysis_figures/`, `runs/Event_DB1_clock/`). Primary monthly landmarks: `runs/Event_DB1_clock/paper_W3_H4/decision_points_W3_H4.csv` (**clock BBDD**, n=1016).
 
 **Delivery summary figures** (high-res, clock-aligned, AUROC with patient-bootstrap CIs): [`analysis_figures/`](analysis_figures/).
 
@@ -133,7 +133,7 @@ Grid: **W ∈ {60, 90, 120} d** × **H ∈ {90, 120, 180} d**.
 
 ![AUC vs horizon H](figures/wh_auc_vs_horizon.png)
 
-Table: `runs/Evento_DB1_clock/granularity/granularity_sweep_summary.csv`
+Table: `runs/Event_DB1_clock/granularity/granularity_sweep_summary.csv`
 
 ---
 
@@ -186,7 +186,7 @@ Full multi-panel trajectories:
 ```bash
 # Paper baseline + granularity (user clock BBDD)
 python scripts/03_analysis/alarm/run_alarm_pipeline.py \
-  --clock data/revision/clock_bbdd.xlsx --run-id Evento_DB1_clock \
+  --clock data/revision/clock_bbdd.xlsx --run-id Event_DB1_clock \
   --with-granularity --skip-lda
 
 # Monthly / granularity trajectories (θ=1.60)
@@ -200,7 +200,7 @@ python scripts/03_analysis/alarm/plot_analysis_figures.py \
   --clock data/revision/clock_bbdd.xlsx --n-boot 2000
 
 # This report (main-branch markdown layout)
-python scripts/03_analysis/alarm/write_granularity_report.py --run-id Evento_DB1_clock
+python scripts/03_analysis/alarm/write_granularity_report.py --run-id Event_DB1_clock
 ```
 
 File map: [`README.md`](README.md). Delivery panel: [`analysis_figures/`](analysis_figures/).
@@ -219,4 +219,4 @@ File map: [`README.md`](README.md). Delivery panel: [`analysis_figures/`](analys
 
 ---
 
-*Generated 2026-10-21 · run `Evento_DB1_clock` · clock `data/revision/clock_bbdd.xlsx`*
+*Generated 2026-10-21 · run `Event_DB1_clock` · clock `data/revision/clock_bbdd.xlsx`*

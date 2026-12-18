@@ -73,7 +73,7 @@
     "n_leads": 36
   },
   "normal_pipeline_threshold": 1.6,
-  "normal_pipeline_source": "results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/decision_points_collapsed_teb2.csv",
+  "normal_pipeline_source": "results/alarm/runs/Event_DB1_clock/monthly_teb2/decision_points_collapsed_teb2.csv",
   "same_pairs": 1013,
   "bootstrap": {
     "n_boot": 2000,

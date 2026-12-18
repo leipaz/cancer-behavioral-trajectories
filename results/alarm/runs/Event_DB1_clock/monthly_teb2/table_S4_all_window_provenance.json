@@ -1,5 +1,5 @@
 {
-  "daily_source": "results/alarm/runs/Evento_DB1_clock/granularity/daily_sliding_puf_clock.csv",
+  "daily_source": "results/alarm/runs/Event_DB1_clock/granularity/daily_sliding_puf_clock.csv",
   "n_patients": 173,
   "n_event": 60,
   "n_no_event": 113,

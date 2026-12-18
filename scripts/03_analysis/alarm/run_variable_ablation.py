@@ -93,7 +93,7 @@ ADDIN_KEEP = {
 N_BOOT = 2000
 BOOT_SEED = 20261020
 THR_SUM = ramp.THR_SUM
-FROZEN_YOUDEN = ROOT / "results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/youden_objetivo_teb2.csv"
+FROZEN_YOUDEN = ROOT / "results/alarm/runs/Event_DB1_clock/monthly_teb2/youden_objective_teb2.csv"
 STORED_LOADS = ROOT / "results/alarm/base_analysis/decision_points_collapsed.csv"
 
 

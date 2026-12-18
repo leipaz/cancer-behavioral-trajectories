@@ -12,7 +12,7 @@ These Excels are the **clinic-side** dates to complete / reconcile with our data
 
 **Alarm clock (DB1):** [`DB1/clock_bbdd.xlsx`](DB1/clock_bbdd.xlsx) — canonical
 `id` / `fecha_inicio` / `fecha_fin` / `evento` / `t_evento` used by
-`results/alarm/runs/Evento_DB1_clock/`. Rebuild from audit with
+`results/alarm/runs/Event_DB1_clock/`. Rebuild from audit with
 `python scripts/03_analysis/alarm/clock_schema.py --from-audit-db1`.
 
 ## Legacy (root)

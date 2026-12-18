@@ -459,7 +459,7 @@ def main() -> None:
         return apply_clock(df, clock) if clock is not None else df
 
     # Prefer clock-aligned tables from last granularity run if present
-    run_g = root / "results/alarm/runs/Evento_DB1_clock/granularity"
+    run_g = root / "results/alarm/runs/Event_DB1_clock/granularity"
     daily_path = run_g / "daily_sliding_puf_clock.csv"
     if not daily_path.exists():
         daily_path = tables / "daily_sliding_puf.csv"
@@ -486,7 +486,7 @@ def main() -> None:
 
     if args.youden_threshold:
         metrics_path = root / "results/alarm/analysis_figures/metrics_table_W90_H120.csv"
-        run_metrics = root / "results/alarm/runs/Evento_DB1_clock/paper_W3_H4/alarm_metrics_W3_H4.csv"
+        run_metrics = root / "results/alarm/runs/Event_DB1_clock/paper_W3_H4/alarm_metrics_W3_H4.csv"
         if metrics_path.exists():
             mt = pd.read_csv(metrics_path)
             raw = float(mt.loc[mt.granularity == "monthly_collapsed", "youden_threshold"].iloc[0])
