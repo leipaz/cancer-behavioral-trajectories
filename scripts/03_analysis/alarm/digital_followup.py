@@ -180,7 +180,7 @@ def digital_days_from_end(fecha_fin, fecha_inicio) -> pd.Series:
 
 def load_monthly(db: str) -> pd.DataFrame | None:
     if db == "DB1":
-        path = ROOT / "results/alarm/runs/Event_DB1_clock/paper_W3_H4/monthly_puf.csv"
+        path = ROOT / "results/alarm/main_alarm/paper_W3_H4/monthly_puf.csv"
         monthly = pd.read_csv(path)
         return monthly[["id", "month", "decision_day", "pUF"]]
     if db == "DB2":

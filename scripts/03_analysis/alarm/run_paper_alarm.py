@@ -77,7 +77,7 @@ def run_paper_alarm(
 ) -> Path:
     clock = load_clock(clock_path)
     run_id = run_id or datetime.now().strftime("%Y%m%d_%H%M%S")
-    out = out_dir or (root / "results/alarm/runs" / run_id / "paper_W3_H4")
+    out = out_dir or (root / "results/alarm" / run_id / "paper_W3_H4")
     out.mkdir(parents=True, exist_ok=True)
 
     master_path = master_path or default_master_table_path(root)
@@ -112,7 +112,7 @@ def run_paper_alarm(
     )
 
     # Convenience sync for legacy table path (paper landmarks)
-    tables = root / "results/alarm/tables"
+    tables = root / "results/alarm/main_alarm/tables"
     tables.mkdir(parents=True, exist_ok=True)
     dp.to_csv(tables / "decision_points_W3_H4.csv", index=False)
     metrics.to_csv(tables / "alarm_metrics_W3_H4.csv", index=False)

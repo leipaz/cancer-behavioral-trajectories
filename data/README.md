@@ -37,7 +37,7 @@ These three checked dailys are the **final** inputs for encoding and topic extra
 | Clinic dates (original) | `processed/clinical/DB1\|DB2\|DB3/fechas_cnio_oct_2_2026.xlsx` |
 | LDA / topics (per DB) | `processed/lda/DB1\|DB2\|DB3/` |
 | QC of dailys vs dates | `results/by_db/DB1\|DB2\|DB3/` |
-| Alarm runs | `results/alarm/runs/<run_id>/` |
+| Main alarm | `results/alarm/main_alarm/` (+ `frozen_lock/`)| `results/alarm/runs/<run_id>/` |
 
 ### Topic extraction (same method; only the DB changes)
 

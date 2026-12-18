@@ -50,9 +50,9 @@ We fix a main operating region and then sweep the knobs above:
 3. **W × H grid** — W ∈ {60, 90, 120} d × H ∈ {90, 120, 180} d.  
 4. **Individual trajectories** — example patients with and without PD.
 
-Outputs live under `results/alarm/` (`tables/`, `figures/`, `analysis_figures/`, `runs/Event_DB1_clock/`). Primary monthly landmarks: `runs/Event_DB1_clock/paper_W3_H4/decision_points_W3_H4.csv` (**clock BBDD**, n=1016).
+Outputs live under `results/alarm/` (`tables/`, `report/`, `granularity/`, `paper_W3_H4/`). Primary monthly landmarks: `main_alarm/paper_W3_H4/decision_points_W3_H4.csv` (**clock BBDD**, n=1016).
 
-**Delivery summary figures** (high-res, clock-aligned, AUROC with patient-bootstrap CIs): [`analysis_figures/`](analysis_figures/).
+**Delivery summary figures** (high-res, clock-aligned, AUROC with patient-bootstrap CIs): [``]().
 
 ---
 
@@ -78,7 +78,7 @@ n = **1016** decision points · **116** patients · **156** positives.
 Operating point used throughout (baseline metrics + trajectories): **θ = 1.60** (sum scale).  
 AUROC describes the whole ROC and does **not** pick a threshold. A pure Youden cut on this clock (~1.06) over-alarms (sens≈0.88 / spec≈0.45) and is **not** used. Final clinical θ to be confirmed.
 
-![ROC monthly collapsed W=3 H=4](figures/roc_W3_H4.png)
+![ROC monthly collapsed W=3 H=4](../../figures/roc_W3_H4.png)
 
 ---
 
@@ -87,7 +87,7 @@ AUROC describes the whole ROC and does **not** pick a threshold. A pure Youden c
 Monthly collapsed row: manuscript θ=1.60 (same as §4). Other rows: construction-wise Youden on their own score scale (for a single comparable operating point per row — not the clinical cut-off of the paper).
 
 **Clinical clock:** all rows use **`clock_bbdd.xlsx`** (`t_evento = fecha_fin − fecha_inicio`).  
-**AUROC uncertainty:** 95% CIs from **patient-clustered bootstrap** (2000 reps). See `analysis_figures/auc_ci_W90_H120.csv`.
+**AUROC uncertainty:** 95% CIs from **patient-clustered bootstrap** (2000 reps). See `auc_ci_W90_H120.csv`.
 
 | Granularity | n | AUC | 95% CI | Sens | Spec | PPV | NPV |
 |-------------|--:|----:|--------|-----:|-----:|----:|----:|
@@ -106,7 +106,7 @@ Monthly collapsed row: manuscript θ=1.60 (same as §4). Other rows: constructio
 - PPV remains low (~0.205–0.245); NPV high.
 High-resolution delivery panel (metrics table + AUROC points with 95% CI + ROC; no winner star):
 
-![Alarm performance across temporal granularities](analysis_figures/summary_granularities_W90_H120.png)
+![Alarm performance across temporal granularities](summary_granularities_W90_H120.png)
 
 ---
 
@@ -129,11 +129,11 @@ Grid: **W ∈ {60, 90, 120} d** × **H ∈ {90, 120, 180} d**.
 - Ranking **collapsed ≳ sampled** holds across almost the whole grid.
 - W≈90 / H≈120 sits in the mid region of the map.
 
-![AUC heatmaps W×H](figures/wh_auc_heatmaps.png)
+![AUC heatmaps W×H](../../figures/wh_auc_heatmaps.png)
 
-![AUC vs horizon H](figures/wh_auc_vs_horizon.png)
+![AUC vs horizon H](../../figures/wh_auc_vs_horizon.png)
 
-Table: `runs/Event_DB1_clock/granularity/granularity_sweep_summary.csv`
+Table: `main_alarm/granularity/granularity_sweep_summary.csv`
 
 ---
 
@@ -152,32 +152,32 @@ Patients: **62004**, **23003**, **31002**, **41006**.
 
 W=3 months, H=4 months, θ=1.60 (sum scale; mean-scale θ/W≈0.533).
 
-![Monthly panel](figures/trajectories_panel_paper_W3_H4.png)
+![Monthly panel](../../figures/trajectories_panel_paper_W3_H4.png)
 
 ### 7.2 Sampled vs collapsed (W = 90 d)
 
 Simplified high-res delivery plots (daily/sampled burden vs monthly collapsed; clock BBDD; manuscript-aligned θ labelled):
 
-![62004 simplified](analysis_figures/trajectory_patient_62004_W90_simplified.png)
+![62004 simplified](trajectory_patient_62004_W90_simplified.png)
 
-![41006 simplified](analysis_figures/trajectory_patient_41006_W90_simplified.png)
+![41006 simplified](trajectory_patient_41006_W90_simplified.png)
 
 Full multi-panel trajectories:
 
-![Granularity panel](figures/trajectories_panel_W90.png)
+![Granularity panel](../../figures/trajectories_panel_W90.png)
 
 - **Blues:** daily sliding pUF + daily/sampled burden  
 - **Reds:** monthly collapsed pUF + monthly collapsed burden  
 - Steps: weekly / biweekly collapsed burden  
 - Markers: sampled evaluation (7 / 14 / 30 d) on the daily burden  
 
-![62004 W90](figures/trajectory_patient_62004_W90.png)
+![62004 W90](../../figures/trajectory_patient_62004_W90.png)
 
-![23003 W90](figures/trajectory_patient_23003_W90.png)
+![23003 W90](../../figures/trajectory_patient_23003_W90.png)
 
-![31002 W90](figures/trajectory_patient_31002_W90.png)
+![31002 W90](../../figures/trajectory_patient_31002_W90.png)
 
-![41006 W90](figures/trajectory_patient_41006_W90.png)
+![41006 W90](../../figures/trajectory_patient_41006_W90.png)
 
 ---
 
@@ -186,7 +186,7 @@ Full multi-panel trajectories:
 ```bash
 # Paper baseline + granularity (user clock BBDD)
 python scripts/03_analysis/alarm/run_alarm_pipeline.py \
-  --clock data/revision/clock_bbdd.xlsx --run-id Event_DB1_clock \
+  --clock data/revision/clock_bbdd.xlsx --run-id main_alarm \
   --with-granularity --skip-lda
 
 # Monthly / granularity trajectories (θ=1.60)
@@ -200,10 +200,10 @@ python scripts/03_analysis/alarm/plot_analysis_figures.py \
   --clock data/revision/clock_bbdd.xlsx --n-boot 2000
 
 # This report (main-branch markdown layout)
-python scripts/03_analysis/alarm/write_granularity_report.py --run-id Event_DB1_clock
+python scripts/03_analysis/alarm/write_granularity_report.py --run-id main_alarm
 ```
 
-File map: [`README.md`](README.md). Delivery panel: [`analysis_figures/`](analysis_figures/).
+File map: [`README.md`](README.md). Delivery panel: [``]().
 
 ---
 
@@ -219,4 +219,4 @@ File map: [`README.md`](README.md). Delivery panel: [`analysis_figures/`](analys
 
 ---
 
-*Generated 2026-10-21 · run `Event_DB1_clock` · clock `data/revision/clock_bbdd.xlsx`*
+*Generated 2026-10-21 · run `main_alarm` · clock `data/revision/clock_bbdd.xlsx`*

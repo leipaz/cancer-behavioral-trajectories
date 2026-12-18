@@ -14,5 +14,5 @@ English filenames for the official repository (reviewer-facing).
 
 Interactive / source report (preferred for browsing figures):
 
-- [`../results/alarm/alarm_granularity_report.html`](../results/alarm/alarm_granularity_report.html)
-- [`../results/alarm/alarm_granularity_report.md`](../results/alarm/alarm_granularity_report.md)
+- [`../results/alarm/main_alarm/report/alarm_granularity_report.html`](../results/alarm/main_alarm/report/alarm_granularity_report.html)
+- [`../results/alarm/main_alarm/report/alarm_granularity_report.md`](../results/alarm/main_alarm/report/alarm_granularity_report.md)

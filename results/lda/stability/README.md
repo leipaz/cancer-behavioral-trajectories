@@ -12,9 +12,9 @@ Clean folder for the **current** stability analysis only.
   - `convergence_passes/` — 100 vs 1000/5000 pass check
   - date comparison + cosine summaries
 
-## Alarm lock (base_analysis)
-- Report: `results/alarm/base_analysis/granularity_report.docx`
-- Landmarks: `results/alarm/base_analysis/decision_points_collapsed.csv` (**1019**)
+## Alarm lock (frozen_lock)
+- Report: `results/alarm/frozen_lock/granularity_report.docx`
+- Landmarks: `results/alarm/frozen_lock/decision_points_collapsed.csv` (**1019**)
 - θ (sum scale) = **1.0596384140662845**
 
 ## Not in this pack

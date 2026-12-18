@@ -137,7 +137,7 @@ def main() -> None:
         return scored
 
     reference = run_one("reference", None, 0.0, 0)
-    stored = pd.read_csv(ROOT / "results/alarm/base_analysis/decision_points_collapsed.csv")
+    stored = pd.read_csv(ROOT / "results/alarm/frozen_lock/decision_points_collapsed.csv")
     stored["id"] = stored["id"].astype(int)
     stored["study_day"] = stored["decision_day"].astype(int)
     chk = reference.merge(stored[["id", "study_day", "AUC_W"]], on=["id", "study_day"], how="left")

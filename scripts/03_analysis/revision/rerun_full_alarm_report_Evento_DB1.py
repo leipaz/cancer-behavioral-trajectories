@@ -126,7 +126,7 @@ def install_reclocked_puf(clock: pd.DataFrame) -> None:
         cdf.to_csv(src, index=False)
         cdf.to_csv(dest_db1, index=False)
 
-    print("Installed Evento_DB1 pUF tables under results/alarm/tables/")
+    print("Installed Evento_DB1 pUF tables under results/alarm/main_alarm/tables/")
 
 
 def main() -> None:

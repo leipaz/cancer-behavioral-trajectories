@@ -1,8 +1,8 @@
 # Monthly-block + alarm stability (collapsed, digital observation time)
 
 ## Starting point (locked)
-- Report: `results/alarm/base_analysis/granularity_report.docx` (§2 Collapsed monthly)
-- Landmarks: `results/alarm/base_analysis/decision_points_collapsed.csv`
+- Report: `results/alarm/frozen_lock/granularity_report.docx` (§2 Collapsed monthly)
+- Landmarks: `results/alarm/frozen_lock/decision_points_collapsed.csv`
 - **1019** evaluable monthly-collapsed landmarks (159 pos / 860 neg; 116 patients)
 - Clock: **Tiempo_obs digital** / t_evento_eb2 (labels in `target`)
 - W = 3 months, H = 4 months (120 days)

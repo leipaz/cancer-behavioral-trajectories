@@ -19,7 +19,7 @@ from docx import Document
 from docx.oxml.ns import qn
 
 ROOT = Path("/export/gts_usuarios/lparbaiza/cancer-behavioral-trajectories")
-BT = ROOT / "results/alarm/runs/Event_DB1_clock/monthly_teb2"
+BT = ROOT / "results/alarm/main_alarm/monthly_teb2"
 N_BOOT, SEED, H = 2000, 20261020, 120
 STEPS = [("Daily", 1), ("Weekly", 7), ("Every 14 days", 14), ("Every 30 days", 30)]
 
@@ -207,7 +207,7 @@ def main():
     cut_mean["at_B"] = {k: (float(v) if isinstance(v, (float, np.floating)) else v) for k, v in at_b.items()}
 
     # section 2, the 1,016
-    d1016 = pd.read_csv(ROOT / "results/alarm/runs/Event_DB1_clock/paper_W3_H4/decision_points_W3_H4.csv")
+    d1016 = pd.read_csv(ROOT / "results/alarm/main_alarm/paper_W3_H4/decision_points_W3_H4.csv")
     d1016["id"] = d1016["id"].astype(int)
     d1016 = d1016.merge(off[["id", "t_evento", "t_evento_eb2", "evento", "offset_days",
                              "fecha_inicio", "fecha_inicio_daily", "fecha_fin"]], on="id", how="left")

@@ -30,7 +30,7 @@ from vqvae.data import (  # noqa: E402
 from vqvae.inference import load_models  # noqa: E402
 
 DAILY = ROOT / "data/daily_summaries/DB1/daily_summary_checked.csv"
-LANDMARKS = ROOT / "results/alarm/base_analysis/decision_points_collapsed.csv"
+LANDMARKS = ROOT / "results/alarm/frozen_lock/decision_points_collapsed.csv"
 STORED = ROOT / "data/processed/lda/DB1/user_embeddings.csv"
 OUT = ROOT / "results/missingness/procedure_check"
 

@@ -61,9 +61,9 @@ def run_granularity_experiment(
 ) -> Path:
     clock = load_clock(clock_path)
     run_id = run_id or datetime.now().strftime("%Y%m%d_%H%M%S")
-    out = out_dir or (root / "results/alarm/runs" / run_id / "granularity")
+    out = out_dir or (root / "results/alarm" / run_id / "granularity")
     out.mkdir(parents=True, exist_ok=True)
-    tables = root / "results/alarm/tables"
+    tables = root / "results/alarm/main_alarm/tables"
     tables.mkdir(parents=True, exist_ok=True)
 
     w_list = w_list or [60, 90, 120]

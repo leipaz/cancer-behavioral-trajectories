@@ -261,7 +261,7 @@ def main() -> None:
     add_heading(doc, "Dónde está cada cosa")
     add_text(
         doc,
-        "El script es scripts/vqvae/run_hdo_kmeans_baseline.py. Los puntos, los grupos y las cifras están en results/vq-vae/training_provenance/hdo_kmeans_baseline/. La alarma habitual se lee de results/alarm/runs/Event_DB1_clock/monthly_teb2/decision_points_collapsed_teb2.csv, restringida a los 1013 pares. La serie anidada está en results/vq-vae/training_provenance/hdo_only_lda/.",
+        "El script es scripts/vqvae/run_hdo_kmeans_baseline.py. Los puntos, los grupos y las cifras están en results/vq-vae/training_provenance/hdo_kmeans_baseline/. La alarma habitual se lee de results/alarm/main_alarm/monthly_teb2/decision_points_collapsed_teb2.csv, restringida a los 1013 pares. La serie anidada está en results/vq-vae/training_provenance/hdo_only_lda/.",
     )
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

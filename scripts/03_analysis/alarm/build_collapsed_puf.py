@@ -165,7 +165,7 @@ def main() -> None:
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=PROJECT_ROOT / "results/alarm/tables",
+        default=PROJECT_ROOT / "results/alarm/main_alarm/tables",
     )
     args = parser.parse_args()
 

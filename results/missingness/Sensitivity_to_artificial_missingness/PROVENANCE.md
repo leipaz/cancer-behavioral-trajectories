@@ -6,7 +6,7 @@
 - Mask applied before VQ-VAE imputation; learned parameters frozen
 - Alarm / landmark metrics: the 1013 decisions in objetivo.csv (114 / 155+ / 858−)
 - Alarm denominator in every scenario/seed: 1013 loads
-- Baseline = frozen alarm (stored AUC_W in results/alarm/base_analysis/decision_points_collapsed.csv). Masked loads are anchored: AUC_W + (masked re-encoding − unmasked re-encoding); alarm = anchored load >= threshold. Script: scripts/03_analysis/alarm/anchor_sensitivity_to_frozen.py. The CSVs here are the anchored ones; the raw re-encoding metrics stay in the run directory (metrics_by_seed.csv).
+- Baseline = frozen alarm (stored AUC_W in results/alarm/frozen_lock/decision_points_collapsed.csv). Masked loads are anchored: AUC_W + (masked re-encoding − unmasked re-encoding); alarm = anchored load >= threshold. Script: scripts/03_analysis/alarm/anchor_sensitivity_to_frozen.py. The CSVs here are the anchored ones; the raw re-encoding metrics stay in the run directory (metrics_by_seed.csv).
 - Seed CIs: deletion-experiment variability (Student t, 5 seeds), not a patient bootstrap
 - Empty-days/variables table: patient-mean rates on each expected calendar
 - Threshold: 1.0596384140662845

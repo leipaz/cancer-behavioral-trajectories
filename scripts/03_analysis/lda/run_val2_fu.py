@@ -47,7 +47,7 @@ from digital_followup import HORIZON_DAYS, label_landmark  # noqa: E402
 from run_val2_nested import AUDIT, N_TOPICS, OUT_DIR  # noqa: E402
 from sklearn.metrics import roc_auc_score  # noqa: E402
 
-DECISION_POINTS = _SCRIPT_DIR.parents[2] / "results/alarm/base_analysis/decision_points.csv"
+DECISION_POINTS = _SCRIPT_DIR.parents[2] / "results/alarm/frozen_lock/decision_points.csv"
 
 TAU = 365.0
 MIN_CLINICAL_DAYS = 28.0

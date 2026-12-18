@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """High-resolution figures for analysis delivery (summary + simplified trajectories).
 
-Writes to ``results/alarm/analysis_figures/``:
+Writes to ``results/alarm/main_alarm/report/``:
 
 * ``summary_granularities_W90_H120.{png,svg,pdf}`` — metrics table + AUROC
   points with patient-clustered bootstrap 95% CI + ROC (no winner star)
@@ -124,7 +124,7 @@ def _clustered_auc_ci(
 
 def build_series(root: Path, w: int = 90, h: int = 120, clock_path: Path | None = None):
     """Build decision-point series aligned to the user clock BBDD."""
-    tables = root / "results/alarm/tables"
+    tables = root / "results/alarm/main_alarm/tables"
     clock_path = clock_path or default_clock_path(root)
     if not clock_path.exists():
         raise FileNotFoundError(
@@ -134,7 +134,7 @@ def build_series(root: Path, w: int = 90, h: int = 120, clock_path: Path | None 
     clock = load_clock(clock_path)
     print(f"Aligning all granularities to user clock BBDD → {clock_path}")
 
-    run_g = root / "results/alarm/runs/Event_DB1_clock/granularity"
+    run_g = root / "results/alarm/main_alarm/granularity"
     daily_src = run_g / "daily_sliding_puf_clock.csv"
     if not daily_src.exists():
         daily_src = tables / "daily_sliding_puf.csv"
@@ -507,7 +507,7 @@ def main() -> None:
     args = parser.parse_args()
 
     root = project_root_from(args.root)
-    out = root / "results/alarm/analysis_figures"
+    out = root / "results/alarm/main_alarm/report"
     out.mkdir(parents=True, exist_ok=True)
 
     print("Building decision-point series…")
@@ -593,7 +593,7 @@ These are the figures to show in the report (clean tables, **no** winner star).
 | `auc_ci_W{args.W}_H{args.H}.csv` | AUROC point estimates and 95% CIs |
 | `trajectory_patient_*_W{args.W}_simplified.*` | Simplified sampled vs monthly collapsed trajectories |
 
-`results/alarm/figures/` holds working plots (ROC alone, W×H heatmaps, full trajectory panels). Prefer **analysis_figures** for the report summary panel.
+`results/alarm/figures/` holds working plots (ROC alone, W×H heatmaps, full trajectory panels). Prefer **main_alarm/report** for the report summary panel.
 
 ### Notes
 

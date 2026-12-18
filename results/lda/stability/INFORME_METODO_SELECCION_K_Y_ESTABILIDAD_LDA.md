@@ -25,7 +25,7 @@ Documento para double-check: **qué se ha hecho, en qué orden, con qué datos y
 
 1. **¿Cuántos temas (K)?** → coherencia no supervisada.  
 2. **¿El LDA se reproduce a K=6?** → estabilidad a semilla y leave-20%-out.  
-3. **¿La señal mensual / alarma se mantiene?** → réplicas alineadas sobre los **1019** landmarks collapsed de `base_analysis` (θ fijo).
+3. **¿La señal mensual / alarma se mantiene?** → réplicas alineadas sobre los **1019** landmarks collapsed de `frozen_lock` (θ fijo).
 
 ---
 
@@ -58,7 +58,7 @@ Scripts:
 | Pacientes (N) | **175** |
 | Documento LDA | 1 paciente = secuencia completa de day-types (VQ-VAE `a0`) |
 | Estabilidad de temas / pUF global | Sobre el documento completo |
-| Estabilidad de alarma | Landmarks **mensuales collapsed** del informe de granularidad (`base_analysis`) |
+| Estabilidad de alarma | Landmarks **mensuales collapsed** del informe de granularidad (`frozen_lock`) |
 
 ---
 
@@ -125,7 +125,7 @@ Diseño fijo a priori (5 semillas + 5 leave-20%-out): entrenar **from-scratch** 
 
 ## 9. Paso F — Estabilidad mensual y de alarma
 
-Anclado a `results/alarm/base_analysis/granularity_report.docx` y  
+Anclado a `results/alarm/frozen_lock/granularity_report.docx` y  
 `decision_points_collapsed.csv`.
 
 | Ítem | Valor |
@@ -217,4 +217,4 @@ python scripts/03_analysis/lda/run_lda_monthly_alarm_stability.py \
 
 ## 14. Mensaje corto
 
-La referencia `LDA_model_vdec25` (PMP lock) **no** se reentrena. Estabilidad y K usan DB1 reconciliado; se reconfirma **K=6**; alineación Hungarian por cosine **sin outcomes**. **100 passes** en réplicas bastan frente a 1000/5000 (temas/pUF). La extensión a **bloques mensuales y alarma** usa los **1019** landmarks de `base_analysis` con θ fijo y métricas separadas in-fit / held-out.
+La referencia `LDA_model_vdec25` (PMP lock) **no** se reentrena. Estabilidad y K usan DB1 reconciliado; se reconfirma **K=6**; alineación Hungarian por cosine **sin outcomes**. **100 passes** en réplicas bastan frente a 1000/5000 (temas/pUF). La extensión a **bloques mensuales y alarma** usa los **1019** landmarks de `frozen_lock` con θ fijo y métricas separadas in-fit / held-out.

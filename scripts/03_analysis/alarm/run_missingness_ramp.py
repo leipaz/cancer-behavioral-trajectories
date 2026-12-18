@@ -507,7 +507,7 @@ def main() -> None:
         np.save(counts_path, ref_counts)
         ref_topic = decision_topic_mean(ref_enc, landmarks, lda, dictionary)
         np.save(OUT / "reference_topic_mean.npy", ref_topic)
-        stored = pd.read_csv(ROOT / "results/alarm/base_analysis/decision_points_collapsed.csv")
+        stored = pd.read_csv(ROOT / "results/alarm/frozen_lock/decision_points_collapsed.csv")
         stored["id"] = stored["id"].astype(int)
         stored["study_day"] = stored["decision_day"].astype(int)
         stored = stored[["id", "study_day", "AUC_W"]].rename(columns={"AUC_W": "load_stored"})

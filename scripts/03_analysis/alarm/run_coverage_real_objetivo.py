@@ -27,7 +27,7 @@ DAILY = ROOT / "data/daily_summaries/DB1/daily_summary_checked.csv"
 OBJETIVO = ROOT / "results/lda/val_2/anidada_estratificada/objetivo.csv"
 BASELINE = ROOT / "results/missingness/Sensitivity_to_artificial_missingness/alarm_scored_objetivo_baseline.csv"
 # The frozen alarm is the stored load of the original pipeline, not a recomputation.
-FROZEN_LOAD = ROOT / "results/alarm/base_analysis/decision_points_collapsed.csv"
+FROZEN_LOAD = ROOT / "results/alarm/frozen_lock/decision_points_collapsed.csv"
 SUBJECTS = ROOT / "data/processed/clinical/Subjects_data.xlsx"
 OUT = ROOT / "results/missingness/Real_coverage"
 
@@ -582,7 +582,7 @@ def main() -> None:
         "expected_cells": {"90": 810, "30": 270},
         "calendar_rule": "Dense expected calendar of N days ending at decision_date; holes kept; not trimmed to last received record.",
         "sport_rule": SPORT_RULE,
-        "frozen_load": "stored AUC_W from results/alarm/base_analysis/decision_points_collapsed.csv; alarm = load >= 1.0596384140662845",
+        "frozen_load": "stored AUC_W from results/alarm/frozen_lock/decision_points_collapsed.csv; alarm = load >= 1.0596384140662845",
         "progressions": "one progression per patient; n_progressions = patients with at least one positive 120-day horizon in the cell",
         "zeros": "Observed zeros count as data after the range clip; values below the clip floor are blank. practiced_sport has no clip of its own. It is counted only when at least one activity_* column (walking, running, vehicle) has a value that day in the daily file; otherwise it is missing. It need not match the coverage of activity_walking after the VQ-VAE filter. This rule is applied before bands, the variable table, centre and tumour means, continuous coverage, and the availability indicators.",
         "variable_table_denominator": "Same 90-day windows. Variable coverage_on_row divides by days that have a daily row (pct_days_with_row), not by all 90 calendar days. cov_practiced_sport counts only days with a recorded activity.",

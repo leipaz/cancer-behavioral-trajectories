@@ -1,6 +1,6 @@
-# Alarm provenance — granularity_experiment
+# Alarm provenance — paper_alarm_W3_H4
 
-- Generated (UTC): `2026-10-21T09:54:04.537017+00:00`
+- Generated (UTC): `2026-10-21T13:20:28.126691+00:00`
 - Clock source: **user BBDD only** (`/export/gts_usuarios/lparbaiza/cancer-behavioral-trajectories/data/revision/clock_bbdd.xlsx`)
 - Audit dates: `fecha_inicio` / `fecha_fin` / `evento`
 - Rule: `t_evento = (fecha_fin − fecha_inicio).days` (paper-style; uncapped)
@@ -19,9 +19,11 @@
 
 ## Run parameters
 
-- **w_days**: `[60, 90, 120]`
-- **h_days**: `[90, 120, 180]`
-- **focus_W**: `90`
-- **focus_H**: `120`
-- **n_summary_rows**: `63`
-- **out_dir**: `/export/gts_usuarios/lparbaiza/cancer-behavioral-trajectories/results/alarm/runs/Event_DB1_clock/granularity`
+- **master**: `/export/gts_usuarios/lparbaiza/cancer-behavioral-trajectories/data/processed/DCABPs/topics_probs.xlsx`
+- **W_months**: `3`
+- **H_months**: `4`
+- **theta**: `1.60`
+- **n_landmarks**: `1016`
+- **n_patients**: `116`
+- **AUROC**: `0.7001267143709005`
+- **out_dir**: `/export/gts_usuarios/lparbaiza/cancer-behavioral-trajectories/results/alarm/main_alarm/paper_W3_H4`

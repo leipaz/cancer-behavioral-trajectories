@@ -8,7 +8,7 @@ Canonical outputs of the **rolling-burden alarm** on **DB1**
 Versioned clock: [`data/processed/clinical/DB1/clock_bbdd.xlsx`](../../data/processed/clinical/DB1/clock_bbdd.xlsx)  
 (`fecha_inicio` / `fecha_fin` / `evento` → `t_evento = fin − inicio`).
 
-Same snapshot as `runs/Event_DB1_clock/paper_W3_H4/clock_used.csv`.  
+Same snapshot as `main_alarm/paper_W3_H4/clock_used.csv`.  
 `default_clock_path()` in `clock_schema.py` prefers this file (optional local fallback: `data/revision/clock_bbdd.xlsx`).
 
 ## Layout (tracked vs local)
@@ -16,30 +16,30 @@ Same snapshot as `runs/Event_DB1_clock/paper_W3_H4/clock_used.csv`.
 ```
 results/alarm/
 ├── README.md
-├── alarm_granularity_report.{md,html,pdf}   # granularity report (θ = 1.60)
-├── analysis_figures/                        # delivery panel (tracked)
-├── tables/                                  # small shared metrics tables (tracked)
-├── figures/                                 # working plots — gitignored (local)
-├── base_analysis/                           # lock CSVs tracked; figures/ gitignored
-└── runs/Event_DB1_clock/                   # thin delivery only (see below)
-    ├── paper_W3_H4/                         # metrics + clock_used + decision_points
-    ├── monthly_teb2/                       # Table S4 + Youden + build_teb2.py
-    └── granularity/                         # sweep summary CSVs + PROVENANCE
+├── frozen_lock/                 # shared lock CSVs (1013 / 1019) for missingness & ablations
+├── main_alarm/                  # main DB1 alarm delivery (thin whitelist in git)
+│   ├── paper_W3_H4/             # paper metrics + clock_used + decision_points
+│   ├── monthly_teb2/            # Table S4 + Youden + build_teb2.py
+│   ├── granularity/             # W×H sweep CSVs + PROVENANCE
+│   ├── report/                  # granularity report (md/html) + delivery figures
+│   └── tables/                  # small shared metrics tables
+├── figures/                     # working plots — gitignored (local)
+└── runs/                        # secondary / experimental runs — gitignored
 ```
 
-### What is versioned under `runs/`
+### What is versioned
 
 Only slim delivery files (whitelist in `.gitignore`). Still on disk but **not** in git:
-`daily_sliding_puf*`, `collapsed_puf*`, heavy decision-point series, run figures, local reports, etc.
+heavy pUF series under `main_alarm/`, working `figures/`, `frozen_lock/granularity_report.docx`, loose teb2 dumps at the root, etc.
 
 | Pack | Role |
 |------|------|
-| `…/monthly_teb2/table_S4_tested_metrics_both_windows.csv` | Table S4 (canonical) |
-| `…/monthly_teb2/youden_objective_teb2.csv` | Frozen Youden cut on the **1013** objective landmarks |
-| `…/paper_W3_H4/decision_points_W3_H4.csv` | Paper landmarks |
-| `base_analysis/objective_landmarks.csv` + `decision_points_collapsed.csv` | Lock for missingness / LDA (1013 / 1019) |
+| `main_alarm/monthly_teb2/table_S4_tested_metrics_both_windows.csv` | Table S4 (canonical) |
+| `main_alarm/monthly_teb2/youden_objective_teb2.csv` | Frozen Youden cut on the **1013** objective landmarks |
+| `main_alarm/paper_W3_H4/decision_points_W3_H4.csv` | Paper landmarks |
+| `frozen_lock/objective_landmarks.csv` + `decision_points_collapsed.csv` | Lock for missingness / LDA (1013 / 1019) |
 | [`results/missingness/`](../missingness/) | Revision sensitivity packs (DB1 / 1013) |
-| `analysis_figures/` | Report panel (prefer over `figures/`) |
+| `main_alarm/report/` | Report + delivery panel figures |
 
 ## Operating threshold
 
@@ -50,9 +50,9 @@ Only slim delivery files (whitelist in `.gitignore`). Still on disk but **not** 
 
 ```bash
 python scripts/03_analysis/alarm/run_paper_alarm.py \
-  --clock data/processed/clinical/DB1/clock_bbdd.xlsx --run-id Event_DB1_clock --theta 1.60
+  --clock data/processed/clinical/DB1/clock_bbdd.xlsx --run-id main_alarm --theta 1.60
 
-python scripts/03_analysis/alarm/write_granularity_report.py --run-id Event_DB1_clock
+python scripts/03_analysis/alarm/write_granularity_report.py --run-id main_alarm
 ```
 
 Full pipeline / plots: [`scripts/03_analysis/alarm/README.md`](../../scripts/03_analysis/alarm/README.md).

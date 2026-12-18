@@ -95,8 +95,8 @@
 <li><strong>W × H grid</strong> — W ∈ {60, 90, 120} d × H ∈ {90, 120, 180} d.  </li>
 <li><strong>Individual trajectories</strong> — example patients with and without PD.</li>
 </ol>
-<p>Outputs live under <code>results/alarm/</code> (<code>tables/</code>, <code>figures/</code>, <code>analysis_figures/</code>, <code>runs/Event_DB1_clock/</code>). Primary monthly landmarks: <code>runs/Event_DB1_clock/paper_W3_H4/decision_points_W3_H4.csv</code> (<strong>clock BBDD</strong>, n=1016).</p>
-<p><strong>Delivery summary figures</strong> (high-res, clock-aligned, AUROC with patient-bootstrap CIs): <a href="analysis_figures/"><code>analysis_figures/</code></a>.</p>
+<p>Outputs live under <code>results/alarm/</code> (<code>tables/</code>, <code>figures/</code>, <code></code>, <code>main_alarm/</code>). Primary monthly landmarks: <code>main_alarm/paper_W3_H4/decision_points_W3_H4.csv</code> (<strong>clock BBDD</strong>, n=1016).</p>
+<p><strong>Delivery summary figures</strong> (high-res, clock-aligned, AUROC with patient-bootstrap CIs): <a href=""><code></code></a>.</p>
 <hr />
 <h2>4. Results — monthly collapsed baseline (W = 3 mo, H = 4 mo)</h2>
 <p>Score = <strong>sum</strong> of pUF over W months; cutoff: <code>month × 30 &lt; t_evento</code> (clock BBDD).<br />
@@ -151,12 +151,12 @@ n = <strong>1016</strong> decision points · <strong>116</strong> patients · <s
 </table>
 <p>Operating point used throughout (baseline metrics + trajectories): <strong>θ = 1.60</strong> (sum scale).<br />
 AUROC describes the whole ROC and does <strong>not</strong> pick a threshold. A pure Youden cut on this clock (~1.06) over-alarms (sens≈0.88 / spec≈0.45) and is <strong>not</strong> used. Final clinical θ to be confirmed.</p>
-<p><img alt="ROC monthly collapsed W=3 H=4" src="figures/roc_W3_H4.png" /></p>
+<p><img alt="ROC monthly collapsed W=3 H=4" src="../../figures/roc_W3_H4.png" /></p>
 <hr />
 <h2>5. Results — granularity (W = 90 d, H = 120 d)</h2>
 <p>Monthly collapsed row: manuscript θ=1.60 (same as §4). Other rows: construction-wise Youden on their own score scale (for a single comparable operating point per row — not the clinical cut-off of the paper).</p>
 <p><strong>Clinical clock:</strong> all rows use <strong><code>clock_bbdd.xlsx</code></strong> (<code>t_evento = fecha_fin − fecha_inicio</code>).<br />
-<strong>AUROC uncertainty:</strong> 95% CIs from <strong>patient-clustered bootstrap</strong> (2000 reps). See <code>analysis_figures/auc_ci_W90_H120.csv</code>.</p>
+<strong>AUROC uncertainty:</strong> 95% CIs from <strong>patient-clustered bootstrap</strong> (2000 reps). See <code>auc_ci_W90_H120.csv</code>.</p>
 <table>
 <thead>
 <tr>
@@ -250,7 +250,7 @@ AUROC describes the whole ROC and does <strong>not</strong> pick a threshold. A 
 <li>PPV remains low (~0.205–0.245); NPV high.
 High-resolution delivery panel (metrics table + AUROC points with 95% CI + ROC; no winner star):</li>
 </ul>
-<p><img alt="Alarm performance across temporal granularities" src="analysis_figures/summary_granularities_W90_H120.png" /></p>
+<p><img alt="Alarm performance across temporal granularities" src="summary_granularities_W90_H120.png" /></p>
 <hr />
 <h2>6. Results — W × H grid</h2>
 <p>Grid: <strong>W ∈ {60, 90, 120} d</strong> × <strong>H ∈ {90, 120, 180} d</strong>.</p>
@@ -292,9 +292,9 @@ High-resolution delivery panel (metrics table + AUROC points with 95% CI + ROC; 
 <li>Ranking <strong>collapsed ≳ sampled</strong> holds across almost the whole grid.</li>
 <li>W≈90 / H≈120 sits in the mid region of the map.</li>
 </ul>
-<p><img alt="AUC heatmaps W×H" src="figures/wh_auc_heatmaps.png" /></p>
-<p><img alt="AUC vs horizon H" src="figures/wh_auc_vs_horizon.png" /></p>
-<p>Table: <code>runs/Event_DB1_clock/granularity/granularity_sweep_summary.csv</code></p>
+<p><img alt="AUC heatmaps W×H" src="../../figures/wh_auc_heatmaps.png" /></p>
+<p><img alt="AUC vs horizon H" src="../../figures/wh_auc_vs_horizon.png" /></p>
+<p>Table: <code>main_alarm/granularity/granularity_sweep_summary.csv</code></p>
 <hr />
 <h2>7. Results — individual trajectories</h2>
 <p>Patients: <strong>62004</strong>, <strong>23003</strong>, <strong>31002</strong>, <strong>41006</strong>.</p>
@@ -331,28 +331,28 @@ High-resolution delivery panel (metrics table + AUROC points with 95% CI + ROC; 
 </table>
 <h3>7.1 Monthly collapsed (pUF + rolling burden)</h3>
 <p>W=3 months, H=4 months, θ=1.60 (sum scale; mean-scale θ/W≈0.533).</p>
-<p><img alt="Monthly panel" src="figures/trajectories_panel_paper_W3_H4.png" /></p>
+<p><img alt="Monthly panel" src="../../figures/trajectories_panel_paper_W3_H4.png" /></p>
 <h3>7.2 Sampled vs collapsed (W = 90 d)</h3>
 <p>Simplified high-res delivery plots (daily/sampled burden vs monthly collapsed; clock BBDD; manuscript-aligned θ labelled):</p>
-<p><img alt="62004 simplified" src="analysis_figures/trajectory_patient_62004_W90_simplified.png" /></p>
-<p><img alt="41006 simplified" src="analysis_figures/trajectory_patient_41006_W90_simplified.png" /></p>
+<p><img alt="62004 simplified" src="trajectory_patient_62004_W90_simplified.png" /></p>
+<p><img alt="41006 simplified" src="trajectory_patient_41006_W90_simplified.png" /></p>
 <p>Full multi-panel trajectories:</p>
-<p><img alt="Granularity panel" src="figures/trajectories_panel_W90.png" /></p>
+<p><img alt="Granularity panel" src="../../figures/trajectories_panel_W90.png" /></p>
 <ul>
 <li><strong>Blues:</strong> daily sliding pUF + daily/sampled burden  </li>
 <li><strong>Reds:</strong> monthly collapsed pUF + monthly collapsed burden  </li>
 <li>Steps: weekly / biweekly collapsed burden  </li>
 <li>Markers: sampled evaluation (7 / 14 / 30 d) on the daily burden  </li>
 </ul>
-<p><img alt="62004 W90" src="figures/trajectory_patient_62004_W90.png" /></p>
-<p><img alt="23003 W90" src="figures/trajectory_patient_23003_W90.png" /></p>
-<p><img alt="31002 W90" src="figures/trajectory_patient_31002_W90.png" /></p>
-<p><img alt="41006 W90" src="figures/trajectory_patient_41006_W90.png" /></p>
+<p><img alt="62004 W90" src="../../figures/trajectory_patient_62004_W90.png" /></p>
+<p><img alt="23003 W90" src="../../figures/trajectory_patient_23003_W90.png" /></p>
+<p><img alt="31002 W90" src="../../figures/trajectory_patient_31002_W90.png" /></p>
+<p><img alt="41006 W90" src="../../figures/trajectory_patient_41006_W90.png" /></p>
 <hr />
 <h2>8. How to reproduce</h2>
 <pre><code class="language-bash"># Paper baseline + granularity (user clock BBDD)
 python scripts/03_analysis/alarm/run_alarm_pipeline.py \
-  --clock data/revision/clock_bbdd.xlsx --run-id Event_DB1_clock \
+  --clock data/revision/clock_bbdd.xlsx --run-id main_alarm \
   --with-granularity --skip-lda
 
 # Monthly / granularity trajectories (θ=1.60)
@@ -366,9 +366,9 @@ python scripts/03_analysis/alarm/plot_analysis_figures.py \
   --clock data/revision/clock_bbdd.xlsx --n-boot 2000
 
 # This report (main-branch markdown layout)
-python scripts/03_analysis/alarm/write_granularity_report.py --run-id Event_DB1_clock
+python scripts/03_analysis/alarm/write_granularity_report.py --run-id main_alarm
 </code></pre>
-<p>File map: <a href="README.md"><code>README.md</code></a>. Delivery panel: <a href="analysis_figures/"><code>analysis_figures/</code></a>.</p>
+<p>File map: <a href="README.md"><code>README.md</code></a>. Delivery panel: <a href=""><code></code></a>.</p>
 <hr />
 <h2>9. Conclusions</h2>
 <ol>
@@ -381,4 +381,4 @@ python scripts/03_analysis/alarm/write_granularity_report.py --run-id Event_DB1_
 <li>The delivery summary figure uses the <strong>same clinical follow-up field (clock BBDD)</strong> for all granularities as the monthly baseline (n=1016), with <strong>AUROC 95% CIs from patient-level bootstrap</strong>.</li>
 </ol>
 <hr />
-<p><em>Generated 2026-10-21 · run <code>Event_DB1_clock</code> · clock <code>data/revision/clock_bbdd.xlsx</code></em></p><p><em>Generated 2026-10-21</em></p></body></html>
+<p><em>Generated 2026-10-21 · run <code>main_alarm</code> · clock <code>data/revision/clock_bbdd.xlsx</code></em></p><p><em>Generated 2026-10-21</em></p></body></html>

@@ -80,39 +80,45 @@ data/processed/univariate/**/*.xlsx
 # Alarm local / exploratory (clock audits, threshold studies, old baselines)
 results/alarm/_local/
 
-# Alarm working plots (regenerable; delivery panel lives in analysis_figures/)
+# Alarm working plots (regenerable; delivery panel lives in main_alarm/report/)
 results/alarm/figures/
-results/alarm/base_analysis/figures/
+results/alarm/frozen_lock/figures/
 
-# Alarm runs: ignore by default, keep only thin delivery files (see whitelist below)
+# Secondary / experimental runs (not the main delivery)
 results/alarm/runs/**
-!results/alarm/runs/
-!results/alarm/runs/Event_DB1_clock/
-!results/alarm/runs/Event_DB1_clock/paper_W3_H4/
-!results/alarm/runs/Event_DB1_clock/paper_W3_H4/PROVENANCE.md
-!results/alarm/runs/Event_DB1_clock/paper_W3_H4/clock_used.csv
-!results/alarm/runs/Event_DB1_clock/paper_W3_H4/decision_points_W3_H4.csv
-!results/alarm/runs/Event_DB1_clock/paper_W3_H4/alarm_metrics_W3_H4.csv
-!results/alarm/runs/Event_DB1_clock/paper_W3_H4/landmarks_Subjects_vs_DB1_summary.csv
-!results/alarm/runs/Event_DB1_clock/paper_W3_H4/landmarks_Subjects_vs_DB1_leave_enter.csv
-!results/alarm/runs/Event_DB1_clock/monthly_teb2/
-!results/alarm/runs/Event_DB1_clock/monthly_teb2/build_teb2.py
-!results/alarm/runs/Event_DB1_clock/monthly_teb2/table_S4_tested_metrics_both_windows.csv
-!results/alarm/runs/Event_DB1_clock/monthly_teb2/table_S4_tested_metrics_teb2.csv
-!results/alarm/runs/Event_DB1_clock/monthly_teb2/table_S4_all_window_provenance.json
-!results/alarm/runs/Event_DB1_clock/monthly_teb2/youden_objective_teb2.csv
-!results/alarm/runs/Event_DB1_clock/monthly_teb2/youden_months_teb2.csv
+
+# main_alarm: ignore regenerable by default; whitelist thin delivery
+results/alarm/main_alarm/**
+!results/alarm/main_alarm/
+!results/alarm/main_alarm/paper_W3_H4/
+!results/alarm/main_alarm/paper_W3_H4/PROVENANCE.md
+!results/alarm/main_alarm/paper_W3_H4/clock_used.csv
+!results/alarm/main_alarm/paper_W3_H4/decision_points_W3_H4.csv
+!results/alarm/main_alarm/paper_W3_H4/alarm_metrics_W3_H4.csv
+!results/alarm/main_alarm/paper_W3_H4/landmarks_Subjects_vs_DB1_summary.csv
+!results/alarm/main_alarm/paper_W3_H4/landmarks_Subjects_vs_DB1_leave_enter.csv
+!results/alarm/main_alarm/monthly_teb2/
+!results/alarm/main_alarm/monthly_teb2/build_teb2.py
+!results/alarm/main_alarm/monthly_teb2/table_S4_tested_metrics_both_windows.csv
+!results/alarm/main_alarm/monthly_teb2/table_S4_tested_metrics_teb2.csv
+!results/alarm/main_alarm/monthly_teb2/table_S4_all_window_provenance.json
+!results/alarm/main_alarm/monthly_teb2/youden_objective_teb2.csv
+!results/alarm/main_alarm/monthly_teb2/youden_months_teb2.csv
+!results/alarm/main_alarm/granularity/
+!results/alarm/main_alarm/granularity/PROVENANCE.md
+!results/alarm/main_alarm/granularity/clock_used.csv
+!results/alarm/main_alarm/granularity/granularity_W90_H120.csv
+!results/alarm/main_alarm/granularity/granularity_sweep_summary.csv
+!results/alarm/main_alarm/report/
+!results/alarm/main_alarm/report/**
+!results/alarm/main_alarm/tables/
+!results/alarm/main_alarm/tables/**
 
 # Optional / regenerable alarm artefacts (keep local if present)
-results/alarm/alarm_granularity_report.pdf
-results/alarm/base_analysis/decision_points.csv
-results/alarm/base_analysis/csv_guide.docx
-results/alarm/base_analysis/granularity_report.docx
-!results/alarm/runs/Event_DB1_clock/granularity/
-!results/alarm/runs/Event_DB1_clock/granularity/PROVENANCE.md
-!results/alarm/runs/Event_DB1_clock/granularity/clock_used.csv
-!results/alarm/runs/Event_DB1_clock/granularity/granularity_W90_H120.csv
-!results/alarm/runs/Event_DB1_clock/granularity/granularity_sweep_summary.csv
+results/alarm/main_alarm/report/alarm_granularity_report.pdf
+results/alarm/frozen_lock/decision_points.csv
+results/alarm/frozen_lock/csv_guide.docx
+results/alarm/frozen_lock/granularity_report.docx
 
 # Missingness intermediates (keep only principal packs in results/missingness/)
 results/missingness/ramp_db1_175/
@@ -146,7 +152,7 @@ results/vq-vae/adequacy_external_pretraining/report_manual_sec01_backup.docx
 results/alarm/**/~$*
 results/alarm/~$*
 
-# Loose teb2 dumps at results/alarm/ root (canonical copies live under runs/ or base_analysis/)
+# Loose teb2 dumps at results/alarm/ root (canonical copies live under main_alarm/ or frozen_lock/)
 results/alarm/puntos_decision_teb2.csv
 results/alarm/avisos_teb2.csv
 results/alarm/anticipacion_por_paciente_teb2.csv

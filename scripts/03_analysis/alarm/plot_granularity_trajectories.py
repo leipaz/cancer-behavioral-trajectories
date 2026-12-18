@@ -446,7 +446,7 @@ def main() -> None:
     args = parser.parse_args()
 
     root = project_root_from(args.root)
-    tables = root / "results/alarm/tables"
+    tables = root / "results/alarm/main_alarm/tables"
     figs = root / "results/alarm/figures"
     patients = [int(x.strip()) for x in args.patients.split(",") if x.strip()]
 
@@ -459,7 +459,7 @@ def main() -> None:
         return apply_clock(df, clock) if clock is not None else df
 
     # Prefer clock-aligned tables from last granularity run if present
-    run_g = root / "results/alarm/runs/Event_DB1_clock/granularity"
+    run_g = root / "results/alarm/main_alarm/granularity"
     daily_path = run_g / "daily_sliding_puf_clock.csv"
     if not daily_path.exists():
         daily_path = tables / "daily_sliding_puf.csv"
@@ -485,8 +485,8 @@ def main() -> None:
         monthly_c = monthly_collapsed_from_master(root)
 
     if args.youden_threshold:
-        metrics_path = root / "results/alarm/analysis_figures/metrics_table_W90_H120.csv"
-        run_metrics = root / "results/alarm/runs/Event_DB1_clock/paper_W3_H4/alarm_metrics_W3_H4.csv"
+        metrics_path = root / "results/alarm/main_alarm/report/metrics_table_W90_H120.csv"
+        run_metrics = root / "results/alarm/main_alarm/paper_W3_H4/alarm_metrics_W3_H4.csv"
         if metrics_path.exists():
             mt = pd.read_csv(metrics_path)
             raw = float(mt.loc[mt.granularity == "monthly_collapsed", "youden_threshold"].iloc[0])

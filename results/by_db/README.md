@@ -11,5 +11,5 @@ results/by_db/
 └── DB3/
 ```
 
-Alarm runs: `results/alarm/runs/<run_id>/` (e.g. `Event_DB1_clock`).
+Alarm runs: `results/alarm/<run_id>/` (e.g. `main_alarm`).
 Topics method (same for every DB): [`data/daily_summaries/README.md`](../../data/daily_summaries/README.md).

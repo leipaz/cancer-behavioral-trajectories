@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write alarm_granularity_report.{md,html,pdf} in the **main-branch** layout.
 
-Same section structure / wording as ``main:results/alarm/alarm_granularity_report.md``,
+Same section structure / wording as ``main:results/alarm/main_alarm/report/alarm_granularity_report.md``,
 filled with the Evento_DB1 clock run (not Subjects Obs_time).
 """
 
@@ -48,13 +48,13 @@ def _wh_triplet(sweep: pd.DataFrame, gran: str, h: int) -> str:
     return " / ".join(parts)
 
 
-def write_report(root: Path, run_id: str = "Event_DB1_clock") -> Path:
+def write_report(root: Path, run_id: str = "main_alarm") -> Path:
     alarm = root / "results/alarm"
-    run = alarm / "runs" / run_id
+    run = alarm / run_id
     paper = pd.read_csv(run / "paper_W3_H4" / "alarm_metrics_W3_H4.csv").iloc[0]
     sweep = pd.read_csv(run / "granularity" / "granularity_sweep_summary.csv")
-    g90 = pd.read_csv(alarm / "analysis_figures" / "metrics_table_W90_H120.csv")
-    ci = pd.read_csv(alarm / "analysis_figures" / "auc_ci_W90_H120.csv")
+    g90 = pd.read_csv(run / "report" / "metrics_table_W90_H120.csv")
+    ci = pd.read_csv(run / "report" / "auc_ci_W90_H120.csv")
     g90 = g90.merge(ci[["granularity", "ci_low", "ci_high"]], on="granularity", how="left")
 
     clock = load_clock(default_clock_path(root))
@@ -181,9 +181,9 @@ We fix a main operating region and then sweep the knobs above:
 3. **W × H grid** — W ∈ {{60, 90, 120}} d × H ∈ {{90, 120, 180}} d.  
 4. **Individual trajectories** — example patients with and without PD.
 
-Outputs live under `results/alarm/` (`tables/`, `figures/`, `analysis_figures/`, `runs/{run_id}/`). Primary monthly landmarks: `runs/{run_id}/paper_W3_H4/decision_points_W3_H4.csv` (**clock BBDD**, n={n_lm}).
+Outputs live under `results/alarm/{run_id}/` (`tables/`, `report/`, `granularity/`, `paper_W3_H4/`). Primary monthly landmarks: `{run_id}/paper_W3_H4/decision_points_W3_H4.csv` (**clock BBDD**, n={n_lm}).
 
-**Delivery summary figures** (high-res, clock-aligned, AUROC with patient-bootstrap CIs): [`analysis_figures/`](analysis_figures/).
+**Delivery summary figures** (high-res, clock-aligned, AUROC with patient-bootstrap CIs): same folder as this report (`report/`).
 
 ---
 
@@ -209,7 +209,7 @@ n = **{n_lm}** decision points · **{n_pat}** patients · **{n_pos}** positives.
 Operating point used throughout (baseline metrics + trajectories): **θ = {paper_theta:.2f}** (sum scale).  
 AUROC describes the whole ROC and does **not** pick a threshold. A pure Youden cut on this clock (~1.06) over-alarms (sens≈0.88 / spec≈0.45) and is **not** used. Final clinical θ to be confirmed.
 
-![ROC monthly collapsed W=3 H=4](figures/roc_W3_H4.png)
+![ROC monthly collapsed W=3 H=4](../../figures/roc_W3_H4.png)
 
 ---
 
@@ -218,7 +218,7 @@ AUROC describes the whole ROC and does **not** pick a threshold. A pure Youden c
 Monthly collapsed row: manuscript θ={paper_theta:.2f} (same as §4). Other rows: construction-wise Youden on their own score scale (for a single comparable operating point per row — not the clinical cut-off of the paper).
 
 **Clinical clock:** all rows use **`clock_bbdd.xlsx`** (`t_evento = fecha_fin − fecha_inicio`).  
-**AUROC uncertainty:** 95% CIs from **patient-clustered bootstrap** (2000 reps). See `analysis_figures/auc_ci_W90_H120.csv`.
+**AUROC uncertainty:** 95% CIs from **patient-clustered bootstrap** (2000 reps). See `auc_ci_W90_H120.csv`.
 
 | Granularity | n | AUC | 95% CI | Sens | Spec | PPV | NPV |
 |-------------|--:|----:|--------|-----:|-----:|----:|----:|
@@ -231,7 +231,7 @@ Monthly collapsed row: manuscript θ={paper_theta:.2f} (same as §4). Other rows
 - PPV remains low (~{_fmt3(ppv_lo)}–{_fmt3(ppv_hi)}); NPV high.
 High-resolution delivery panel (metrics table + AUROC points with 95% CI + ROC; no winner star):
 
-![Alarm performance across temporal granularities](analysis_figures/summary_granularities_W90_H120.png)
+![Alarm performance across temporal granularities](summary_granularities_W90_H120.png)
 
 ---
 
@@ -254,11 +254,11 @@ Grid: **W ∈ {{60, 90, 120}} d** × **H ∈ {{90, 120, 180}} d**.
 - Ranking **collapsed ≳ sampled** holds across almost the whole grid.
 - W≈90 / H≈120 sits in the mid region of the map.
 
-![AUC heatmaps W×H](figures/wh_auc_heatmaps.png)
+![AUC heatmaps W×H](../../figures/wh_auc_heatmaps.png)
 
-![AUC vs horizon H](figures/wh_auc_vs_horizon.png)
+![AUC vs horizon H](../../figures/wh_auc_vs_horizon.png)
 
-Table: `runs/{run_id}/granularity/granularity_sweep_summary.csv`
+Table: `{run_id}/granularity/granularity_sweep_summary.csv`
 
 ---
 
@@ -277,32 +277,32 @@ Patients: **62004**, **23003**, **31002**, **41006**.
 
 W=3 months, H=4 months, θ={paper_theta:.2f} (sum scale; mean-scale θ/W≈{_fmt3(paper_theta / 3)}).
 
-![Monthly panel](figures/trajectories_panel_paper_W3_H4.png)
+![Monthly panel](../../figures/trajectories_panel_paper_W3_H4.png)
 
 ### 7.2 Sampled vs collapsed (W = 90 d)
 
 Simplified high-res delivery plots (daily/sampled burden vs monthly collapsed; clock BBDD; manuscript-aligned θ labelled):
 
-![62004 simplified](analysis_figures/trajectory_patient_62004_W90_simplified.png)
+![62004 simplified](trajectory_patient_62004_W90_simplified.png)
 
-![41006 simplified](analysis_figures/trajectory_patient_41006_W90_simplified.png)
+![41006 simplified](trajectory_patient_41006_W90_simplified.png)
 
 Full multi-panel trajectories:
 
-![Granularity panel](figures/trajectories_panel_W90.png)
+![Granularity panel](../../figures/trajectories_panel_W90.png)
 
 - **Blues:** daily sliding pUF + daily/sampled burden  
 - **Reds:** monthly collapsed pUF + monthly collapsed burden  
 - Steps: weekly / biweekly collapsed burden  
 - Markers: sampled evaluation (7 / 14 / 30 d) on the daily burden  
 
-![62004 W90](figures/trajectory_patient_62004_W90.png)
+![62004 W90](../../figures/trajectory_patient_62004_W90.png)
 
-![23003 W90](figures/trajectory_patient_23003_W90.png)
+![23003 W90](../../figures/trajectory_patient_23003_W90.png)
 
-![31002 W90](figures/trajectory_patient_31002_W90.png)
+![31002 W90](../../figures/trajectory_patient_31002_W90.png)
 
-![41006 W90](figures/trajectory_patient_41006_W90.png)
+![41006 W90](../../figures/trajectory_patient_41006_W90.png)
 
 ---
 
@@ -328,7 +328,7 @@ python scripts/03_analysis/alarm/plot_analysis_figures.py \\
 python scripts/03_analysis/alarm/write_granularity_report.py --run-id {run_id}
 ```
 
-File map: [`README.md`](README.md). Delivery panel: [`analysis_figures/`](analysis_figures/).
+File map: [`../../README.md`](../../README.md). Delivery panel: this `report/` folder.
 
 ---
 
@@ -347,7 +347,9 @@ File map: [`README.md`](README.md). Delivery panel: [`analysis_figures/`](analys
 *Generated {today} · run `{run_id}` · clock `data/processed/clinical/DB1/clock_bbdd.xlsx`*
 """
 
-    out_md = alarm / "alarm_granularity_report.md"
+    report_dir = run / "report"
+    report_dir.mkdir(parents=True, exist_ok=True)
+    out_md = report_dir / "alarm_granularity_report.md"
     out_md.write_text(md, encoding="utf-8")
     print(f"Wrote {out_md}")
 
@@ -379,12 +381,12 @@ File map: [`README.md`](README.md). Delivery panel: [`analysis_figures/`](analys
         f"<title>Alarm report</title><style>{css}</style></head><body>"
         f"{body}<p><em>Generated {today}</em></p></body></html>"
     )
-    out_html = alarm / "alarm_granularity_report.html"
+    out_html = report_dir / "alarm_granularity_report.html"
     out_html.write_text(html, encoding="utf-8")
     print(f"Wrote {out_html}")
 
     # PDF via Chrome/Chromium headless if available
-    out_pdf = alarm / "alarm_granularity_report.pdf"
+    out_pdf = report_dir / "alarm_granularity_report.pdf"
     chrome_candidates = [
         "google-chrome",
         "chromium",
@@ -427,7 +429,7 @@ File map: [`README.md`](README.md). Delivery panel: [`analysis_figures/`](analys
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", type=Path, default=None)
-    p.add_argument("--run-id", type=str, default="Event_DB1_clock")
+    p.add_argument("--run-id", type=str, default="main_alarm")
     args = p.parse_args()
     write_report(project_root_from(args.root), run_id=args.run_id)
 

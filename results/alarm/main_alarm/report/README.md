@@ -10,7 +10,7 @@ These are the figures to show in the report (clean tables, **no** winner star).
 | `auc_ci_W90_H120.csv` | AUROC point estimates and 95% CIs |
 | `trajectory_patient_*_W90_simplified.*` | Simplified sampled vs monthly collapsed trajectories |
 
-`results/alarm/figures/` holds working plots (ROC alone, W×H heatmaps, full trajectory panels). Prefer **analysis_figures** for the report summary panel.
+`results/alarm/figures/` holds working plots (ROC alone, W×H heatmaps, full trajectory panels). Prefer **main_alarm/report** for the report summary panel.
 
 ### Notes
 

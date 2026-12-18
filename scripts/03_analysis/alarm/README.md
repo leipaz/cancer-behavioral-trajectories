@@ -8,7 +8,7 @@ pipeline; not a VQ-VAE training step.
 
 | Path | Role |
 |------|------|
-| `data/processed/clinical/DB1/clock_bbdd.xlsx` | **Canonical** clinical clock for `Event_DB1_clock` |
+| `data/processed/clinical/DB1/clock_bbdd.xlsx` | **Canonical** clinical clock for `main_alarm` |
 | `data/processed/lda/DB1/` | Monthly topics / rangos used with the DB1 clock |
 | `data/daily_summaries/DB1/daily_summary_checked.csv` | Filtered daily (missingness / ablation encode) |
 | `data/processed/DCABPs/topics_probs.xlsx` | Legacy master topics (pre-DB1 clock runs) |
@@ -63,15 +63,13 @@ All under `results/alarm/`:
 
 | Path | Content |
 |------|---------|
-| `tables/decision_points_W3_H4.csv` | Monthly landmarks (W=3, H=4; Obs_time; n=1015) |
-| `tables/alarm_metrics_W3_H4.csv` | Monthly metrics |
-| `tables/granularity_sweep_summary.csv` | AUC / Sens / Spec by granularity |
-| `tables/wh_grid_auc.csv` | W×H grid |
-| `tables/missingness_funnel.csv` | Eligible patients / decision points |
-| `figures/roc_*.png` | ROC curves |
-| `figures/summary_granularities_*.png` | Granularity comparison (pipeline) |
-| `analysis_figures/` | Delivery figures (hi-res; Obs_time; bootstrap CIs) |
-| `alarm_granularity_report.html` | Human-readable report |
+| `main_alarm/tables/` | Shared metrics tables |
+| `main_alarm/paper_W3_H4/` | Paper landmarks + metrics |
+| `main_alarm/granularity/` | W×H sweep CSVs |
+| `main_alarm/monthly_teb2/` | Table S4 + Youden |
+| `main_alarm/report/` | Granularity report (md/html) + delivery figures |
+| `frozen_lock/` | Shared 1013/1019 lock CSVs |
+| `figures/` | Working plots (local / gitignored) |
 
 See also [`results/alarm/README.md`](../../../results/alarm/README.md) and notebooks under
 [`notebooks/revision_experiments/`](../../../notebooks/revision_experiments/).

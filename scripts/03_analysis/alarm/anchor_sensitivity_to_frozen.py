@@ -32,7 +32,7 @@ import run_sensitivity_db1_objetivo as base  # noqa: E402
 ROOT = ramp.ROOT
 RUN = base.OUT
 GAPS = RUN / "fixed_gaps"
-STORED = ROOT / "results/alarm/base_analysis/decision_points_collapsed.csv"
+STORED = ROOT / "results/alarm/frozen_lock/decision_points_collapsed.csv"
 THR = 1.0596384140662845
 KEYS = ["id", "study_day", "y"]
 # Columns of metrics_by_seed that depend on the load or the alarm.

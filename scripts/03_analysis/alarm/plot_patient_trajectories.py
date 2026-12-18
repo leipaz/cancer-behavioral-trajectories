@@ -267,7 +267,7 @@ def main() -> None:
 
     root = project_root_from(args.root)
     figs = root / "results/alarm/figures"
-    tables = root / "results/alarm/tables"
+    tables = root / "results/alarm/main_alarm/tables"
     figs.mkdir(parents=True, exist_ok=True)
     tables.mkdir(parents=True, exist_ok=True)
 

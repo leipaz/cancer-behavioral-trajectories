@@ -18,9 +18,9 @@ results/
 │   ├── tables/
 │   └── models/
 └── alarm/
-    ├── figures/          # ROC, granularity, trajectories, W×H
-    ├── tables/           # metrics, pUF, decision points
-    ├── alarm_granularity_report.html
+    ├── frozen_lock/      # shared 1013/1019 lock CSVs
+    ├── main_alarm/       # paper, teb2, granularity, report, tables
+    ├── figures/          # working plots (local)
     └── README.md
 ```
 

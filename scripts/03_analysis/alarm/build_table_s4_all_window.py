@@ -24,8 +24,8 @@ from docx import Document
 from scipy.stats import linregress, mannwhitneyu
 
 ROOT = Path(__file__).resolve().parents[3]
-DAILY = ROOT / "results/alarm/runs/Event_DB1_clock/granularity/daily_sliding_puf_clock.csv"
-OUT_DIR = ROOT / "results/alarm/runs/Event_DB1_clock/monthly_teb2"
+DAILY = ROOT / "results/alarm/main_alarm/granularity/daily_sliding_puf_clock.csv"
+OUT_DIR = ROOT / "results/alarm/main_alarm/monthly_teb2"
 DOC = ROOT / "documents/supplementary_tables.docx"
 
 METRIC_ORDER = [

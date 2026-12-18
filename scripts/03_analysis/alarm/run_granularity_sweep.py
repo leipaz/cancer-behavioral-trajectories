@@ -56,7 +56,7 @@ def run_sweep(
     rebuild_collapsed: bool = False,
     write_decision_points: bool = False,
 ) -> pd.DataFrame:
-    tables = root / "results/alarm/tables"
+    tables = root / "results/alarm/main_alarm/tables"
     figs = root / "results/alarm/figures"
     tables.mkdir(parents=True, exist_ok=True)
     figs.mkdir(parents=True, exist_ok=True)
@@ -264,7 +264,7 @@ def plot_granularity_panel(
 
 
 def replicate_monthly_paper(root: Path, W: int = 3, H: int = 4) -> None:
-    tables = root / "results/alarm/tables"
+    tables = root / "results/alarm/main_alarm/tables"
     figs = root / "results/alarm/figures"
     tables.mkdir(parents=True, exist_ok=True)
     figs.mkdir(parents=True, exist_ok=True)

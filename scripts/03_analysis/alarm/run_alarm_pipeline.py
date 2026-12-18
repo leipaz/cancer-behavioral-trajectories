@@ -48,7 +48,7 @@ def main() -> None:
         "--run-id",
         type=str,
         default=None,
-        help="Output folder under results/alarm/runs/",
+        help="Output folder under results/alarm/ (default: timestamp; use main_alarm for delivery)",
     )
     parser.add_argument(
         "--monthly-only",
@@ -126,7 +126,7 @@ def main() -> None:
 
     if args.monthly_only and not args.with_granularity:
         print(f"\nAlarm pipeline completed (paper only). Run id: {run_id}")
-        print(f"Outputs: results/alarm/runs/{run_id}/paper_W3_H4/")
+        print(f"Outputs: results/alarm/{run_id}/paper_W3_H4/")
         return
 
     if args.with_granularity or not args.monthly_only:
@@ -135,7 +135,7 @@ def main() -> None:
         if not args.with_granularity:
             print(
                 "\nSkipping granularity (pass --with-granularity). "
-                f"Paper outputs: results/alarm/runs/{run_id}/paper_W3_H4/"
+                f"Paper outputs: results/alarm/{run_id}/paper_W3_H4/"
             )
             return
         gran_extra = [
@@ -159,7 +159,7 @@ def main() -> None:
         )
 
     print(f"\nAlarm pipeline completed. Run id: {run_id}")
-    print(f"Outputs under results/alarm/runs/{run_id}/")
+    print(f"Outputs under results/alarm/{run_id}/")
 
 
 def _legacy_main(args: argparse.Namespace) -> None:

@@ -36,7 +36,7 @@ from sliding_burden_alarm import (  # noqa: E402
 )
 
 REV = PROJECT_ROOT / "data/revision"
-TABLES = PROJECT_ROOT / "results/alarm/tables"
+TABLES = PROJECT_ROOT / "results/alarm/main_alarm/tables"
 OUT = PROJECT_ROOT / "results/alarm/Evento_DB1_Fin"
 OUT.mkdir(parents=True, exist_ok=True)
 AUDIT = REV / "178 audit oct 2 2026 copia.xlsx"
