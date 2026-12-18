@@ -1,13 +1,11 @@
-# Univariate matching — inputs canónicos
+# Univariate matching — inputs
 
-| Archivo | Rol |
-|---------|-----|
-| `Base_Matching_matched_1to5_followup.csv` | Matching 1:5 + ventanas |
-| `cohorts/cohort_ventana1_basal.csv` | Cohorte V1 (day-rows = 1847) |
-| `cohorts/cohort_ventana2_prePD_matching.csv` | Cohorte V2 (day-rows = 1876) |
-| `matching_window_dates_auxiliar.csv` | Copia alineada con `results/univariate/tables/` |
-| `matching_window_coverage.csv` | Cobertura |
-| `02_INFORME_MATCHING_UNIVARIATE.docx` | Memoria / informe |
+| File | Role |
+|------|------|
+| `Base_Matching_matched_1to5_followup.csv` | 1:5 matching + windows |
+| `cohorts/` | V1 / V2 cohort day-rows |
+| `matching_window_dates_auxiliar.csv` | Matching dates (aligned with results tables) |
+| `matching_window_coverage.csv` | Coverage |
 
-Daily de análisis: `data/daily_summaries/daily_datesdb1_enriched_preprocess.csv`.  
-Resultados: `results/univariate/`.
+Daily used by the pack: `data/daily_summaries/daily_datesdb1_enriched_preprocess.csv`.  
+Outputs: [`results/univariate/`](../../../results/univariate/).

@@ -1,31 +1,22 @@
 # Results
 
-Outputs from analysis scripts. Detail for each pack lives in that folder’s README.
-
-## Layout
+Analysis outputs. Each pack has its own short README.
 
 ```
 results/
-├── univariate/                 # E.PD vs no-E.PD matched stats + dens/hist figures
-├── lda/                        # stability, VAL-2 summaries, figures
-├── vq-vae/
-│   ├── adequacy_external_pretraining/
-│   ├── analysis_pretraining/   # held-out mental + VAL-SET representation
-│   ├── training_provenance/
-│   ├── reconstruction_s3_may26/
-│   └── figures/
-├── alarm/
-│   ├── frozen_lock/            # shared lock CSVs
-│   └── main_alarm/             # paper, teb2, granularity, report, tables
-└── missingness/                # sensitivity, real coverage, variable ablation
+├── univariate/
+├── lda/                        # stability, VAL-2, figures
+├── vq-vae/                     # adequacy, analysis_pretraining, provenance, …
+├── alarm/                      # frozen_lock/ + main_alarm/
+└── missingness/                # sensitivity, coverage, ablation
 ```
 
-| Path | Contents |
-|------|----------|
-| [`univariate/`](univariate/README.md) | Matched univariate tables + dens/hist figures |
-| [`lda/`](lda/README.md) | Stability / VAL-2 summaries + figures |
-| [`vq-vae/`](vq-vae/README.md) | Frozen-model adequacy and related packs |
-| [`alarm/`](alarm/README.md) | Rolling-burden alarm (DB1 clock) |
-| [`missingness/`](missingness/README.md) | Missingness / coverage / ablation packs |
+| Path | Role |
+|------|------|
+| [`univariate/`](univariate/README.md) | Matched E.PD vs no-E.PD stats + figures |
+| [`lda/`](lda/README.md) | Stability / VAL-2 + figures |
+| [`vq-vae/`](vq-vae/README.md) | Frozen-model adequacy packs |
+| [`alarm/`](alarm/README.md) | Rolling-burden alarm (DB1) |
+| [`missingness/`](missingness/README.md) | Missingness / coverage / ablation |
 
-Scripts under `scripts/03_analysis/` and `scripts/vqvae/` write here. Canonical **topic tables** for each DB are under [`data/processed/lda/`](../data/processed/lda/), not under `results/`.
+Scripts: `scripts/03_analysis/` and `scripts/vqvae/`. Canonical topic tables: [`data/processed/lda/`](../data/processed/lda/).

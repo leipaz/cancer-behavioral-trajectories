@@ -1,18 +1,19 @@
 # VQ-VAE results
 
-Frozen **a0** model outputs and related analyses. Checkpoints live under
-[`models/vq-vae/`](../../models/vq-vae/). Profiles PKL are local under
-`data/processed/vq-vae/`.
+Frozen **a0** adequacy and related packs. Checkpoints: [`models/vq-vae/`](../../models/vq-vae/).
 
 ```
 results/vq-vae/
-├── adequacy_external_pretraining/   # HDO vs mental training cohorts (frozen model)
+├── adequacy_external_pretraining/
 ├── analysis_pretraining/            # held-out mental + VAL-SET representation
-├── training_provenance/             # who entered the VQ-VAE fit
-├── reconstruction_s3_may26/         # May 2026 extract reconstruction summaries
-├── figures/
-│   ├── embeddings/                  # example embedding panels
-│   ├── mental_vs_cnio/
-│   └── reconstructions/             # example patient reconstruction
-└── tables/, models/                 # placeholders
+├── training_provenance/
+├── reconstruction_s3_may26/
+└── figures/
 ```
+
+| Path | Role |
+|------|------|
+| `adequacy_external_pretraining/` | HDO vs mental training cohorts |
+| [`analysis_pretraining/`](analysis_pretraining/) | Held-out representation summaries |
+| `training_provenance/` | Who entered the VQ-VAE fit |
+| `reconstruction_s3_may26/` | Reconstruction summaries |

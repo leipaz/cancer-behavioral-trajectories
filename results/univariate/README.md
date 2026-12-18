@@ -1,16 +1,12 @@
-# Univariate matching — canónico (2026-10-20)
+# Univariate results
 
-**Única versión vigente.** Daily: `data/daily_summaries/daily_datesdb1_enriched_preprocess.csv`  
-(fechas DB1/CNIO → enriched → QC: HR −1→NaN; tiempos ±24 h / ≤24 h; **sin** VQ CLIP).
+E.PD vs no-E.PD matched univariate analysis.
 
-| Salida | Ruta |
-|--------|------|
-| Tablas stats | `tables/*.csv` |
-| Figuras dens/hist | `figures/univariate_matched_*.png` |
-| Cohortes | `data/processed/univariate/cohorts/` |
-| Matching | `data/processed/univariate/Base_Matching_matched_1to5_followup.csv` |
-| Informe | `data/processed/univariate/02_INFORME_MATCHING_UNIVARIATE.docx` |
+| Path | Role |
+|------|------|
+| `tables/` | Stats tables |
+| `figures/` | dens / hist plots |
+| [`data/processed/univariate/`](../../data/processed/univariate/) | Matching inputs + cohorts |
 
-Stats sobre **day-rows** de cohorte (V1=1847, V2=1876), **sin** deduplicar ID+fecha entre `match_set`.
-
-Script: `scripts/03_analysis/revision/run_univariate_matching_revision.py`
+Daily: `data/daily_summaries/daily_datesdb1_enriched_preprocess.csv`.  
+Script: `scripts/03_analysis/revision/run_univariate_matching_revision.py`.

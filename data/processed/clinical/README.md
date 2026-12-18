@@ -1,20 +1,17 @@
-# Clinical dates (CNIO)
+# Clinical dates
 
-## By DB (Oct 2 2026 dumps — original clinic dates)
+```
+data/processed/clinical/
+├── DB1/   # fechas_cnio_oct_2_2026.xlsx + clock_bbdd.xlsx (alarm)
+├── DB2/
+├── DB3/
+└── …      # legacy root tables (Subjects_data, master topics, …)
+```
 
-| Path | n | Role |
-|------|--:|------|
-| [`DB1/fechas_cnio_oct_2_2026.xlsx`](DB1/fechas_cnio_oct_2_2026.xlsx) | 178 | Original DB1 dates (inicio/fin/evento …) |
-| [`DB2/fechas_cnio_oct_2_2026.xlsx`](DB2/fechas_cnio_oct_2_2026.xlsx) | 99 | Original DB2 dates |
-| [`DB3/fechas_cnio_oct_2_2026.xlsx`](DB3/fechas_cnio_oct_2_2026.xlsx) | 48 | Original DB3 dates |
+| Path | Role |
+|------|------|
+| `DB*/fechas_cnio_oct_2_2026.xlsx` | Clinic-side dates per window |
+| `DB1/clock_bbdd.xlsx` | Canonical alarm clock (`id`, inicio/fin/evento, `t_evento`) |
 
-These Excels are the **clinic-side** dates to complete / reconcile with our data.
-
-**Alarm clock (DB1):** [`DB1/clock_bbdd.xlsx`](DB1/clock_bbdd.xlsx) — canonical
-`id` / `fecha_inicio` / `fecha_fin` / `evento` / `t_evento` used by
-`results/alarm/main_alarm/`. Rebuild from audit with
-`python scripts/03_analysis/alarm/clock_schema.py --from-audit-db1`.
-
-## Legacy (root)
-
-`Subjects_data.xlsx`, `master_table_monthly_topics.xlsx`, Sept 2025 topics Excel, backups, date-comparison CSVs.
+Alarm outputs: [`results/alarm/main_alarm/`](../../../results/alarm/).  
+Legacy root Excels / CSVs are kept for older notebook paths only.

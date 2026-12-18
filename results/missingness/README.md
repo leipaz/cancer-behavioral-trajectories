@@ -1,16 +1,13 @@
 # Missingness / coverage results
 
 Sensitivity and coverage packs for the DB1 frozen alarm lock
-([`results/alarm/frozen_lock/`](../alarm/frozen_lock/), Youden from
-[`results/alarm/main_alarm/monthly_teb2/`](../alarm/main_alarm/monthly_teb2/)).
+([`../alarm/frozen_lock/`](../alarm/frozen_lock/)).
 
 ```
 results/missingness/
-├── DAILY_VQVAE_PROCEDURE.md
-├── Sensitivity_to_artificial_missingness/   # artificial gap ramp + figures + report
-├── Real_coverage/                           # observed coverage bands + comparator
-└── variable_ablation/                       # drop/keep variable scenarios + stepwise
+├── Sensitivity_to_artificial_missingness/
+├── Real_coverage/
+└── variable_ablation/
 ```
 
-Scripts: [`scripts/03_analysis/alarm/`](../../scripts/03_analysis/alarm/)
-(`run_missingness_*`, `run_coverage_*`, `run_variable_ablation*`, `build_punto*_informe.py`).
+Scripts: [`scripts/03_analysis/alarm/`](../../scripts/03_analysis/alarm/) (`run_missingness_*`, `run_coverage_*`, `run_variable_ablation*`).

@@ -1,52 +1,26 @@
 # Alarm results
 
-Canonical outputs of the **rolling-burden alarm** on **DB1**
-([`scripts/03_analysis/alarm/`](../../scripts/03_analysis/alarm/)).
+Rolling-burden alarm on **DB1** ([`scripts/03_analysis/alarm/`](../../scripts/03_analysis/alarm/)).
 
-## Clinical clock (DB1)
-
-Versioned clock: [`data/processed/clinical/DB1/clock_bbdd.xlsx`](../../data/processed/clinical/DB1/clock_bbdd.xlsx)  
-(`fecha_inicio` / `fecha_fin` / `evento` → `t_evento = fin − inicio`).
-
-Same snapshot as `main_alarm/paper_W3_H4/clock_used.csv`.  
-`default_clock_path()` in `clock_schema.py` prefers this file (optional local fallback: `data/revision/clock_bbdd.xlsx`).
-
-## Layout
+Clinical clock: [`data/processed/clinical/DB1/clock_bbdd.xlsx`](../../data/processed/clinical/DB1/clock_bbdd.xlsx).
 
 ```
 results/alarm/
-├── README.md
-├── frozen_lock/                 # shared lock CSVs for missingness & ablations
-├── main_alarm/                  # main DB1 alarm outputs
-│   ├── paper_W3_H4/             # paper metrics + clock_used + decision_points
-│   ├── monthly_teb2/            # Table S4 + Youden + build_teb2.py
-│   ├── granularity/             # W×H sweep CSVs + PROVENANCE
-│   ├── report/                  # granularity report (md/html) + figures
-│   └── tables/                  # small shared metrics tables
-└── figures/                     # working plots
+├── frozen_lock/              # shared lock CSVs (missingness / ablations)
+├── main_alarm/
+│   ├── paper_W3_H4/          # paper metrics + clock_used + decision_points
+│   ├── monthly_teb2/         # Table S4 + Youden
+│   ├── granularity/          # W×H sweep + PROVENANCE
+│   ├── report/               # granularity report + delivery figures
+│   └── tables/
+└── figures/                  # working plots
 ```
 
 | Pack | Role |
 |------|------|
-| `main_alarm/monthly_teb2/table_S4_tested_metrics_both_windows.csv` | Table S4 (canonical) |
-| `main_alarm/monthly_teb2/youden_objective_teb2.csv` | Frozen Youden cut on the objective landmarks |
-| `main_alarm/paper_W3_H4/decision_points_W3_H4.csv` | Paper landmarks |
-| `frozen_lock/objective_landmarks.csv` + `decision_points_collapsed.csv` | Lock for missingness / LDA |
-| [`results/missingness/`](../missingness/) | Missingness / coverage / ablation packs |
-| `main_alarm/report/` | Report + figures |
+| `main_alarm/paper_W3_H4/` | Paper landmarks + metrics |
+| `main_alarm/monthly_teb2/` | Table S4 + Youden cut |
+| `frozen_lock/` | Lock for missingness / LDA stability |
+| [`../missingness/`](../missingness/) | Sensitivity / coverage / ablation |
 
-## Operating threshold
-
-- Paper monthly collapsed (granularity report): **θ = 1.60** (sum of last W=3 monthly pUF).
-- Frozen teb2 / missingness / ablation cut: see `youden_objective_teb2.csv` / pack PROVENANCE (≈ **1.0596** on the stored load scale).
-
-## Regenerate
-
-```bash
-python scripts/03_analysis/alarm/run_paper_alarm.py \
-  --clock data/processed/clinical/DB1/clock_bbdd.xlsx --run-id main_alarm --theta 1.60
-
-python scripts/03_analysis/alarm/write_granularity_report.py --run-id main_alarm
-```
-
-Full pipeline / plots: [`scripts/03_analysis/alarm/README.md`](../../scripts/03_analysis/alarm/README.md).
+Scripts and definitions: [`scripts/03_analysis/alarm/README.md`](../../scripts/03_analysis/alarm/README.md).
