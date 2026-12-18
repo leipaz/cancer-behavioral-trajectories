@@ -11,5 +11,3 @@ Canonical **checked dailies** per clinical window. Topic / LDA outputs live unde
 
 Clinical dates: [`../processed/clinical/DB*/`](../processed/clinical/).  
 Densified VQ-VAE inputs: `../processed/vq-vae/DB*/` (not in this folder).
-
-Root-level `oncology_*` / older extracts are **legacy**; prefer `DB1/` / `DB2/` / `DB3/` for new work.

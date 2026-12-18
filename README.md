@@ -30,7 +30,7 @@ Leire Paz<sup>1,\*</sup>, Leonardo Garma<sup>2,\*</sup>, Sonia Pernas<sup>3,4</s
 ```
 .
 ├── data/                         # Datasets (see data/README.md)
-│   ├── daily_summaries/          # DB1|DB2|DB3 checked dailies (+ legacy extracts)
+│   ├── daily_summaries/          # DB1|DB2|DB3 checked dailies
 │   └── processed/                # clinical/, lda/, vq-vae/, univariate/, …
 ├── models/
 │   ├── vq-vae/                   # frozen a0 (+ scaler)
