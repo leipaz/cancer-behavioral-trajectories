@@ -70,16 +70,11 @@ Open notebooks under `notebooks/vq-vae_lda_pipeline/` with the same interpreter 
 
 End-to-end workflow: **daily wearable summaries → VQ-VAE day-type profiles → LDA topics (DCABPs) → behavioral decoding → temporal evolution**.
 
-That **topic-extraction method is final and shared** across clinical windows. What changes per
-case is only **which DB daily** you feed in: use
-`data/daily_summaries/DB1|DB2|DB3/daily_summary_checked.csv` with the matching
-`data/processed/clinical/DB*/` dates (see [`data/README.md`](data/README.md)).
-
-All notebooks live in [`notebooks/vq-vae_lda_pipeline/`](notebooks/vq-vae_lda_pipeline/). Run them **in order** (repo root is detected automatically from that folder). They remain the example pipeline; for DB1/DB2/DB3 work, swap the daily path as above. See also [`notebooks/vq-vae_lda_pipeline/README.md`](notebooks/vq-vae_lda_pipeline/README.md).
+All notebooks live in [`notebooks/vq-vae_lda_pipeline/`](notebooks/vq-vae_lda_pipeline/). Run them **in order** (repo root is detected automatically from that folder). See also [`notebooks/vq-vae_lda_pipeline/README.md`](notebooks/vq-vae_lda_pipeline/README.md).
 
 ```mermaid
 flowchart LR
-  A["daily_summaries/DB1|DB2|DB3"] --> B[VQ-VAE]
+  A[daily_summaries] --> B[VQ-VAE]
   B --> C[profiles PKL]
   C --> D[user embeddings CSV]
   D --> E[LDA + clinical]
