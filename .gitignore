@@ -186,3 +186,5 @@ results/lda/val_2/**/bloques_puf.csv
 results/analysis_pretraining/examples/
 results/analysis_pretraining/reconstruction_by_patient_feature.csv
 results/analysis_pretraining/topic_windows_by_patient.csv
+results/analysis_pretraining/patient_summary.csv
+results/analysis_pretraining/vocabulary_by_patient.csv
