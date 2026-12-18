@@ -207,3 +207,6 @@ results/vq-vae/figures/embeddings/**/*.csv
 results/vq-vae/figures/mental_vs_cnio/**/*.pdf
 results/vq-vae/figures/mental_vs_cnio/Untitled
 results/vq-vae/reconstruction_s3_may26/patients_*.csv
+
+# Local manuscripts / Word-PDF dumps (not versioned)
+documents/
