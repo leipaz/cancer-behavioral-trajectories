@@ -188,3 +188,8 @@ results/analysis_pretraining/reconstruction_by_patient_feature.csv
 results/analysis_pretraining/topic_windows_by_patient.csv
 results/analysis_pretraining/patient_summary.csv
 results/analysis_pretraining/vocabulary_by_patient.csv
+
+# Univariate QC range plots / tables (local; delivery = matched stats + dens/hist figures)
+results/univariate/figures/qc_ranges_*
+results/univariate/tables/pct_dias_presente_por_variable.csv
+results/univariate/tables/qc_min_max_matching_cohorts.csv

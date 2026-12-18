@@ -9,7 +9,7 @@ Uses:
 Writes:
   - cohorts under data/processed/univariate/cohorts/
   - stats tables under results/univariate/tables/
-  - matching_ventanas_fechas_auxiliar (structure + concrete V1/V2 dates)
+  - matching_window_dates_auxiliar (structure + concrete V1/V2 dates)
 """
 
 from __future__ import annotations
@@ -310,7 +310,7 @@ def write_matching_fechas_auxiliar(matching: pd.DataFrame, cov: pd.DataFrame) ->
     aux = aux.merge(cov_v2, on=["ID", "match_set_id"], how="left")
     aux = aux.sort_values(["match_set_id", "match_role", "ID"], ascending=[True, False, True])
 
-    out_csv = OUT_DIR / "matching_ventanas_fechas_auxiliar.csv"
+    out_csv = OUT_DIR / "matching_window_dates_auxiliar.csv"
     aux.to_csv(out_csv, index=False)
     print(f"Wrote auxiliar fechas → {out_csv}")
     return aux
@@ -544,7 +544,7 @@ def main() -> None:
                 "| `variable_summary_mean_medianIQR_var_EPDvsnoEPD_2dates.csv` | Same without min/max |",
                 "| `variable_period_comparison_intra_group.csv` | First vs Previous within E.PD / no-E.PD |",
                 "| `matching_window_coverage.csv` | Days available in daily per window (long) |",
-                "| `matching_ventanas_fechas_auxiliar.csv` | Matching structure + concrete V1/V2 dates + coverage |",
+                "| `matching_window_dates_auxiliar.csv` | Matching structure + concrete V1/V2 dates + coverage |",
                 "",
                 "",
                 "",
