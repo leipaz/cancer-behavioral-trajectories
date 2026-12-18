@@ -30,22 +30,26 @@ Leire Paz<sup>1,\*</sup>, Leonardo Garma<sup>2,\*</sup>, Sonia Pernas<sup>3,4</s
 ```
 .
 ├── data/                         # Datasets (see data/README.md)
+│   ├── daily_summaries/          # DB1|DB2|DB3 checked dailies
+│   └── processed/                # clinical/, lda/, vq-vae/, univariate/, …
 ├── models/
-│   ├── vq-vae/
-│   └── lda/
+│   ├── vq-vae/                   # frozen a0 (+ scaler)
+│   └── lda/                      # published LDA_model_vdec25 + dictionary
 ├── notebooks/
-│   ├── Figures/                       # manuscript figure notebooks (Figure1–Figure6)
-│   └── vq-vae_lda_pipeline/           # VQ-VAE → LDA pipeline (5 notebooks)
+│   ├── Figures/                  # manuscript figure notebooks (Figure1–Figure6)
+│   └── vq-vae_lda_pipeline/      # VQ-VAE → LDA pipeline (5 notebooks)
 ├── scripts/
 │   ├── vqvae/                    # VQ-VAE package (model, inference, plots)
 │   ├── 01_preprocess/            # Daily-summary cleaning; eB2 column rename
 │   ├── 02_univariate_analysis/   # E.PD vs no-E.PD univariate plots
-│   ├── 03_analysis/              # lda/, vq-vae/, alarm/ (rolling burden)
+│   ├── 03_analysis/              # lda/, vq-vae/, alarm/, …
 │   └── 04_figures/
-├── results/
-│   ├── lda/                      # figures/, tables/
+├── results/                      # see results/README.md
 │   ├── univariate/
-│   └── vq-vae/
+│   ├── lda/                      # stability, VAL-2 summaries, figures/
+│   ├── vq-vae/                   # adequacy, analysis_pretraining, provenance, …
+│   ├── alarm/                    # frozen_lock/ + main_alarm/
+│   └── missingness/              # sensitivity, real coverage, variable ablation
 ├── requirements.txt
 └── LICENSE
 ```
@@ -91,8 +95,6 @@ flowchart LR
 | 5 | [`lda_dcabp_evolution.ipynb`](notebooks/vq-vae_lda_pipeline/lda_dcabp_evolution.ipynb) | Monthly and per-patient **DCABP** evolution over time |
 
 Input and output paths under `data/` are listed in [`data/README.md`](data/README.md). Figures and tables go to `results/lda/`.
-
-
 
 ---
 

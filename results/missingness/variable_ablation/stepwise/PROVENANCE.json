@@ -1,0 +1,27 @@
+{
+  "method": "greedy stepwise variable selection on frozen VQ-VAE a0 + LDA",
+  "score": "AUROC on all 1013 emitted loads (imputed)",
+  "observed_support": "recorded only; not used for selection",
+  "cascades": [
+    "forward",
+    "backward",
+    "stepwise (bidirectional until no AUROC gain)"
+  ],
+  "sport_rule": "practiced_sport_counts_only_when_any_activity_recorded",
+  "variables": [
+    "sleep_start",
+    "location_distance",
+    "location_time_home",
+    "sleep_duration",
+    "activity_walking",
+    "app_usage_total",
+    "location_clusters_count",
+    "steps_steps_total",
+    "practiced_sport"
+  ],
+  "threshold_sum": 1.0596384140662845,
+  "n_boot": 2000,
+  "boot_seed": 20261020,
+  "lda_infer_seed": 20261103,
+  "ties": "higher AUROC wins; exact ties broken by lexicographic variable name"
+}

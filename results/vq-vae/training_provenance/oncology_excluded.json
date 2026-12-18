@@ -1,0 +1,10 @@
+{
+  "excluded_cohort": "Cancer patients",
+  "table_s3_n": 93,
+  "participants_in_extract": 83,
+  "raw_rows": 14513,
+  "observed_days": 13811,
+  "service_codes": "4 7 8 9 10 11 12 13 14 21 63",
+  "reason": "Oncology services in the March 2024 extract are not part of the psychiatric training corpus characterized here, and they are not HDO.",
+  "overlap_hdo": 0
+}

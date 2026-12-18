@@ -5,15 +5,29 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 # VQ-VAE / profile PKL (input)
-DEFAULT_PROFILES_PKL = (
+# Canonical DB-window profiles live under data/processed/vq-vae/DB*/.
+# Legacy single-file PKL kept as fallback for the example notebook pipeline.
+DB1_PROFILES_PKL = (
+    PROJECT_ROOT
+    / "data/processed/vq-vae/DB1/profiles_per_sample_DB1_span_real_a0.pkl"
+)
+LEGACY_PROFILES_PKL = (
     PROJECT_ROOT
     / "data/processed/vq-vae/profiles_per_sample_oncology_28_12_2025.pkl"
+)
+DEFAULT_PROFILES_PKL = (
+    DB1_PROFILES_PKL if DB1_PROFILES_PKL.exists() else LEGACY_PROFILES_PKL
 )
 
 # LDA intermediates and models (local)
 PROCESSED_LDA_DIR = PROJECT_ROOT / "data/processed/lda"
+PROCESSED_LDA_DB1_DIR = PROCESSED_LDA_DIR / "DB1"
 MODELS_LDA_DIR = PROJECT_ROOT / "models/lda"
-USER_EMBEDDINGS_CSV = PROCESSED_LDA_DIR / "user_embeddings_from_pkl.csv"
+# Canonical DB1 embeddings (stability / VAL-2 / alarm-side LDA)
+USER_EMBEDDINGS_CSV = PROCESSED_LDA_DB1_DIR / "user_embeddings.csv"
+# Legacy alias path (kept in sync with DB1/user_embeddings.csv)
+LEGACY_USER_EMBEDDINGS_CSV = PROCESSED_LDA_DIR / "user_embeddings_from_pkl.csv"
+DB1_RANGOS_CSV = PROCESSED_LDA_DB1_DIR / "rangos_meses_t_eb2.csv"
 DICTIONARY_PATH = MODELS_LDA_DIR / "dictionary_LDA_vdec25.dict"
 LDA_MODEL_PATH = MODELS_LDA_DIR / "LDA_model_vdec25.gensim"
 
@@ -146,7 +160,13 @@ DEFAULT_TOP_N_TERMS = 10
 CLINICAL_COLS = ["id", "Date_start_HDM", "PD_event", "Obs_time"]
 
 
+# Prefer revision day table when present (frozen re-run with audited windows).
+REVISION_TOPICS_DAY_CSV = PROJECT_ROOT / "data/revision/PD_cutoff_topics_revision_a0.csv"
+
+
 def resolve_topics_day_csv() -> Path:
+    if REVISION_TOPICS_DAY_CSV.is_file():
+        return REVISION_TOPICS_DAY_CSV
     if DEFAULT_TOPICS_DAY_CSV.is_file():
         return DEFAULT_TOPICS_DAY_CSV
     if FALLBACK_TOPICS_DAY_CSV.is_file():

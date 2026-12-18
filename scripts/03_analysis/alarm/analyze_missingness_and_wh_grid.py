@@ -422,7 +422,7 @@ def main() -> None:
     args = parser.parse_args()
 
     root = project_root_from(args.root)
-    tables = root / "results/alarm/tables"
+    tables = root / "results/alarm/main_alarm/tables"
     figs = root / "results/alarm/figures"
     tables.mkdir(parents=True, exist_ok=True)
     figs.mkdir(parents=True, exist_ok=True)

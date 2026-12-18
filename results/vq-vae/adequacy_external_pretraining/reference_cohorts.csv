@@ -1,0 +1,6 @@
+program,label,table_s3,table_s3_n,service_codes,n_available_in_extract,n_used,in_reference,formed_part_of_vqvae_train,is_hdo,note
+suicide,Suicide prevention,Suicide prevention,2555.0,2 18 23 72,2556.0,2555.0,True,True,False,Suicide prevention: 2556 available after remapping; dropped 1 with the fewest observed days (then larger user id) to match Table S3 (2555).
+eating,Eating disorders,Eating disorders,2464.0,17 28 29 30 31 32 33 35 36 37 70 71 73,2469.0,2464.0,True,True,False,Eating disorders: 2469 available after remapping; dropped 5 with the fewest observed days (then larger user id) to match Table S3 (2464).
+cognitive,Prevention of cognitive impairment,Prevention of cognitive impairment,182.0,0 34 65 66 67 68 69 74,182.0,182.0,True,True,False,"Prevention of cognitive impairment: 182 patients, matches Table S3 (182)."
+tmc,Depression / Anxiety disorders,Depression / Anxiety disorders,149.0,16,149.0,149.0,True,True,False,"Depression / Anxiety disorders: 149 patients, matches Table S3 (149)."
+hdo,HDO,,,,,,False,False,True,DB1 patients. They were not part of the VQ-VAE fit.

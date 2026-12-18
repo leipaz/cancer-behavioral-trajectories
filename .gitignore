@@ -6,7 +6,20 @@ data/output_vq_vae/revision_cohorts/
 data/daily_summaries/daily_summary_eb2prod_may26.csv
 data/daily_summaries/revision_cohort_samples/
 
+# Local revision workspace (QC dumps, backups, intermediates). Canonical daily lives in data/daily_summaries/
+data/revision/
+
+# Only canonical filtered dailies are versioned under daily_summaries/DB*/
+data/daily_summaries/DB1/**
+!data/daily_summaries/DB1/daily_summary_checked.csv
+data/daily_summaries/DB2/**
+!data/daily_summaries/DB2/daily_summary_checked.csv
+!data/daily_summaries/DB2/daily_summary_from_study_start_to_fin_DB2.csv
+data/daily_summaries/DB3/**
+!data/daily_summaries/DB3/daily_summary_checked.csv
+
 # Local exploratory notebooks (not part of the published pipeline)
+original_train_lda/
 
 *.csv.gz
 *.parquet
@@ -43,3 +56,157 @@ renv/library/
 # Logs
 *.log
 logs/
+
+# Local write-ups / method memos / stability narrative reports (keep on disk; do not version)
+**/INFORME_*.md
+**/INFORME_*.docx
+**/informe_*.html
+**/informe_*.md
+results/revision_docs/
+results/lda/stability/lda_stability_report.md
+results/lda/stability/lda_stability_report.html
+results/lda/stability/lda_stability_report.pdf
+
+# Revision-named result trees / QC forks (canonical outputs live without "revision" in the path)
+results/lda/figures/decoded_topic_plots/revision_check/
+results/vq-vae/figures/embeddings/revision_fig3_examples/
+results/vq-vae/figures/revision_cohorts/
+notebooks/revision_experiments/
+
+# Univariate: CSV only (no Excel exports / matching xlsx)
+results/univariate/**/*.xlsx
+data/processed/univariate/**/*.xlsx
+
+# Alarm local / exploratory (clock audits, threshold studies, old baselines)
+results/alarm/_local/
+
+# Alarm working plots (regenerable; delivery panel lives in main_alarm/report/)
+results/alarm/figures/
+results/alarm/frozen_lock/figures/
+
+# Secondary / experimental runs (not the main delivery)
+results/alarm/runs/**
+
+# main_alarm: ignore regenerable by default; whitelist thin delivery
+results/alarm/main_alarm/**
+!results/alarm/main_alarm/
+!results/alarm/main_alarm/paper_W3_H4/
+!results/alarm/main_alarm/paper_W3_H4/PROVENANCE.md
+!results/alarm/main_alarm/paper_W3_H4/clock_used.csv
+!results/alarm/main_alarm/paper_W3_H4/decision_points_W3_H4.csv
+!results/alarm/main_alarm/paper_W3_H4/alarm_metrics_W3_H4.csv
+!results/alarm/main_alarm/paper_W3_H4/landmarks_Subjects_vs_DB1_summary.csv
+!results/alarm/main_alarm/paper_W3_H4/landmarks_Subjects_vs_DB1_leave_enter.csv
+!results/alarm/main_alarm/monthly_teb2/
+!results/alarm/main_alarm/monthly_teb2/build_teb2.py
+!results/alarm/main_alarm/monthly_teb2/table_S4_tested_metrics_both_windows.csv
+!results/alarm/main_alarm/monthly_teb2/table_S4_tested_metrics_teb2.csv
+!results/alarm/main_alarm/monthly_teb2/table_S4_all_window_provenance.json
+!results/alarm/main_alarm/monthly_teb2/youden_objective_teb2.csv
+!results/alarm/main_alarm/monthly_teb2/youden_months_teb2.csv
+!results/alarm/main_alarm/granularity/
+!results/alarm/main_alarm/granularity/PROVENANCE.md
+!results/alarm/main_alarm/granularity/clock_used.csv
+!results/alarm/main_alarm/granularity/granularity_W90_H120.csv
+!results/alarm/main_alarm/granularity/granularity_sweep_summary.csv
+!results/alarm/main_alarm/report/
+!results/alarm/main_alarm/report/**
+!results/alarm/main_alarm/tables/
+!results/alarm/main_alarm/tables/**
+
+# Optional / regenerable alarm artefacts (keep local if present)
+results/alarm/main_alarm/report/alarm_granularity_report.pdf
+results/alarm/frozen_lock/decision_points.csv
+results/alarm/frozen_lock/csv_guide.docx
+results/alarm/frozen_lock/granularity_report.docx
+
+# Missingness intermediates (keep only principal packs in results/missingness/)
+results/missingness/ramp_db1_175/
+results/missingness/ramp_db1_175_sport_*/
+results/missingness/gaps_3_7_14/
+results/missingness/procedure_check/
+results/missingness/**/~$*
+results/missingness/**/regen_*.log
+results/missingness/variable_ablation/audit/
+results/missingness/variable_ablation/stepwise/landmarks/
+data/daily_summaries/vq_vae_train/
+
+# Large local VQ-VAE refits / backups (not part of the principal delivery)
+models/HDO VQ-VAE 2026 12/
+results/vq-vae/training_provenance/vqvae_hdo_held_external_vocab/
+results/vq-vae/training_provenance/vqvae_hdo_only/
+results/vq-vae/training_provenance/hdo_only/
+results/vq-vae/training_provenance/hdo_only_*/
+# Heavy profile pickles only (keep comparison CSVs under mental_vs_cnio/)
+data/output_vq_vae/mental_vs_cnio/**/*.pkl
+# Large per-DB VQ-VAE profile pickles (local; regenerate from daily_summaries/DB*)
+data/processed/vq-vae/DB1/**/*.pkl
+data/processed/vq-vae/DB2/**/*.pkl
+# DB3 span_real pkl is smaller and already versioned; keep tracking it unless it grows.
+# Local pre-regen backups
+data/processed/lda/**/_pre_regen_backup/
+
+# Duplicate of data/processed/lda/DB1/rangos_meses_t_eb2.csv
+results/alarm/rangos_meses_t_eb2.csv
+results/vq-vae/adequacy_external_pretraining/report_manual_sec01_backup.docx
+results/alarm/**/~$*
+results/alarm/~$*
+
+# Loose teb2 dumps at results/alarm/ root (canonical copies live under main_alarm/ or frozen_lock/)
+results/alarm/puntos_decision_teb2.csv
+results/alarm/avisos_teb2.csv
+results/alarm/anticipacion_por_paciente_teb2.csv
+results/alarm/guia_csvs_teb2.docx
+results/alarm/informe_granularidad_teb2.docx
+
+# Daily-vs-CNIO QC / densify logs (local; not part of main delivery)
+results/by_db/
+
+# LDA results: keep thin delivery; ignore regenerable CV models / fold plots / duplicates
+results/lda/val_2/**/models/
+results/lda/val_2/**/*.gensim
+results/lda/val_2/**/*.gensim.*
+results/lda/val_2/**/*.npy
+results/lda/val_2/**/*.state
+results/lda/val_2/**/*.id2word
+results/lda/val_2/**/*.dict
+results/lda/val_2/**/train_ids.json
+results/lda/val_2/**/fu/curvas/
+results/lda/val_2/**/alarma/fu/
+results/lda/stability/revision/
+results/lda/stability/csv/monthly_alarm/per_point_scores.csv
+results/lda/figures/stability/
+results/lda/stability/replica_models/
+results/lda/_archive_pre_clean_1019/
+results/lda/val_2/**/block_probabilities.csv
+results/lda/val_2/**/topic_probabilities.csv
+results/lda/val_2/**/bloques_puf.csv
+
+# Pretraining-representation analysis: keep summaries; examples / per-patient dumps local
+results/vq-vae/analysis_pretraining/examples/
+results/vq-vae/analysis_pretraining/reconstruction_by_patient_feature.csv
+results/vq-vae/analysis_pretraining/topic_windows_by_patient.csv
+results/vq-vae/analysis_pretraining/patient_summary.csv
+results/vq-vae/analysis_pretraining/vocabulary_by_patient.csv
+
+# Univariate QC range plots / tables (local; delivery = matched stats + dens/hist figures)
+results/univariate/figures/qc_ranges_*
+results/univariate/tables/pct_dias_presente_por_variable.csv
+results/univariate/tables/qc_min_max_matching_cohorts.csv
+
+# VQ-VAE delivery: drop bulky intermediates / duplicate figure formats (local OK)
+results/vq-vae/adequacy_external_pretraining/reconstruction_by_patient.csv
+results/vq-vae/adequacy_external_pretraining/reference_patients.csv
+results/vq-vae/adequacy_external_pretraining/example_days.csv
+results/vq-vae/adequacy_external_pretraining/example_selection.csv
+results/vq-vae/figures/embeddings/**/*.pdf
+results/vq-vae/figures/embeddings/**/*.json
+results/vq-vae/figures/embeddings/**/*.csv
+# keep Rodrigo Oliver example set (png/svg/pdf/json/csv) — do not ignore a0_example.*
+!results/vq-vae/figures/embeddings/embedding_probabilities_a0_example.*
+results/vq-vae/figures/mental_vs_cnio/**/*.pdf
+results/vq-vae/figures/mental_vs_cnio/Untitled
+results/vq-vae/reconstruction_s3_may26/patients_*.csv
+
+# Local manuscripts / Word-PDF dumps (not versioned)
+documents/

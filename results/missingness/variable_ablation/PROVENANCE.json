@@ -1,0 +1,129 @@
+{
+  "daily": "data/daily_summaries/DB1/daily_summary_checked.csv",
+  "population": "1013 objetivo landmarks, 114 patients; encode all 175 DB1",
+  "sport_rule": "practiced_sport_counts_only_when_any_activity_recorded",
+  "models_fixed": {
+    "vqvae": "models/vq-vae/vqvae_a0.pt",
+    "lda": "models/lda/LDA_model_vdec25.gensim",
+    "unfavourable_topics": [
+      3,
+      4,
+      5
+    ],
+    "threshold_sum": 1.0596384140662845
+  },
+  "ablation_columns": [
+    "sleep_start",
+    "location_distance",
+    "location_time_home",
+    "sleep_duration",
+    "activity_walking",
+    "app_usage_total",
+    "location_clusters_count",
+    "steps_steps_total",
+    "practiced_sport"
+  ],
+  "dimension_groups": {
+    "activity": [
+      "steps_steps_total",
+      "activity_walking",
+      "practiced_sport"
+    ],
+    "mobility": [
+      "location_distance",
+      "location_time_home",
+      "location_clusters_count"
+    ],
+    "phone": [
+      "app_usage_total"
+    ],
+    "sleep": [
+      "sleep_start",
+      "sleep_duration"
+    ]
+  },
+  "add_in_scenarios": {
+    "only_steps": [
+      "steps_steps_total"
+    ],
+    "only_walking": [
+      "activity_walking"
+    ],
+    "only_practiced_sport": [
+      "practiced_sport"
+    ],
+    "only_distance": [
+      "location_distance"
+    ],
+    "only_time_home": [
+      "location_time_home"
+    ],
+    "only_app": [
+      "app_usage_total"
+    ],
+    "only_sleep_duration": [
+      "sleep_duration"
+    ],
+    "steps_distance": [
+      "steps_steps_total",
+      "location_distance"
+    ],
+    "steps_app": [
+      "steps_steps_total",
+      "app_usage_total"
+    ],
+    "steps_sleep": [
+      "steps_steps_total",
+      "sleep_duration"
+    ],
+    "sport_steps": [
+      "practiced_sport",
+      "steps_steps_total"
+    ],
+    "sport_distance": [
+      "practiced_sport",
+      "location_distance"
+    ],
+    "sport_sleep": [
+      "practiced_sport",
+      "sleep_duration"
+    ],
+    "distance_app": [
+      "location_distance",
+      "app_usage_total"
+    ],
+    "steps_distance_app": [
+      "steps_steps_total",
+      "location_distance",
+      "app_usage_total"
+    ],
+    "steps_home_app": [
+      "steps_steps_total",
+      "location_time_home",
+      "app_usage_total"
+    ],
+    "steps_sleep_app": [
+      "steps_steps_total",
+      "sleep_duration",
+      "app_usage_total"
+    ],
+    "sport_steps_distance": [
+      "practiced_sport",
+      "steps_steps_total",
+      "location_distance"
+    ],
+    "sport_steps_sleep": [
+      "practiced_sport",
+      "steps_steps_total",
+      "sleep_duration"
+    ]
+  },
+  "no_missingness_seeds": true,
+  "uncertainty": "patient-weighted bootstrap percentile (2000, seed 20261020; same as teb2 Youden); paired AUROC vs unmasked re-encode",
+  "discrimination_set": "all 1013 emitted loads (a0 imputes blanked variables)",
+  "coverage": "valid if each of three 30-day blocks has >= 15 days with at least one kept measurement (weekend does not count alone)",
+  "reference_source": "results/missingness/ramp_db1_175_sport_anyactivity/landmarks/reference.csv",
+  "reference_baseline": "frozen stored AUC_W with the same patient-weighted bootstrap as every scenario; scenario \u0394 AUROC vs unmasked re-encode",
+  "lda_infer_seed": 20261103,
+  "lda_infer_note": "get_document_topics is seeded from LDA_INFER_SEED and the 30-day code window so the same codes always yield the same topic mix"
+}

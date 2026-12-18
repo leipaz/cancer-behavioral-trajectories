@@ -1,0 +1,88 @@
+{
+  "hdo_n": 175,
+  "subjects_n": 178,
+  "full_eb2_n": 5530,
+  "filtered_train_val_n": 1575,
+  "any_overlap": false,
+  "checks": [
+    {
+      "check": "full_eb2_user vs HDO_user",
+      "n_left": 5530,
+      "n_right": 175,
+      "overlap": 0
+    },
+    {
+      "check": "full_eb2_user_uid vs HDO_user",
+      "n_left": 5532,
+      "n_right": 175,
+      "overlap": 0
+    },
+    {
+      "check": "full_eb2_user vs Subjects_data",
+      "n_left": 5530,
+      "n_right": 178,
+      "overlap": 0
+    },
+    {
+      "check": "full_eb2_user_uid vs Subjects_data",
+      "n_left": 5532,
+      "n_right": 178,
+      "overlap": 0
+    },
+    {
+      "check": "filtered_trainval_user vs HDO",
+      "n_left": 1575,
+      "n_right": 175,
+      "overlap": 0
+    },
+    {
+      "check": "filtered_trainval_user_uid vs HDO",
+      "n_left": 1590,
+      "n_right": 175,
+      "overlap": 0
+    },
+    {
+      "check": "filtered_trainval_user vs Subjects",
+      "n_left": 1575,
+      "n_right": 178,
+      "overlap": 0
+    },
+    {
+      "check": "filtered_trainval_user_uid vs Subjects",
+      "n_left": 1590,
+      "n_right": 178,
+      "overlap": 0
+    },
+    {
+      "check": "train_0_user vs HDO",
+      "n_left": 3647,
+      "n_right": 175,
+      "overlap": 0
+    },
+    {
+      "check": "validation_0_user vs HDO",
+      "n_left": 1563,
+      "n_right": 175,
+      "overlap": 0
+    },
+    {
+      "check": "test_0_user vs HDO",
+      "n_left": 320,
+      "n_right": 175,
+      "overlap": 0
+    },
+    {
+      "check": "cancer_user vs HDO",
+      "n_left": 83,
+      "n_right": 175,
+      "overlap": 0
+    },
+    {
+      "check": "cancer_user_uid vs HDO",
+      "n_left": 93,
+      "n_right": 175,
+      "overlap": 0
+    }
+  ],
+  "conclusion": "No identifier from the March 2024 eB2 training extract coincides with HDO/DB1 or Subjects_data IDs, under user or user_uid."
+}

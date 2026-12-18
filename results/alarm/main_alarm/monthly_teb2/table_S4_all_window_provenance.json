@@ -1,0 +1,14 @@
+{
+  "daily_source": "results/alarm/main_alarm/granularity/daily_sliding_puf_clock.csv",
+  "n_patients": 173,
+  "n_event": 60,
+  "n_no_event": 113,
+  "pelt": {
+    "model": "rbf",
+    "pen": 2.0,
+    "min_size": 14
+  },
+  "crossings": "both-direction crossings of 7-day rolling mean of daily pUF",
+  "slope_std_auc": "raw daily pUF over full follow-up",
+  "note": "All-window = full patient trajectory. PELT settings chosen by nearest match to original Table S4 changepoint means."
+}

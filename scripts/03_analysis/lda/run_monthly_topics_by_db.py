@@ -68,7 +68,7 @@ def db_config(db: str) -> dict:
         / f"data/processed/clinical/{db}/fechas_cnio_oct_2_2026.xlsx",
         "clinical_out": PROJECT_ROOT
         / f"data/processed/clinical/{db}/fechas_cnio_oct_2_2026_con_topics.xlsx",
-        "out_dir": PROJECT_ROOT / "results/by_db" / db,
+        "out_dir": PROJECT_ROOT / "data/processed/lda" / db,
         "mode": mode,
         "paste_from_mes": -3 if mode == "relative_cutoff" else 1,
         "cutoff": RELATIVE_CUTOFF.get(db),
@@ -621,7 +621,7 @@ def run_db(db: str) -> None:
         clinical_base=cfg["clinical_base"],
         db=db,
     )
-    # delivery copies used in results/by_db
+    # delivery copy under data/processed/lda/<DB>/
     delivery = out_dir / f"{db} oct 2 2026_topics.xlsx"
     shutil.copy2(clin_out, delivery)
     print(f"  → {delivery}")

@@ -1,9 +1,9 @@
 {
   "starting_point": {
-    "alarm_run": "base_analysis monthly collapsed (\u00a72 granularity_report.docx)",
-    "report": "results/alarm/base_analysis/granularity_report.docx",
+    "alarm_run": "frozen_lock monthly collapsed (\u00a72 granularity_report.docx)",
+    "report": "results/alarm/frozen_lock/granularity_report.docx",
     "clock": "Tiempo_obs digital / t_evento_eb2 (gap-corrected; labels in CSV target)",
-    "landmarks_csv": "results/alarm/base_analysis/decision_points_collapsed.csv",
+    "landmarks_csv": "results/alarm/frozen_lock/decision_points_collapsed.csv",
     "n_evaluable_landmarks": 1019,
     "n_positive_negative": "159 / 860",
     "cadence": "monthly collapsed (non-overlapping 30-day blocks + short last month)",

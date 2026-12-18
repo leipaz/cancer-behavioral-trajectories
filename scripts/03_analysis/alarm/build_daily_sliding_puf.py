@@ -2,7 +2,7 @@
 """Build daily sliding-window ``pUF(d)`` (LDA on days [d-29, d]).
 
 This is the expensive step. Prefer ``--skip-lda`` in ``run_granularity_sweep.py``
-when ``results/alarm/tables/daily_sliding_puf.csv`` already exists.
+when ``results/alarm/main_alarm/tables/daily_sliding_puf.csv`` already exists.
 """
 
 from __future__ import annotations
@@ -147,7 +147,7 @@ def main() -> None:
     parser.add_argument(
         "--out-csv",
         type=Path,
-        default=PROJECT_ROOT / "results/alarm/tables/daily_sliding_puf.csv",
+        default=PROJECT_ROOT / "results/alarm/main_alarm/tables/daily_sliding_puf.csv",
     )
     args = parser.parse_args()
 

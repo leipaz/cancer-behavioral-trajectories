@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Extend LDA stability to monthly collapsed alarm landmarks (digital observation time).
 
-Starting point (locked to ``results/alarm/base_analysis/granularity_report.docx``):
+Starting point (locked to ``results/alarm/frozen_lock/granularity_report.docx``):
 **1019** evaluable monthly-collapsed landmarks from
-``results/alarm/base_analysis/decision_points_collapsed.csv``,
+``results/alarm/frozen_lock/decision_points_collapsed.csv``,
 W=3 months, H=4 months (120 d), clock = Tiempo_obs digital / t_evento_eb2,
 fixed cut ``S_m = AUC_W >= 1.0596384140662845`` (Youden on the prior 1013 set;
 θ/3 ≈ 0.3532; not re-tuned per replica). Same denominators as §2 of that report
@@ -53,14 +53,14 @@ from lda_utils import load_lda_artifacts  # noqa: E402
 
 UNFAV = (3, 4, 5)
 FAV = (0, 1, 2)
-# Youden cut from base_analysis/granularity_report.docx §2 (sum scale S_m = 3 B_m).
+# Youden cut from frozen_lock/granularity_report.docx §2 (sum scale S_m = 3 B_m).
 THR_SUM = 1.0596384140662845
 THR_MEAN = THR_SUM / 3.0  # ≈ 0.3532128046887615
 H = 120
 WINDOW = 30
 N_BASE = 1019
-COLLAPSED_BASE = PROJECT_ROOT / "results/alarm/base_analysis/decision_points_collapsed.csv"
-GRANULARITY_REPORT = PROJECT_ROOT / "results/alarm/base_analysis/granularity_report.docx"
+COLLAPSED_BASE = PROJECT_ROOT / "results/alarm/frozen_lock/decision_points_collapsed.csv"
+GRANULARITY_REPORT = PROJECT_ROOT / "results/alarm/frozen_lock/granularity_report.docx"
 DEFAULT_OUT = PROJECT_ROOT / "results/lda/stability/monthly_alarm"
 DEFAULT_MODELS_DIR = PROJECT_ROOT / "results/lda/stability/replica_models"
 SUBSET_ALL = "all_1019"
@@ -181,7 +181,7 @@ def clasif(y, score, thr):
 
 
 def load_base_collapsed() -> pd.DataFrame:
-    """Monthly-collapsed landmarks with digital-observation labels (base_analysis)."""
+    """Monthly-collapsed landmarks with digital-observation labels (frozen_lock)."""
     pts = pd.read_csv(COLLAPSED_BASE)
     base = pts.copy()
     base["id"] = base["id"].astype(int)
@@ -390,7 +390,7 @@ def main() -> None:
 
     design = {
         "starting_point": {
-            "alarm_run": "base_analysis monthly collapsed (§2 granularity_report.docx)",
+            "alarm_run": "frozen_lock monthly collapsed (§2 granularity_report.docx)",
             "report": str(GRANULARITY_REPORT.relative_to(PROJECT_ROOT)),
             "clock": "Tiempo_obs digital / t_evento_eb2 (gap-corrected; labels in CSV target)",
             "landmarks_csv": str(COLLAPSED_BASE.relative_to(PROJECT_ROOT)),
@@ -536,8 +536,8 @@ def main() -> None:
     readme = f"""# Monthly-block + alarm stability (collapsed, digital observation time)
 
 ## Starting point (locked)
-- Report: `results/alarm/base_analysis/granularity_report.docx` (§2 Collapsed monthly)
-- Landmarks: `results/alarm/base_analysis/decision_points_collapsed.csv`
+- Report: `results/alarm/frozen_lock/granularity_report.docx` (§2 Collapsed monthly)
+- Landmarks: `results/alarm/frozen_lock/decision_points_collapsed.csv`
 - **{N_BASE}** evaluable monthly-collapsed landmarks (159 pos / 860 neg; 116 patients)
 - Clock: **Tiempo_obs digital** / t_evento_eb2 (labels in `target`)
 - W = 3 months, H = 4 months (120 days)

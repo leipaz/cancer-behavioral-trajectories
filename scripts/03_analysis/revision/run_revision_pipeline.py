@@ -299,7 +299,7 @@ def step_monthly_topics_probs(day_csv: Path) -> Path:
 
 def step_alarms(args) -> None:
     day_csv = REV / "PD_cutoff_topics_revision_a0.csv"
-    tables = PROJECT_ROOT / "results/alarm/tables"
+    tables = PROJECT_ROOT / "results/alarm/main_alarm/tables"
     tables.mkdir(parents=True, exist_ok=True)
 
     clock_path = Path(args.clock) if args.clock else (REV / "clock_bbdd.xlsx")
@@ -403,7 +403,7 @@ def main() -> None:
         "--run-id",
         type=str,
         default=None,
-        help="Output folder name under results/alarm/runs/",
+        help="Output folder name under results/alarm/",
     )
     args = parser.parse_args()
 
@@ -423,7 +423,7 @@ def main() -> None:
 
     print("\n✓ Revision pipeline finished.")
     print(f"Artifacts under {REV}")
-    print(f"Alarm outputs under {PROJECT_ROOT / 'results/alarm/runs'}")
+    print(f"Alarm outputs under {PROJECT_ROOT / 'results/alarm'}")
 
 
 if __name__ == "__main__":
