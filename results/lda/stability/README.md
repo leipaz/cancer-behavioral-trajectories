@@ -1,6 +1,6 @@
 # LDA stability — delivery pack (1019 collapsed landmarks)
 
-Clean folder for the **current** stability analysis only.
+Thin delivery pack for the current stability analysis (revision/ duplicates and per_point_scores are local-only).
 
 ## Contents
 - `lda_stability_report.docx` — main report (also `.md` / `.html` / `.pdf`)

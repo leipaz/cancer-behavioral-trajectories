@@ -161,3 +161,23 @@ results/alarm/informe_granularidad_teb2.docx
 
 # Daily-vs-CNIO QC / densify logs (local; not part of main delivery)
 results/by_db/
+
+# LDA results: keep thin delivery; ignore regenerable CV models / fold plots / duplicates
+results/lda/val_2/**/models/
+results/lda/val_2/**/*.gensim
+results/lda/val_2/**/*.gensim.*
+results/lda/val_2/**/*.npy
+results/lda/val_2/**/*.state
+results/lda/val_2/**/*.id2word
+results/lda/val_2/**/*.dict
+results/lda/val_2/**/train_ids.json
+results/lda/val_2/**/fu/curvas/
+results/lda/val_2/**/alarma/fu/
+results/lda/stability/revision/
+results/lda/stability/csv/monthly_alarm/per_point_scores.csv
+results/lda/figures/stability/
+results/lda/stability/replica_models/
+results/lda/_archive_pre_clean_1019/
+results/lda/val_2/**/block_probabilities.csv
+results/lda/val_2/**/topic_probabilities.csv
+results/lda/val_2/**/bloques_puf.csv
