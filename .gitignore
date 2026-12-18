@@ -183,13 +183,26 @@ results/lda/val_2/**/topic_probabilities.csv
 results/lda/val_2/**/bloques_puf.csv
 
 # Pretraining-representation analysis: keep summaries; examples / per-patient dumps local
-results/analysis_pretraining/examples/
-results/analysis_pretraining/reconstruction_by_patient_feature.csv
-results/analysis_pretraining/topic_windows_by_patient.csv
-results/analysis_pretraining/patient_summary.csv
-results/analysis_pretraining/vocabulary_by_patient.csv
+results/vq-vae/analysis_pretraining/examples/
+results/vq-vae/analysis_pretraining/reconstruction_by_patient_feature.csv
+results/vq-vae/analysis_pretraining/topic_windows_by_patient.csv
+results/vq-vae/analysis_pretraining/patient_summary.csv
+results/vq-vae/analysis_pretraining/vocabulary_by_patient.csv
 
 # Univariate QC range plots / tables (local; delivery = matched stats + dens/hist figures)
 results/univariate/figures/qc_ranges_*
 results/univariate/tables/pct_dias_presente_por_variable.csv
 results/univariate/tables/qc_min_max_matching_cohorts.csv
+
+# VQ-VAE delivery: drop bulky intermediates / duplicate figure formats (local OK)
+results/vq-vae/adequacy_external_pretraining/reconstruction_by_patient.csv
+results/vq-vae/adequacy_external_pretraining/reference_patients.csv
+results/vq-vae/adequacy_external_pretraining/example_days.csv
+results/vq-vae/adequacy_external_pretraining/example_selection.csv
+results/vq-vae/figures/embeddings/**/*.pdf
+results/vq-vae/figures/embeddings/**/*.json
+results/vq-vae/figures/embeddings/**/*.csv
+# keep Rodrigo Oliver example set (png/svg/pdf/json/csv) — do not ignore a0_example.*
+!results/vq-vae/figures/embeddings/embedding_probabilities_a0_example.*
+results/vq-vae/figures/mental_vs_cnio/**/*.pdf
+results/vq-vae/figures/mental_vs_cnio/Untitled
