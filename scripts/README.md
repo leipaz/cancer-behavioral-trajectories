@@ -29,13 +29,24 @@ scripts/
 | `03_analysis/` | LDA / VQ-VAE training and downstream; **alarm** on DCABP topics |
 | `04_figures/` | Manuscript figures → `results/<method>/figures/` |
 
+## Daily inputs (current)
+
+Canonical filtered dailies (per clinical window):
+
+| Path | Role |
+|------|------|
+| `data/daily_summaries/DB1/daily_summary_checked.csv` | DB1 |
+| `data/daily_summaries/DB2/daily_summary_checked.csv` | DB2 |
+| `data/daily_summaries/DB3/daily_summary_checked.csv` | DB3 |
+
+See [`data/daily_summaries/README.md`](../data/daily_summaries/README.md). Downstream LDA/VQ-VAE/alarm work should read these (or DB2’s extended daily when topics are anchored on study start).
+
 ## `01_preprocess/lda/preprocess_daily_summaries.py`
 
-**Scope:** This script only **unifies and cleans the daily summary dataset** (wearable / Garmin daily summaries). It is not the full LDA or VQ-VAE pipeline.
+**Scope:** Legacy helper that only **cleans a daily summary table** (wearable / Garmin). It is not the full LDA or VQ-VAE pipeline and is **not** the source of the DB1–3 checked files above.
 
-- **Input:** `data/raw/daily_summary_PMP_lock_2025_09_11_with_extra_garmin.csv`
-- **Output:** `data/raw/daily_summary_eb2prod_dic25_enriched_filtered.csv`
-- **Cleaning:** heart-rate sentinel values (`-1` → missing), invalid `sleep_start` values (> 24 h → missing)
+- **Cleaning (when used):** heart-rate sentinel values (`-1` → missing), invalid `sleep_start` values (> 24 h → missing)
+- **Defaults in the script** still point at old `data/raw/…` paths; pass explicit `--input` / `--output` if you run it.
 
 Clinical merges, drug covariates, and user embeddings belong in **`02_univariate_analysis/`** or later, not in this script.
 
