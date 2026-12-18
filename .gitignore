@@ -181,3 +181,8 @@ results/lda/_archive_pre_clean_1019/
 results/lda/val_2/**/block_probabilities.csv
 results/lda/val_2/**/topic_probabilities.csv
 results/lda/val_2/**/bloques_puf.csv
+
+# Pretraining-representation analysis: keep summaries; examples / per-patient dumps local
+results/analysis_pretraining/examples/
+results/analysis_pretraining/reconstruction_by_patient_feature.csv
+results/analysis_pretraining/topic_windows_by_patient.csv

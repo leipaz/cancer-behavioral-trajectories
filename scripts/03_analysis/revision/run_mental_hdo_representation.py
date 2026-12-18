@@ -58,7 +58,7 @@ SUBJECTS_XLSX = ROOT / "data/processed/clinical/Subjects_data.xlsx"
 PARTITIONS_CSV = ROOT / "results/lda/val_2/anidada_estratificada/partitions.csv"
 LDA_PATH = ROOT / "models/lda/LDA_model_vdec25.gensim"
 DICT_PATH = ROOT / "models/lda/dictionary_LDA_vdec25.dict"
-OUT = ROOT / "results/revision/mental_vs_hdo"
+OUT = ROOT / "results/analysis_pretraining"
 
 WINDOW = 30
 N_WINDOWS = 6
