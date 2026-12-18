@@ -27,7 +27,7 @@ python scripts/03_analysis/lda/run_monthly_topics_by_db.py --db DB1   # or DB2, 
 ```
 
 Figures, stability packs, and validation runs stay under `results/lda/`.
-QC of dailys vs CNIO dates stays under `results/by_db/`.
+QC of dailys vs CNIO dates can be regenerated under local `results/by_db/` (not versioned).
 
 ### DB2 note
 

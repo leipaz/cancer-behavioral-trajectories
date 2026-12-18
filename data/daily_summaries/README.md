@@ -29,7 +29,7 @@ or `scripts/03_analysis/lda/`):
 
 - Topic tables, audits, rangos → `data/processed/lda/DB*/`
 - Densified VQ-VAE model inputs → `data/processed/vq-vae/DB*/`
-- QC checks (daily vs CNIO dates, duplicates) → `results/by_db/DB*/`
+- QC checks (daily vs CNIO dates, duplicates) → local `results/by_db/DB*/` (not versioned)
 
 ## Legacy (root of this folder)
 

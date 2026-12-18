@@ -158,3 +158,6 @@ results/alarm/avisos_teb2.csv
 results/alarm/anticipacion_por_paciente_teb2.csv
 results/alarm/guia_csvs_teb2.docx
 results/alarm/informe_granularidad_teb2.docx
+
+# Daily-vs-CNIO QC / densify logs (local; not part of main delivery)
+results/by_db/
