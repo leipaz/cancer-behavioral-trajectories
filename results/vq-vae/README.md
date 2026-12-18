@@ -9,7 +9,7 @@ results/vq-vae/
 ├── adequacy_external_pretraining/   # HDO vs mental training cohorts (frozen model)
 ├── analysis_pretraining/            # held-out mental + VAL-SET (SAP 17.4)
 ├── training_provenance/             # who entered the VQ-VAE fit
-├── reconstruction_s3_may26/         # reconstruction by programme (May 2026 extract)
+├── reconstruction_s3_may26/         # May 2026 extract recon (summaries; patients_* local)
 ├── figures/
 │   ├── embeddings/                  # example embedding panels
 │   ├── mental_vs_cnio/
