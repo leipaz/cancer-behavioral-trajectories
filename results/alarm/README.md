@@ -16,7 +16,7 @@ Same snapshot as `main_alarm/paper_W3_H4/clock_used.csv`.
 ```
 results/alarm/
 ├── README.md
-├── frozen_lock/                 # shared lock CSVs (1013 / 1019) for missingness & ablations
+├── frozen_lock/                 # shared lock CSVs for missingness & ablations
 ├── main_alarm/                  # main DB1 alarm outputs
 │   ├── paper_W3_H4/             # paper metrics + clock_used + decision_points
 │   ├── monthly_teb2/            # Table S4 + Youden + build_teb2.py
@@ -29,16 +29,16 @@ results/alarm/
 | Pack | Role |
 |------|------|
 | `main_alarm/monthly_teb2/table_S4_tested_metrics_both_windows.csv` | Table S4 (canonical) |
-| `main_alarm/monthly_teb2/youden_objective_teb2.csv` | Frozen Youden cut on the **1013** objective landmarks |
+| `main_alarm/monthly_teb2/youden_objective_teb2.csv` | Frozen Youden cut on the objective landmarks |
 | `main_alarm/paper_W3_H4/decision_points_W3_H4.csv` | Paper landmarks |
-| `frozen_lock/objective_landmarks.csv` + `decision_points_collapsed.csv` | Lock for missingness / LDA (1013 / 1019) |
+| `frozen_lock/objective_landmarks.csv` + `decision_points_collapsed.csv` | Lock for missingness / LDA |
 | [`results/missingness/`](../missingness/) | Missingness / coverage / ablation packs |
 | `main_alarm/report/` | Report + figures |
 
 ## Operating threshold
 
 - Paper monthly collapsed (granularity report): **θ = 1.60** (sum of last W=3 monthly pUF).
-- Frozen teb2 / missingness / ablation cut: see `youden_objective_teb2.csv` (N=1013 in-file) / pack PROVENANCE (≈ **1.0596** on the stored load scale).
+- Frozen teb2 / missingness / ablation cut: see `youden_objective_teb2.csv` / pack PROVENANCE (≈ **1.0596** on the stored load scale).
 
 ## Regenerate
 

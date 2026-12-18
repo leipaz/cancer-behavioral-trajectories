@@ -15,7 +15,7 @@ results/
 │   ├── reconstruction_s3_may26/
 │   └── figures/
 ├── alarm/
-│   ├── frozen_lock/            # shared 1013/1019 lock CSVs
+│   ├── frozen_lock/            # shared lock CSVs
 │   └── main_alarm/             # paper, teb2, granularity, report, tables
 └── missingness/                # sensitivity, real coverage, variable ablation
 ```

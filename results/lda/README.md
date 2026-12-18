@@ -12,7 +12,7 @@ results/lda/
 ├── stability/              # K-selection + seed/resample stability + monthly-alarm panel
 └── val_2/                  # nested / stratified / LOCO / SAP-10 summaries (no CV models)
     ├── anidada/
-    ├── anidada_estratificada/   # includes objetivo.csv (1013 lock used downstream)
+    ├── anidada_estratificada/   # includes objetivo.csv (lock used downstream)
     ├── anidada_estratificada_sap10/
     └── loco/
 ```

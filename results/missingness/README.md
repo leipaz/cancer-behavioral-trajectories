@@ -1,6 +1,6 @@
 # Missingness / coverage results
 
-Sensitivity and coverage packs for the DB1 / 1013 frozen alarm lock
+Sensitivity and coverage packs for the DB1 frozen alarm lock
 ([`results/alarm/frozen_lock/`](../alarm/frozen_lock/), Youden from
 [`results/alarm/main_alarm/monthly_teb2/`](../alarm/main_alarm/monthly_teb2/)).
 

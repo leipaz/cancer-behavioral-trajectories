@@ -68,7 +68,7 @@ All under `results/alarm/`:
 | `main_alarm/granularity/` | W×H sweep CSVs |
 | `main_alarm/monthly_teb2/` | Table S4 + Youden |
 | `main_alarm/report/` | Granularity report (md/html) + delivery figures |
-| `frozen_lock/` | Shared 1013/1019 lock CSVs |
+| `frozen_lock/` | Shared lock CSVs |
 | `figures/` | Working plots |
 
 See also [`results/alarm/README.md`](../../../results/alarm/README.md) and notebooks under
