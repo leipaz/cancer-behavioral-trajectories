@@ -109,9 +109,11 @@ def month_windows(ids: list) -> list[tuple[int, list, bool]]:
 
 
 def load_inputs(root: Path) -> tuple[pd.DataFrame, list, list[str]]:
-    emb = pd.read_csv(root / "data/processed/lda/user_embeddings_from_pkl.csv")
+    from config import DB1_RANGOS_CSV, USER_EMBEDDINGS_CSV  # local import
+
+    emb = pd.read_csv(USER_EMBEDDINGS_CSV)
     clin = pd.read_csv(root / "data/processed/clinical/obs_vs_teb2_start_dates.csv")
-    rang = pd.read_csv(root / "results/alarm/rangos_meses_t_eb2.csv")
+    rang = pd.read_csv(DB1_RANGOS_CSV)
     dp = pd.read_csv(root / "results/alarm/puntos_decision_teb2.csv")
     clk = dp.groupby("id", as_index=False).agg(event_dp=("event", "first"))
     meta = emb.merge(clin[["id", "PD_event"]], left_on="user_id", right_on="id", how="left")

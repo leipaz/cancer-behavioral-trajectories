@@ -1,7 +1,7 @@
 {
   "cohort": "DB1",
   "audit": "data/processed/DCABPs/DB1/2 178_audit_oct_2_2026_con grupos de tratamiento  copia.xlsx",
-  "embeddings": "data/processed/lda/user_embeddings_from_pkl.csv",
+  "embeddings": "data/processed/lda/DB1/user_embeddings.csv",
   "n_audit": 178,
   "n_with_profile": 175,
   "excluded_no_profile": [

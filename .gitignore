@@ -99,6 +99,15 @@ results/vq-vae/training_provenance/hdo_only/
 results/vq-vae/training_provenance/hdo_only_*/
 # Heavy profile pickles only (keep comparison CSVs under mental_vs_cnio/)
 data/output_vq_vae/mental_vs_cnio/**/*.pkl
+# Large per-DB VQ-VAE profile pickles (local; regenerate from daily_summaries/DB*)
+data/processed/vq-vae/DB1/**/*.pkl
+data/processed/vq-vae/DB2/**/*.pkl
+# DB3 span_real pkl is smaller and already versioned; keep tracking it unless it grows.
+# Local pre-regen backups
+data/processed/lda/**/_pre_regen_backup/
+
+# Duplicate of data/processed/lda/DB1/rangos_meses_t_eb2.csv
+results/alarm/rangos_meses_t_eb2.csv
 results/vq-vae/adequacy_external_pretraining/report_manual_sec01_backup.docx
 results/alarm/**/~$*
 

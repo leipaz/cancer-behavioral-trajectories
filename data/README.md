@@ -90,12 +90,11 @@ dates). Detail: [`daily_summaries/README.md`](daily_summaries/README.md).
 **Canonical (per DB):** `DB1/`, `DB2/`, `DB3/` — monthly / block topic tables from the shared
 extraction method. See [`processed/lda/README.md`](processed/lda/README.md).
 
-**Legacy / example pipeline (folder root):**
-
 | File | Description |
 |------|-------------|
-| `user_embeddings_from_pkl.csv` | Per patient: `user_id`, `embedding_ids` (VQ-VAE day-types, model `a0`, window 30). |
-| `PD_cutoff_dic_2025s_eB2_Topics_a0_6topics100000.csv` | eB2 cohort: day-type sequences, LDA topic probabilities, predominant topic, clinical timing (English column names). |
+| `DB1/user_embeddings.csv` | **Canonical** DB1 embeddings (`user_id`, `embedding_ids`; VQ-VAE a0, window 30). Used by stability / VAL-2. |
+| `user_embeddings_from_pkl.csv` | Legacy alias kept in sync with `DB1/user_embeddings.csv`. |
+| `PD_cutoff_dic_2025s_eB2_Topics_a0_6topics100000.csv` | Legacy / example eB2 day-level topics table. |
 
 **Notebooks:** step 2 — [`profiles_pkl_to_csv.ipynb`](../notebooks/vq-vae_lda_pipeline/profiles_pkl_to_csv.ipynb); steps 3 and 5 use the eB2 table.
 

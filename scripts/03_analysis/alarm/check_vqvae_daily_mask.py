@@ -31,7 +31,7 @@ from vqvae.inference import load_models  # noqa: E402
 
 DAILY = ROOT / "data/daily_summaries/DB1/daily_summary_checked.csv"
 LANDMARKS = ROOT / "results/alarm/base_analysis/decision_points_collapsed.csv"
-STORED = ROOT / "data/processed/lda/user_embeddings_from_pkl.csv"
+STORED = ROOT / "data/processed/lda/DB1/user_embeddings.csv"
 OUT = ROOT / "results/missingness/procedure_check"
 
 # Measurements the mask is allowed to hide. Weekend is not one of them:
