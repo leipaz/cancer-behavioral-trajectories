@@ -441,7 +441,7 @@ def main() -> None:
         "--clock",
         type=Path,
         default=None,
-        help="User clock BBDD (default: data/revision/clock_bbdd.xlsx if present)",
+        help="User clock BBDD (default: data/processed/clinical/DB1/clock_bbdd.xlsx)",
     )
     args = parser.parse_args()
 

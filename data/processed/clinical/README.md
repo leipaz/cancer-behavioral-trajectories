@@ -9,7 +9,11 @@
 | [`DB3/fechas_cnio_oct_2_2026.xlsx`](DB3/fechas_cnio_oct_2_2026.xlsx) | 48 | Original DB3 dates |
 
 These Excels are the **clinic-side** dates to complete / reconcile with our data.
-Derived clocks for alarms (e.g. `data/revision/clock_bbdd.xlsx` for DB1) stay next to the analysis run, or later as `DB*/clock_bbdd.xlsx` here if shared.
+
+**Alarm clock (DB1):** [`DB1/clock_bbdd.xlsx`](DB1/clock_bbdd.xlsx) — canonical
+`id` / `fecha_inicio` / `fecha_fin` / `evento` / `t_evento` used by
+`results/alarm/runs/Evento_DB1_clock/`. Rebuild from audit with
+`python scripts/03_analysis/alarm/clock_schema.py --from-audit-db1`.
 
 ## Legacy (root)
 

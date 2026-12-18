@@ -131,7 +131,7 @@ def main() -> None:
         "--clock",
         type=Path,
         default=None,
-        help="Universal clock BBDD (xlsx/csv). Default: data/revision/clock_bbdd.xlsx",
+        help="Universal clock BBDD (xlsx/csv). Default: data/processed/clinical/DB1/clock_bbdd.xlsx",
     )
     p.add_argument("--master", type=Path, default=None, help="topics_probs.xlsx override")
     p.add_argument("--out-dir", type=Path, default=None)

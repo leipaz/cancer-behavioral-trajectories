@@ -4,14 +4,15 @@ Prospective **rolling-burden** alarm built on LDA / DCABP topic probabilities
 (unfavourable topics **3 + 4 + 5** → `pUF`). Downstream of the VQ-VAE → LDA
 pipeline; not a VQ-VAE training step.
 
-## Inputs
+## Inputs (current DB1 contract)
 
 | Path | Role |
 |------|------|
-| `data/processed/DCABPs/topics_probs.xlsx` | Monthly topic probabilities (tabla maestra / master) |
-| `data/processed/clinical/Subjects_data.xlsx` | Clinical FU (`S_RECORD_id`, `PD_event`, `Obs_time`, …) |
-| `results/alarm/tables/daily_sliding_puf.csv` | Daily sliding pUF (built once; reusable) |
-| `results/alarm/tables/collapsed_puf_*.csv` | Collapsed block pUF (weekly / biweekly) |
+| `data/processed/clinical/DB1/clock_bbdd.xlsx` | **Canonical** clinical clock for `Evento_DB1_clock` |
+| `data/processed/lda/DB1/` | Monthly topics / rangos used with the DB1 clock |
+| `data/daily_summaries/DB1/daily_summary_checked.csv` | Filtered daily (missingness / ablation encode) |
+| `data/processed/DCABPs/topics_probs.xlsx` | Legacy master topics (pre-DB1 clock runs) |
+| `data/processed/clinical/Subjects_data.xlsx` | Legacy clinical FU (`--legacy-subjects-clock`) |
 
 ## Definitions (short)
 

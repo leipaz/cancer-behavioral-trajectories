@@ -309,20 +309,20 @@ Full multi-panel trajectories:
 ## 8. How to reproduce
 
 ```bash
-# Paper baseline + granularity (user clock BBDD)
+# Paper baseline + granularity (DB1 clock BBDD)
 python scripts/03_analysis/alarm/run_alarm_pipeline.py \\
-  --clock data/revision/clock_bbdd.xlsx --run-id {run_id} \\
+  --clock data/processed/clinical/DB1/clock_bbdd.xlsx --run-id {run_id} \\
   --with-granularity --skip-lda
 
 # Monthly / granularity trajectories (θ={paper_theta:.2f})
 python scripts/03_analysis/alarm/plot_patient_trajectories.py \\
-  --patients 62004,23003,31002,41006 --clock data/revision/clock_bbdd.xlsx
+  --patients 62004,23003,31002,41006 --clock data/processed/clinical/DB1/clock_bbdd.xlsx
 python scripts/03_analysis/alarm/plot_granularity_trajectories.py \\
-  --patients 62004,23003,31002,41006 --W 90 --clock data/revision/clock_bbdd.xlsx
+  --patients 62004,23003,31002,41006 --W 90 --clock data/processed/clinical/DB1/clock_bbdd.xlsx
 
 # High-res delivery figures (clock-aligned; AUROC patient-bootstrap CIs)
 python scripts/03_analysis/alarm/plot_analysis_figures.py \\
-  --clock data/revision/clock_bbdd.xlsx --n-boot 2000
+  --clock data/processed/clinical/DB1/clock_bbdd.xlsx --n-boot 2000
 
 # This report (main-branch markdown layout)
 python scripts/03_analysis/alarm/write_granularity_report.py --run-id {run_id}
@@ -344,7 +344,7 @@ File map: [`README.md`](README.md). Delivery panel: [`analysis_figures/`](analys
 
 ---
 
-*Generated {today} · run `{run_id}` · clock `data/revision/clock_bbdd.xlsx`*
+*Generated {today} · run `{run_id}` · clock `data/processed/clinical/DB1/clock_bbdd.xlsx`*
 """
 
     out_md = alarm / "alarm_granularity_report.md"

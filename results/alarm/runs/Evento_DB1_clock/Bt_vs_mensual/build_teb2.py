@@ -113,7 +113,7 @@ def iqr_cell(series):
 
 
 def main():
-    clock = pd.read_excel(ROOT / "data/revision/clock_bbdd.xlsx")
+    clock = pd.read_excel(ROOT / "data/processed/clinical/DB1/clock_bbdd.xlsx")
     rang = pd.read_csv(ROOT / "data/processed/lda/DB1/topics_meses_rangos_fechas.csv")
     clock["id"] = clock["id"].astype(int)
     rang["id"] = rang["id"].astype(int)

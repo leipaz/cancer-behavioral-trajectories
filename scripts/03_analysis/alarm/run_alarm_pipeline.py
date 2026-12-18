@@ -42,7 +42,7 @@ def main() -> None:
         "--clock",
         type=Path,
         default=None,
-        help="Universal clock BBDD (default: data/revision/clock_bbdd.xlsx)",
+        help="Universal clock BBDD (default: data/processed/clinical/DB1/clock_bbdd.xlsx)",
     )
     parser.add_argument(
         "--run-id",

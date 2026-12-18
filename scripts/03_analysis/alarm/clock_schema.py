@@ -53,13 +53,30 @@ def project_root_from(path: Path | None = None) -> Path:
 
 
 def default_clock_path(root: Path | None = None) -> Path:
+    """Canonical DB1 alarm clock (versioned under clinical/DB1).
+
+    Falls back to the local ``data/revision/`` copy when present (gitignored).
+    """
     root = project_root_from(root)
-    return root / "data/revision/clock_bbdd.xlsx"
+    canonical = root / "data/processed/clinical/DB1/clock_bbdd.xlsx"
+    if canonical.is_file():
+        return canonical
+    legacy = root / "data/revision/clock_bbdd.xlsx"
+    if legacy.is_file():
+        return legacy
+    return canonical
 
 
 def default_audit_db1_path(root: Path | None = None) -> Path:
     root = project_root_from(root)
-    return root / "data/revision/178 audit oct 2 2026 copia.xlsx"
+    for candidate in (
+        root / "data/processed/lda/DB1/178_audit_oct_2_2026_topics_revision_v2.xlsx",
+        root / "data/processed/DCABPs/DB1/178_audit_oct_2_2026_topics.xlsx",
+        root / "data/revision/178 audit oct 2 2026 copia.xlsx",
+    ):
+        if candidate.is_file():
+            return candidate
+    return root / "data/processed/lda/DB1/178_audit_oct_2_2026_topics_revision_v2.xlsx"
 
 
 def _read_table(path: Path) -> pd.DataFrame:
@@ -368,7 +385,7 @@ def build_default_clock_from_audit(
     day_csv: Path | None = None,
     cap_incomplete_months: bool = False,
 ) -> Path:
-    """One-shot: audit DB1 → ``data/revision/clock_bbdd.xlsx``.
+    """One-shot: audit DB1 → ``data/processed/clinical/DB1/clock_bbdd.xlsx``.
 
     Default: paper-style clock ``t_evento = fecha_fin − fecha_inicio`` (no cap).
     Pass ``cap_incomplete_months=True`` to floor analysis time to complete
