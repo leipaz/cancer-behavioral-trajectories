@@ -42,7 +42,7 @@ Leire Paz<sup>1,\*</sup>, Leonardo Garma<sup>2,\*</sup>, Sonia Pernas<sup>3,4</s
 │   ├── vqvae/                    # VQ-VAE package (model, inference, plots)
 │   ├── 01_preprocess/            # Daily-summary cleaning; eB2 column rename
 │   ├── 02_univariate_analysis/   # E.PD vs no-E.PD univariate plots
-│   ├── 03_analysis/              # lda/, vq-vae/, alarm/, revision/
+│   ├── 03_analysis/              # lda/, vq-vae/, alarm/, …
 │   └── 04_figures/
 ├── results/                      # see results/README.md for delivery vs local
 │   ├── univariate/

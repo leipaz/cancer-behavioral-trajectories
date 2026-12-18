@@ -1,7 +1,7 @@
-# LDA results (thin delivery)
+# LDA results
 
-Topic-model **analysis outputs** (figures, stability, VAL-2 summaries).  
-Canonical topic **tables / embeddings** live under [`data/processed/lda/`](../../data/processed/lda/).  
+Topic-model analysis outputs (figures, stability, VAL-2 summaries).  
+Canonical topic tables / embeddings live under [`data/processed/lda/`](../../data/processed/lda/).  
 Published weights: [`models/lda/`](../../models/lda/).
 
 ```
@@ -19,8 +19,8 @@ results/lda/
 
 ## Versioned vs local
 
-**Tracked:** notes, summary CSV/JSON, delivery figures, VAL-2 manifests / alarm tables / partitions.
+**In git:** notes, summary CSV/JSON, figures, VAL-2 manifests / alarm tables / partitions.
 
-**Local only (gitignore):** CV fold LDA binaries (`**/models/`, `.gensim*`), fold KM curves (`**/fu/curvas/`), `stability/revision/` duplicates, `per_point_scores.csv`, replica model archives, and heavy `block_probabilities` / `bloques_puf` / `topic_probabilities` tables.
+**Local only (gitignore):** CV fold LDA binaries (`**/models/`, `.gensim*`), fold KM curves (`**/fu/curvas/`), duplicate stability forks, `per_point_scores.csv`, replica model archives, and heavy `block_probabilities` / `bloques_puf` / `topic_probabilities` tables.
 
 Regenerate heavy artefacts with scripts under [`scripts/03_analysis/lda/`](../../scripts/03_analysis/lda/).

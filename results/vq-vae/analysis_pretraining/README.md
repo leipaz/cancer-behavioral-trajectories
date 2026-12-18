@@ -12,8 +12,9 @@ results/vq-vae/analysis_pretraining/
 ├── provenance.json
 ├── pretraining_corpus.json
 ├── *.csv                 # cohort / feature / vocabulary / topic summaries
-└── figures/              # delivery plots
+└── figures/
 ```
 
 **Local only:** `examples/` (per-patient panels) and large per-patient tables
-(`reconstruction_by_patient_feature.csv`, `topic_windows_by_patient.csv`).
+(`reconstruction_by_patient_feature.csv`, `topic_windows_by_patient.csv`,
+`patient_summary.csv`, `vocabulary_by_patient.csv`).

@@ -1,6 +1,6 @@
 # Documents
 
-English filenames for the official repository (reviewer-facing).
+Project documents (PDF / Word). Interactive alarm report sources live under `results/alarm/`.
 
 | File | Content |
 |------|---------|

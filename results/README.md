@@ -8,10 +8,10 @@ Large or regenerable artefacts stay local (see `.gitignore`).
 ```
 results/
 ├── univariate/                 # E.PD vs no-E.PD matched stats + dens/hist figures
-├── lda/                        # stability, VAL-2 summaries, paper figures
+├── lda/                        # stability, VAL-2 summaries, figures
 ├── vq-vae/
 │   ├── adequacy_external_pretraining/
-│   ├── analysis_pretraining/   # held-out mental + VAL-SET (SAP)
+│   ├── analysis_pretraining/   # held-out mental + VAL-SET representation
 │   ├── training_provenance/
 │   ├── reconstruction_s3_may26/
 │   └── figures/
@@ -24,7 +24,7 @@ results/
 | Path | Contents |
 |------|----------|
 | [`univariate/`](univariate/README.md) | Matched univariate tables + dens/hist figures |
-| [`lda/`](lda/README.md) | Stability / VAL-2 thin delivery + figures |
+| [`lda/`](lda/README.md) | Stability / VAL-2 summaries + figures |
 | [`vq-vae/`](vq-vae/README.md) | Frozen-model adequacy and related packs |
 | [`alarm/`](alarm/README.md) | Rolling-burden alarm (DB1 clock) |
 | [`missingness/`](missingness/README.md) | Missingness / coverage / ablation packs |

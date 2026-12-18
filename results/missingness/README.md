@@ -1,6 +1,6 @@
-# Missingness / coverage results (thin delivery)
+# Missingness / coverage results
 
-Sensitivity packs for the **DB1 / 1013** frozen alarm lock
+Sensitivity and coverage packs for the DB1 / 1013 frozen alarm lock
 ([`results/alarm/frozen_lock/`](../alarm/frozen_lock/), Youden from
 [`results/alarm/main_alarm/monthly_teb2/`](../alarm/main_alarm/monthly_teb2/)).
 
@@ -14,8 +14,8 @@ results/missingness/
 
 ## Versioned vs local
 
-**Tracked (~100 files):** reports (md/docx), PROVENANCE, summary/metrics CSVs,
-delivery figures, ablation scenario landmarks + `performance_by_scenario.csv`.
+**In git (~100 files):** reports (md/docx), PROVENANCE, summary/metrics CSVs,
+figures, ablation scenario landmarks + `performance_by_scenario.csv`.
 
 **Local only (gitignore):**
 - `ramp_db1_175_sport_*/` — full seed/ramp reruns that feed the Sensitivity pack
