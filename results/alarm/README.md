@@ -11,33 +11,35 @@ Versioned clock: [`data/processed/clinical/DB1/clock_bbdd.xlsx`](../../data/proc
 Same snapshot as `runs/Evento_DB1_clock/paper_W3_H4/clock_used.csv`.  
 `default_clock_path()` in `clock_schema.py` prefers this file (optional local fallback: `data/revision/clock_bbdd.xlsx`).
 
-## Layout (tracked)
+## Layout (tracked vs local)
 
 ```
 results/alarm/
 ├── README.md
 ├── alarm_granularity_report.{md,html,pdf}   # granularity report (θ = 1.60)
-├── figures/ / analysis_figures/ / tables/   # shared delivery figures & small tables
-├── base_analysis/                           # locked 1019-landmark pack (LDA stability)
-└── runs/Evento_DB1_clock/                   # canonical DB1 clock run
-    ├── paper_W3_H4/                         # manuscript W=3 / H=4 baseline
-    ├── Bt_vs_mensual/                       # teb2 monthly load, Table S4, Youden
-    ├── granularity/                         # W×H / cadence experiment
-    └── cotejo_hdo_20261022/                 # HDO cross-check (optional)
+├── analysis_figures/                        # delivery panel (tracked)
+├── tables/                                  # small shared metrics tables (tracked)
+├── figures/                                 # working plots — gitignored (local)
+├── base_analysis/                           # lock CSVs tracked; figures/ gitignored
+└── runs/Evento_DB1_clock/                   # thin delivery only (see below)
+    ├── paper_W3_H4/                         # metrics + clock_used + decision_points
+    ├── Bt_vs_mensual/                       # Table S4 + Youden + build_teb2.py
+    └── granularity/                         # sweep summary CSVs + PROVENANCE
 ```
 
-### What belongs where
+### What is versioned under `runs/`
+
+Only slim delivery files (whitelist in `.gitignore`). Still on disk but **not** in git:
+`daily_sliding_puf*`, `collapsed_puf*`, `puntos_decision*`, run figures, docx informes, `cotejo_hdo_*`, etc.
 
 | Pack | Role |
 |------|------|
-| `runs/Evento_DB1_clock/` | **Current** alarm delivery on the DB1 clock |
-| `…/Bt_vs_mensual/table_S4_tested_metrics_both_windows.csv` | Table S4 (canonical tested metrics) |
-| `…/Bt_vs_mensual/youden_1016_teb2.csv` | Frozen Youden cut used by ablation / missingness |
-| `base_analysis/` | Frozen landmarks for LDA stability (do not mix with Evento_DB1_clock without noting) |
-| [`results/missingness/`](../missingness/) | Revision sensitivity packs on the same DB1/1013 objective (Real_coverage, Sensitivity_*, variable_ablation) |
-
-Large regenerable series (`daily_sliding_puf`, etc.) stay under `results/alarm/_local/` (**gitignored**).  
-Table S4 scan intermediates are gitignored; keep `table_S4_tested_metrics_both_windows.csv`.
+| `…/Bt_vs_mensual/table_S4_tested_metrics_both_windows.csv` | Table S4 (canonical) |
+| `…/Bt_vs_mensual/youden_1016_teb2.csv` | Frozen Youden cut for ablation / missingness |
+| `…/paper_W3_H4/decision_points_W3_H4.csv` | Paper landmarks |
+| `base_analysis/` CSVs | Frozen 1019 / objetivo 1013 for LDA stability |
+| [`results/missingness/`](../missingness/) | Revision sensitivity packs (DB1 / 1013) |
+| `analysis_figures/` | Report panel (prefer over `figures/`) |
 
 ## Operating threshold
 

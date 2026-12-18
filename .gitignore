@@ -80,6 +80,34 @@ data/processed/univariate/**/*.xlsx
 # Alarm local / exploratory (clock audits, threshold studies, old baselines)
 results/alarm/_local/
 
+# Alarm working plots (regenerable; delivery panel lives in analysis_figures/)
+results/alarm/figures/
+results/alarm/base_analysis/figures/
+
+# Alarm runs: ignore by default, keep only thin delivery files (see whitelist below)
+results/alarm/runs/**
+!results/alarm/runs/
+!results/alarm/runs/Evento_DB1_clock/
+!results/alarm/runs/Evento_DB1_clock/paper_W3_H4/
+!results/alarm/runs/Evento_DB1_clock/paper_W3_H4/PROVENANCE.md
+!results/alarm/runs/Evento_DB1_clock/paper_W3_H4/clock_used.csv
+!results/alarm/runs/Evento_DB1_clock/paper_W3_H4/decision_points_W3_H4.csv
+!results/alarm/runs/Evento_DB1_clock/paper_W3_H4/alarm_metrics_W3_H4.csv
+!results/alarm/runs/Evento_DB1_clock/paper_W3_H4/landmarks_Subjects_vs_DB1_summary.csv
+!results/alarm/runs/Evento_DB1_clock/paper_W3_H4/landmarks_Subjects_vs_DB1_salen_entran.csv
+!results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/
+!results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/build_teb2.py
+!results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/table_S4_tested_metrics_both_windows.csv
+!results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/table_S4_tested_metrics_teb2.csv
+!results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/table_S4_all_window_provenance.json
+!results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/youden_1016_teb2.csv
+!results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/youden_meses_teb2.csv
+!results/alarm/runs/Evento_DB1_clock/granularity/
+!results/alarm/runs/Evento_DB1_clock/granularity/PROVENANCE.md
+!results/alarm/runs/Evento_DB1_clock/granularity/clock_used.csv
+!results/alarm/runs/Evento_DB1_clock/granularity/granularity_W90_H120.csv
+!results/alarm/runs/Evento_DB1_clock/granularity/granularity_sweep_summary.csv
+
 # Missingness intermediates (keep only principal packs in results/missingness/)
 results/missingness/ramp_db1_175/
 results/missingness/ramp_db1_175_sport_*/
@@ -110,8 +138,11 @@ data/processed/lda/**/_pre_regen_backup/
 results/alarm/rangos_meses_t_eb2.csv
 results/vq-vae/adequacy_external_pretraining/report_manual_sec01_backup.docx
 results/alarm/**/~$*
+results/alarm/~$*
 
-# Regenerable Table S4 intermediates (canonical: table_S4_tested_metrics_both_windows.csv)
-results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/table_S4_all_window_pelt_scan.csv
-results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/table_S4_all_window_per_patient.csv
-results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/table_S4_tested_metrics_all_window.csv
+# Loose teb2 dumps at results/alarm/ root (canonical copies live under runs/ or base_analysis/)
+results/alarm/puntos_decision_teb2.csv
+results/alarm/avisos_teb2.csv
+results/alarm/anticipacion_por_paciente_teb2.csv
+results/alarm/guia_csvs_teb2.docx
+results/alarm/informe_granularidad_teb2.docx
