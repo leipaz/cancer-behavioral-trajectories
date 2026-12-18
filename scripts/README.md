@@ -69,9 +69,6 @@ Clinical merges, drug covariates, and user embeddings belong in **`02_univariate
 | `results/univariate/figures/univariate_matched_dens_2dates.png` | Density comparison |
 | `results/univariate/figures/univariate_matched_hist_absolute_2dates.png` | Histogram comparison |
 | `results/univariate/tables/variable_summary_full_stats_EPD.csv` | Summary table (mean, IQR, min, max, p-values) |
-| `data/processed/lda/df_15_primeros_EB2_prog.csv` | Window 1 cohort (local) |
-| `data/processed/lda/df_15_previos_HDM_prog.csv` | Window 2 cohort (local) |
-
 ```bash
 source env/bin/activate   # see requirements.txt in repo root
 python scripts/02_univariate_analysis/lda/run_univariate_analysis.py
@@ -82,7 +79,7 @@ python scripts/02_univariate_analysis/lda/run_univariate_analysis.py
 **LDA training** from the VQ-VAE profiles PKL through document construction and ``LdaMulticore``.
 
 - **Input:** `data/processed/vq-vae/profiles_per_sample_oncology_28_12_2025.pkl`
-- **Outputs (local):** `data/processed/lda/user_embeddings_from_pkl.csv`, `models/lda/dictionary_LDA_vdec25.dict`, `models/lda/LDA_model_vdec25.gensim`
+- **Outputs:** `models/lda/LDA_model_vdec25.gensim`, `models/lda/dictionary_LDA_vdec25.dict`; embeddings also under `data/processed/lda/DB1/user_embeddings.csv` (canonical) / `user_embeddings_from_pkl.csv` (alias)
 
 ```bash
 source env/bin/activate
@@ -107,7 +104,7 @@ python scripts/03_analysis/lda/run_lda_pipeline.py --skip-train
 **Decode LDA top-10 profile tokens** to behavioral feature vectors. Requires LDA top-terms table and VQ-VAE decoded embeddings pickle.
 
 - **Inputs:** `results/lda/tables/lda_topics_top10.csv`, `decoded_embedding_vectors_a0.pkl` (cnio or `data/processed/vq-vae/`)
-- **Outputs (local):** `data/processed/lda/decoded_profiles_top10.csv`, `decoded_profiles_top10_scaled.csv`
+- **Outputs:** decoded top-10 profile tables under `data/processed/lda/` when generated
 - **Figures:** `results/lda/figures/decoded_topic_plots/final_pattern_analysis_grid.svg`, `pattern_0_individual.svg`, `pattern_3_individual.svg`; optional `behavioral_features_by_pattern_boxplot.svg`
 
 ```bash
