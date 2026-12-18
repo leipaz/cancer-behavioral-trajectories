@@ -100,8 +100,14 @@ results/alarm/runs/**
 !results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/table_S4_tested_metrics_both_windows.csv
 !results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/table_S4_tested_metrics_teb2.csv
 !results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/table_S4_all_window_provenance.json
-!results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/youden_1016_teb2.csv
+!results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/youden_objetivo_teb2.csv
 !results/alarm/runs/Evento_DB1_clock/Bt_vs_mensual/youden_meses_teb2.csv
+
+# Optional / regenerable alarm artefacts (keep local if present)
+results/alarm/alarm_granularity_report.pdf
+results/alarm/base_analysis/decision_points.csv
+results/alarm/base_analysis/csv_guide.docx
+results/alarm/base_analysis/granularity_report.docx
 !results/alarm/runs/Evento_DB1_clock/granularity/
 !results/alarm/runs/Evento_DB1_clock/granularity/PROVENANCE.md
 !results/alarm/runs/Evento_DB1_clock/granularity/clock_used.csv

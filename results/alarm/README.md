@@ -35,16 +35,16 @@ Only slim delivery files (whitelist in `.gitignore`). Still on disk but **not** 
 | Pack | Role |
 |------|------|
 | `…/Bt_vs_mensual/table_S4_tested_metrics_both_windows.csv` | Table S4 (canonical) |
-| `…/Bt_vs_mensual/youden_1016_teb2.csv` | Frozen Youden cut for ablation / missingness |
+| `…/Bt_vs_mensual/youden_objetivo_teb2.csv` | Frozen Youden cut on the **1013** objetivo landmarks |
 | `…/paper_W3_H4/decision_points_W3_H4.csv` | Paper landmarks |
-| `base_analysis/` CSVs | Frozen 1019 / objetivo 1013 for LDA stability |
+| `base_analysis/objetivo.csv` + `decision_points_collapsed.csv` | Lock for missingness / LDA (1013 / 1019) |
 | [`results/missingness/`](../missingness/) | Revision sensitivity packs (DB1 / 1013) |
 | `analysis_figures/` | Report panel (prefer over `figures/`) |
 
 ## Operating threshold
 
 - Paper monthly collapsed (granularity report): **θ = 1.60** (sum of last W=3 monthly pUF).
-- Frozen teb2 / missingness / ablation cut: see `youden_1016_teb2.csv` / pack PROVENANCE (≈ **1.0596** on the stored load scale).
+- Frozen teb2 / missingness / ablation cut: see `youden_objetivo_teb2.csv` (N=1013 in-file) / pack PROVENANCE (≈ **1.0596** on the stored load scale).
 
 ## Regenerate
 

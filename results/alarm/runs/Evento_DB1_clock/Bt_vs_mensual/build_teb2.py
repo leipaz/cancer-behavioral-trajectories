@@ -488,7 +488,10 @@ def main():
     pairs = pd.DataFrame(pair_rows)
 
     # alternative metrics on corrected 1,016 labels
-    alt = pd.read_csv(BT / "metricas_alternativas_1016.csv")
+    alt_src = BT / "metricas_alternativas_objetivo.csv"
+    if not alt_src.is_file():
+        alt_src = BT / "metricas_alternativas_1016.csv"  # legacy local name
+    alt = pd.read_csv(alt_src)
     alt["id"] = alt["id"].astype(int)
     alt = alt.merge(off[["id", "t_evento_eb2", "evento"]], on="id", how="left")
     alt["y"] = [label(d, tv, ev) for d, tv, ev in zip(alt.day, alt.t_evento_eb2, alt.evento)]
@@ -522,9 +525,9 @@ def main():
     diffs.to_csv(BT / "metricas_cadencia_diferencias_bootstrap_teb2.csv", index=False)
     pd.DataFrame([cut_mean]).to_csv(BT / "youden_meses_teb2.csv", index=False)
     pd.DataFrame([{**cut16, **{k + "_lo": ci16[k][0] for k in ci16}, **{k + "_hi": ci16[k][1] for k in ci16}}]).to_csv(
-        BT / "youden_1016_teb2.csv", index=False)
+        BT / "youden_objetivo_teb2.csv", index=False)
     alt_sum.to_csv(BT / "metricas_alternativas_resumen_teb2.csv", index=False)
-    alt.to_csv(BT / "metricas_alternativas_1016_teb2.csv", index=False)
+    alt.to_csv(BT / "metricas_alternativas_objetivo_teb2.csv", index=False)
     den = metrics[["cadence", "calendar", "missing_q", "with_B", "unresolved", "n", "patients", "events",
                    "alerts", "TP", "FN", "FP", "TN", "ne", "alerts_judged", "holes", "burden",
                    "detected", "detected_denom"]].copy()
